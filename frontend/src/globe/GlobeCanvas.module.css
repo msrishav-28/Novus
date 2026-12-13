@@ -1,0 +1,258 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink-0);
+  /* The canvas takes drag gestures; overlay UI above it keeps its own pointer events. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* A finger held on the globe drops a pin (PinMarker): no iOS callout or magnifier over it. */
+  -webkit-touch-callout: none;
+}
+.root canvas {
+  display: block;
+  outline: none;
+}
+
+/* ── fallback (no WebGL 2) ─────────────────────────────── */
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink-0);
+}
+.fallbackFigure {
+  width: min(56vh, 72vw);
+  aspect-ratio: 1;
+  color: var(--bone-4);
+}
+.fallbackNote {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bezel-inset) + 56px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ── screen-space overlay (GlobeOverlay.tsx) ─────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform, opacity;
+  transition: opacity var(--d-sm) var(--ease-out);
+}
+/* Exits: ease-in-out (DESIGN.md §5); the element unmounts when the transition has run. */
+.leaving {
+  transition: opacity var(--d-sm) var(--ease-in-out);
+}
+.callout {
+  pointer-events: none;
+}
+.calloutLeader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+.calloutFlip .calloutLeader {
+  transform: scaleX(-1);
+}
+.calloutBelow .calloutLeader {
+  transform: scaleY(-1);
+}
+.calloutFlip.calloutBelow .calloutLeader {
+  transform: scale(-1, -1);
+}
+.calloutBox {
+  position: absolute;
+  left: 44px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px 6px;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.calloutFlip .calloutBox {
+  left: auto;
+  right: 44px;
+}
+.calloutBelow .calloutBox {
+  bottom: auto;
+  top: 24px;
+}
+.calloutName {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 400;
+  font-size: var(--fs-label, 10.5px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+.calloutMeta {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 350;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  /* under 11px: never below bone-2 (DESIGN.md §3) */
+  color: var(--bone-2);
+  font-variant-numeric: tabular-nums;
+}
+.calloutMeta b {
+  font-weight: 400;
+  color: var(--bone);
+}
+/* Signal is for "an image exists": the name says it; the box stays a quiet hairline (V07). */
+.calloutSignal .calloutBox {
+  border-color: var(--bone-4);
+}
+.calloutSignal .calloutName {
+  color: var(--signal);
+}
+/* Stacked layouts: one line, name · altitude (NORAD and imaged time are in the sheet). The gap before the dot is
+   real box space (a leading space in the meta would collapse at the flex item's edge). */
+.calloutCompact .calloutBox {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.5em;
+  max-width: 60vw;
+  padding: 6px 8px 5px;
+}
+.calloutCompact .calloutName {
+  font-size: var(--fs-meta, 10px);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calloutCompact .calloutMeta {
+  flex: none;
+  letter-spacing: 0.04em;
+}
+
+/* ── place coordinate label ─────────────────────────────── */
+/* An ink plate, not a text halo: legible over bright cloud (≥ 4.5:1), flat, no shadow (decision 5). */
+.coord {
+  position: absolute;
+  left: 30px;
+  top: -10px;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--ink-0) 72%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 350;
+  font-size: var(--fs-meta, 10px);
+  line-height: 16px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity var(--d-md) var(--ease-out);
+}
+.coordFlip .coord {
+  left: auto;
+  right: 30px;
+}
+.coordBelow .coord {
+  left: 0;
+  top: 24px;
+  transform: translateX(calc(-50% + var(--below-dx, 0px)));
+}
+
+/* Right to left the plate stays as it is (a label of the globe, aligned toward its reticle): the coordinates are Latin
+   notation that must read lat then lon, and the capture line under them is right-to-left text in the same box. */
+:root[dir='rtl'] .coord {
+  direction: ltr;
+}
+:root[dir='rtl'] .coordAcq {
+  direction: rtl;
+  text-align: left;
+}
+
+/* The capture line under the coordinates: signal, snapping in with a short mask wipe (one entrance per capture). */
+.coordAcq {
+  color: var(--signal);
+  animation: acqSnap 180ms var(--ease-out) both;
+}
+.coordAcq[hidden] {
+  display: none;
+}
+@keyframes acqSnap {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ── acquisition countdown (under the HUD clock: top right, top left right to left) ──────────────────────────────── */
+.acqReadout {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 7px 4px;
+  background: color-mix(in srgb, var(--ink-0) 72%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition: opacity var(--d-sm) var(--ease-out);
+}
+.acqLabel {
+  /* Wraps (aligned to the readout's outer edge) only when the free band is narrower than the line (GlobeOverlay sets
+     max-width). */
+  white-space: normal;
+  text-align: end;
+  font-size: var(--fs-meta, 10px);
+  font-weight: 350;
+  letter-spacing: var(--track-label);
+  color: var(--bone-2);
+}
+/* Right to left the clock is top left (GlobeOverlay AcqReadout measures from the left inset): the readout mirrors.
+   Its lines already align to the inline end, which is the left there (flex-end in a column, text-align: end). */
+:root[dir='rtl'] .acqReadout {
+  right: auto;
+  left: 0;
+}
+.acqValue {
+  font-size: var(--fs-readout, 12px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+}
+.acqDone .acqValue {
+  color: var(--signal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .coordAcq {
+    animation: none;
+  }
+}

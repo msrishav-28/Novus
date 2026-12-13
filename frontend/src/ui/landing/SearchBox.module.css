@@ -1,0 +1,260 @@
+.search {
+  position: relative;
+  --hit-min: 24px;
+  --hit-clear: 28px;
+  --hit-go: 40px;
+}
+/* Short desktop windows: a slightly smaller line so the hero fits between the corner readouts. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 760px), (min-width: 1101px) and (max-height: 760px) {
+  .field.field {
+    --h: 52px;
+    --fs: 18px;
+  }
+}
+.idx {
+  color: var(--bone-2);
+}
+
+.clear,
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--hit-min);
+  min-height: var(--hit-min);
+}
+/* The "/" key cap sits in the line's trailing slot, before "Use my location". */
+.kbd {
+  margin-inline-end: 6px;
+}
+.clear {
+  width: var(--hit-clear);
+  height: var(--hit-clear);
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .clear:hover {
+    color: var(--bone);
+  }
+  .go:hover {
+    background: var(--signal-hover);
+  }
+}
+.clear:focus-visible {
+  color: var(--bone);
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+.go:focus-visible {
+  background: var(--signal-hover);
+  outline: 1px solid var(--bone);
+  outline-offset: 2px;
+}
+.clear:active {
+  color: var(--bone);
+  transition-duration: 0ms;
+}
+/* The one primary action on the landing: appears only once there is something to act on. */
+.go {
+  width: var(--hit-go);
+  height: var(--hit-go);
+  background: var(--signal);
+  color: var(--ink-0);
+  animation: go-in var(--d-sm) var(--ease-out) both;
+  transition: background-color var(--d-hover) var(--ease-out);
+}
+.go:active {
+  background: var(--signal-hover);
+  transition-duration: 0ms;
+}
+.go:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@keyframes go-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Mirrored right to left: it still opens from its outer edge (the line's end). */
+:root[dir='rtl'] .go {
+  animation-name: go-in-rtl;
+}
+@keyframes go-in-rtl {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+ * Suggestions: flat ink, hairline frame, flush under the baseline. Five rows at most, and never past
+ * the line 72 px above the bottom bezel (clear of the bottom corner readouts): --list-top is where the
+ * list sits once the field has lifted (SearchBox.tsx), --kb-max the room above an on-screen keyboard.
+ * Rows have one height, so five rows (plus the bottom hairline) fit exactly.
+ */
+.list {
+  --row-h: 56px;
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 1px);
+  left: 0;
+  right: 0;
+  display: none;
+  max-height: min(
+    calc(5 * var(--row-h) + 1px),
+    max(120px, calc(100dvh - var(--list-top, 0px) - var(--bezel-inset) - 72px)),
+    var(--kb-max, 100dvh)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-4) transparent;
+}
+/*
+ * More below: the list ends on a fade, never on a cut row (gone once scrolled to its end). The fade is ink
+ * drawn over the rows, pinned to the bottom of the visible list, not a mask: the list stays opaque, so
+ * where it lies over content (the results header's search) nothing shows through it.
+ */
+.list[data-overflow] {
+  scroll-padding-bottom: 24px;
+}
+.list[data-overflow]::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 24px;
+  margin-top: -24px;
+  background: linear-gradient(transparent, var(--ink-1));
+  pointer-events: none;
+}
+.listOpen {
+  display: block;
+  animation: list-in var(--d-sm) var(--ease-out) both;
+}
+@keyframes list-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--row-h);
+  padding: 8px 16px 8px;
+  padding-inline-start: 18px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.option:first-child {
+  border-top: 0;
+}
+.active {
+  background: var(--ink-2);
+}
+.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--bone);
+}
+.optText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.optLabel {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.optSub {
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  color: var(--bone-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.optCoord {
+  flex: none;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+/* Coordinates are Latin notation: one left-to-right island (a pair reads lat then lon in every language). */
+:root[dir='rtl'] .optCoord {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.active .optCoord {
+  color: var(--bone-2);
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--bone-2);
+}
+
+/* phones: no room for coordinates beside the names */
+@media (max-width: 760px) {
+  .optCoord {
+    display: none;
+  }
+}
+
+/* Touch & stacked layout: 44 px hit boxes via CSS variables; the glyphs and the line stay as they are. */
+@media (pointer: coarse), (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .search {
+    --hit-clear: 44px;
+    --hit-go: 44px;
+  }
+  .clear {
+    margin: -8px 0;
+    margin-inline-end: -8px;
+  }
+  .go {
+    margin: -2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clear,
+  .go,
+  :root[dir='rtl'] .go,
+  .listOpen {
+    animation: none;
+    transition: none;
+  }
+}

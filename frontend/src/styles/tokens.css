@@ -1,0 +1,146 @@
+/* Watched design tokens — see docs/DESIGN.md. Never hard-code these values in components. */
+:root {
+  color-scheme: dark;
+
+  /* ink */
+  --ink-0: #07080a;
+  --ink-1: #0c0e11;
+  --ink-2: #14171c;
+  --ink-3: #1c2027;
+
+  /* bone (warm off-white) */
+  --bone: #ece8e0;
+  --bone-2: rgb(236 232 224 / 0.64);
+  /* tertiary text and labels: .52 keeps mono labels at AA (4.8:1 on ink-0, DESIGN §9) */
+  --bone-3: rgb(236 232 224 / 0.52);
+  /* non-text marks only (ticks, inactive glyph strokes): the old .40 */
+  --bone-3-mark: rgb(236 232 224 / 0.4);
+  --bone-4: rgb(236 232 224 / 0.18);
+  --line: rgb(236 232 224 / 0.1);
+  --line-strong: rgb(236 232 224 / 0.22);
+
+  /* signal + secondary */
+  --signal: #ff6a1a;
+  --signal-hover: #ff8340;
+  --signal-2: rgb(255 106 26 / 0.22);
+  --signal-3: rgb(255 106 26 / 0.1);
+  --ice: #a9c7d3;
+  --ice-2: rgb(169 199 211 / 0.22);
+  --warn: #e8c547;
+
+  /* type */
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --fs-display: clamp(44px, 7.2vw, 128px);
+  --fs-h1: clamp(34px, 4.4vw, 72px);
+  --fs-h2: clamp(24px, 2.6vw, 40px);
+  --fs-h3: 20px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  /* type scale (DESIGN §3): use only these; no raw font-size px in components */
+  --fs-micro: 9.5px; /* in-image chips and tags only, never below bone-2 */
+  --fs-meta: 10px; /* secondary mono meta */
+  --fs-label: 10.5px; /* mono labels */
+  --fs-readout: 12px; /* mono readouts */
+  --fs-readout-l: 21px; /* large readouts */
+  --fs-panel-h: 34px; /* panel headline (condensed) */
+  --fs-panel-sub: 22px; /* panel sub-headline */
+
+  --track-label: 0.08em;
+  --track-display: -0.02em;
+  /* Per-script multipliers (src/styles/scripts.css), 1 for Latin: display/heading leading, display size, serif accent
+     size. Han, kana, hangul and Arabic need more leading than the condensed Latin's 0.92, and a CJK line set as tall
+     as the Latin one reads heavier, so each script scales these instead of every component special-casing it. */
+  --lh-k: 1;
+  --display-k: 1;
+  --accent-k: 1;
+  /* Running text (the landing's sub, prose): CJK reads best at 1.75 where Latin sets 1.5. */
+  --lh-text-k: 1;
+  /* The condensed display width. Cyrillic narrows further (its fallback face condenses on its own axis; Instrument's
+     stops at 75%, so Latin and digits never change). */
+  --stretch-display: 75%;
+  /* Weights by role. System CJK fonts round any weight from 501 to 599 up to Semibold or Bold, which would erase the
+     difference between a headline and its strong phrase: scripts.css moves those roles to 500 / 600 there. */
+  --w-display: 560;
+  --w-panel-h: 540;
+  --w-strong: 560;
+  --w-panel-sub: 500;
+  --w-serif: 400;
+  /* OpenType features of the hero and the results headline (CJK: proportional punctuation, 'palt'). */
+  --feat-display: normal;
+  --feat-heading: normal;
+  /* The static serif accents (the hero's "you", the About title): a script may add a subset face for them alone. */
+  --font-accent: var(--font-serif);
+
+  /* space (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --bezel-inset: 16px;
+  --gutter: 24px;
+  --margin: 32px;
+  --panel-w: 432px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --d-hover: 120ms;
+  --d-sm: 240ms;
+  --d-md: 480ms;
+  --d-lg: 900ms;
+
+  --z-scene: 0;
+  --z-hud: 10;
+  --z-panel: 20;
+  --z-overlay: 40;
+  --z-toast: 60;
+
+  /* The sign of "forward" along the reading: a translateX that means "deeper, next, in" multiplies by it
+     (docs/I18N.md, Right to left). */
+  --dir-x: 1;
+  /* The safe areas (notch, rounded corners) on the reading's start and end sides, for a logical inset that adds
+     them: `inset-inline-start: calc(… + var(--safe-start))` is the left one in a left-to-right page. */
+  --safe-start: env(safe-area-inset-left, 0px);
+  --safe-end: env(safe-area-inset-right, 0px);
+  /* A gradient toward the reading's end (a scroll row's "more" fade): `linear-gradient(var(--to-inline-end), …)`. */
+  --to-inline-end: to right;
+}
+:root[dir='rtl'] {
+  --dir-x: -1;
+  --safe-start: env(safe-area-inset-right, 0px);
+  --safe-end: env(safe-area-inset-left, 0px);
+  --to-inline-end: to left;
+}
+
+/* Phone spacing and the phone type floor stay on width (not the stacked query): a portrait tablet keeps
+   desktop sizes. Mono never goes below 10.5px on a phone, labels 11px. */
+@media (max-width: 760px) {
+  :root {
+    --bezel-inset: 10px;
+    --margin: 18px;
+    --gutter: 16px;
+    --fs-body: 15px;
+    --fs-micro: 10.5px;
+    --fs-meta: 11px;
+    --fs-label: 11px;
+    --fs-readout: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-hover: 0ms;
+    --d-sm: 0ms;
+    --d-md: 160ms;
+    --d-lg: 200ms;
+  }
+}

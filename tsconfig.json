@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./frontend/src/*"],
+      "@shared/*": ["./shared/*"],
+      "@backend/*": ["./backend/*"]
+    }
+  },
+  "files": [],
+  "references": [
+    { "path": "./frontend/tsconfig.json" },
+    { "path": "./backend/tsconfig.json" }
+  ]
+}

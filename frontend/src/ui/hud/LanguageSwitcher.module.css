@@ -1,0 +1,239 @@
+/* The language switcher (LanguageSwitcher.tsx): the trigger sits on the HUD's "How this works" line and inherits its
+   mono caps; the menu is a flat ink panel with a hairline, columns of language names (DESIGN §1, §4). The menu is as
+   wide as its columns need (max-content), never wider than the screen; the columns are equal (1fr of a max-content
+   grid is its widest name) and never narrower than a name's longest word, so a name wraps before it is cut. */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  /* the same generous hit area as the About link beside it */
+  padding: 6px 0;
+  margin: -6px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--bone-3);
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    color: var(--bone);
+  }
+}
+.trigger:active,
+.trigger[aria-expanded='true'] {
+  color: var(--bone);
+  transition-duration: 0ms;
+}
+@media (pointer: coarse) {
+  .trigger {
+    padding: 22px 0 8px;
+    margin: -22px 0 -8px;
+  }
+}
+.trigger:focus-visible {
+  outline: none;
+}
+.trigger:focus-visible .full {
+  text-decoration: underline 1px var(--signal);
+  text-underline-offset: 4px;
+}
+
+/* A hairline between "How this works" and the language (none when the language is alone on the line, or when the HUD
+   has stepped it down to a line of its own beside a panel: Hud.tsx useLanguageRoom). */
+.trigger:first-child .rule,
+[data-lang-below] > .trigger .rule {
+  display: none;
+}
+/* Stepped down, the tall touch box reaches down into the free view instead of up over "How this works" just above,
+   whose own box then ends where this one starts (Hud.module.css). The language keeps 44 px of its own (U-6); so does
+   "How this works" right of the wordmark, while under it the wordmark's link (the way home) keeps its box and About has
+   the 17 px between the two (23 px on its usual line). The button keeps its usual 8 px under the words and the rest of
+   the reach is its ::after, outside its box: the menu is placed from the box's bottom (LanguageSwitcher.tsx), so it
+   opens the same 18 px under the name as on its usual line, not 40. */
+@media (pointer: coarse) {
+  [data-lang-below] > .trigger {
+    position: relative;
+    padding: 0 0 8px;
+    margin: 0 0 -8px;
+  }
+  [data-lang-below] > .trigger::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 22px;
+  }
+}
+.rule {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin: 0 12px;
+  background: var(--bone-4);
+}
+
+.menu {
+  position: fixed;
+  z-index: var(--z-overlay);
+  width: max-content;
+  min-width: min(296px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0 8px;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+  animation: menu-in var(--d-sm) var(--ease-out);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation-name: menu-fade;
+  }
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.title {
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+
+.grid {
+  display: grid;
+  /* --cols and --rows are set by the component (two columns on an upright phone, four with room across) */
+  grid-template-columns: repeat(var(--cols, 2), minmax(min-content, 1fr));
+  grid-template-rows: repeat(var(--rows, 10), auto);
+  grid-auto-flow: column;
+  column-gap: 4px;
+  padding: 6px 6px 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: start;
+  color: var(--bone-2);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+}
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+    font-size: var(--fs-body);
+  }
+}
+/* Four columns of touch-sized names with their flags need 697 px; a phone on its side is often narrower (667x375
+   leaves 643), so there the rows give up side room and the flags two pixels before the longest name wraps. */
+@media (pointer: coarse) and (max-width: 720px) {
+  .grid[data-cols='4'] .item {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .grid[data-cols='4'] .flag {
+    width: 16px;
+    height: 10.67px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    color: var(--bone);
+    background: var(--ink-2);
+  }
+}
+.item:focus-visible {
+  outline: none;
+  color: var(--bone);
+  background: var(--ink-2);
+}
+.item[aria-checked='true'] {
+  color: var(--bone);
+}
+.item[data-busy] .name {
+  animation: busy 800ms var(--ease-in-out) infinite alternate;
+}
+@keyframes busy {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* A row leads with the language's flag (flags.tsx): 18 × 12, with a hairline so a white field (Japan's, Poland's upper
+   half) still has an edge on the panel. A little dimmed until its row is the pointer's, the focus's or the current
+   one, so twenty flags do not outshout the one signal colour. */
+.lead {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+.flag {
+  width: 18px;
+  height: 12px;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -0.5px;
+  opacity: 0.82;
+  transition: opacity var(--d-hover) var(--ease-out);
+}
+.item:focus-visible .flag,
+.item[aria-checked='true'] .flag {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .flag {
+    opacity: 1;
+  }
+}
+/* The current language: the signal diamond, pinned to its flag's leading corner with a ring of the panel's ink (a
+   slot of its own beside the flag cost each column 16 px, and the longest name wrapped on a 390 px phone). */
+.mark {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: -4px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}
+.item[aria-checked='true'] .mark {
+  background: var(--signal);
+  box-shadow: 0 0 0 1.5px var(--ink-1);
+}
+/* A 360 px phone has 336 px for the two columns: the rows give up some side room there before the longest name
+   ("Bahasa Indonesia") takes a second line. */
+@media (pointer: coarse) and (max-width: 380px) {
+  .grid[data-cols='2'] .item {
+    gap: 8px;
+    padding-inline: 6px;
+  }
+}
+
+.name {
+  min-width: 0;
+  /* one line wherever the menu has room (it is sized to the longest name); only on a screen too narrow for that does
+     a two-word name ("Bahasa Indonesia") take a second line */
+  white-space: normal;
+  text-wrap: balance;
+}

@@ -1,1 +1,0 @@
-"""AQICN provider adapter."""

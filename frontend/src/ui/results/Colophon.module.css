@@ -1,0 +1,189 @@
+/* The results' closing row (Colophon.tsx): one hairline row, in the time-lapse row's language but quieter (its frame is
+   the default hairline, its title bone-2 until hovered; the line under it is bone-2 too, as bone-3 is only for mono
+   labels, DESIGN §9), so the photos' way into the time-lapse stays the louder of the two. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  color: var(--bone-2);
+  text-decoration: none;
+  transition:
+    border-color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) {
+  .row:hover {
+    border-color: var(--bone-3);
+  }
+  .row:hover .title {
+    color: var(--bone);
+  }
+  .row:hover .arrow {
+    color: var(--signal);
+    transform: translate(1px, -1px);
+  }
+}
+.row:active {
+  background: var(--ink-3);
+  transition-duration: 0ms;
+}
+.row:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+/* The cup is in signal (owner, 2026-12-05: "make the coffee logo orange to make it stand out more"), the one use of
+   signal outside the data marks and the two brand ones (DESIGN §1). The words stay bone: the cup draws the eye, the
+   link stays a quiet row. */
+.mark {
+  flex: none;
+  color: var(--signal);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.title {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  transition: color var(--d-hover) var(--ease-out);
+}
+.sub {
+  font-size: var(--fs-small);
+  line-height: calc(1.45 * var(--lh-text-k));
+  color: var(--bone-2);
+  text-wrap: pretty;
+}
+.arrow {
+  flex: none;
+  color: var(--bone-3);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    transform var(--d-hover) var(--ease-out);
+}
+
+/* The share sheet's foot (ColophonLine): one quiet line under the post preview, mono like the sheet's labels. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  color: var(--bone-2);
+}
+.lineLink {
+  color: var(--bone);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--bone-4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--d-hover) var(--ease-out);
+}
+.lineArrow {
+  margin-inline-start: 4px;
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) {
+  .lineLink:hover {
+    text-decoration-color: var(--bone-3);
+  }
+  .lineLink:hover .lineArrow {
+    color: var(--signal);
+  }
+}
+.lineLink:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+/* The bar on the results (ColophonBar): the shared-link invite's shape (results.module.css .invite), without
+   its signal edge: it asks, it reports nothing watched. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-block: 10px;
+  padding-inline: 12px 0;
+  border: 1px solid var(--line-strong);
+}
+.barText {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: calc(1.4 * var(--lh-text-k));
+  color: var(--bone-2);
+  text-wrap: pretty;
+}
+.barLink {
+  color: var(--bone);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--bone-4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--d-hover) var(--ease-out);
+}
+.barArrow {
+  margin-inline-start: 4px;
+  vertical-align: baseline;
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) {
+  .barLink:hover {
+    text-decoration-color: var(--bone-3);
+  }
+  .barLink:hover .barArrow {
+    color: var(--signal);
+  }
+  .barClose:hover {
+    color: var(--bone);
+  }
+}
+.barLink:focus-visible,
+.barClose:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+.barClose {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-block: -8px;
+  color: var(--bone-3);
+}
+@media (pointer: coarse) {
+  .barClose {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Right to left the external arrow points up and out to the left, away from the words, as the landing's does. */
+:root[dir='rtl'] .arrow,
+:root[dir='rtl'] .lineArrow,
+:root[dir='rtl'] .barArrow {
+  scale: -1 1;
+}

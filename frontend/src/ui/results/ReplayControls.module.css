@@ -1,0 +1,344 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  color: var(--bone);
+  transition:
+    border-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .play:hover {
+    border-color: var(--bone-3);
+    background: var(--ink-2);
+  }
+  .rate:hover {
+    color: var(--bone);
+  }
+  .rateOn:hover {
+    color: var(--ink-0);
+  }
+}
+.play:active {
+  background: var(--ink-3);
+  transition-duration: 0ms;
+}
+.playing {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.rates {
+  display: flex;
+  border: 1px solid var(--line-strong);
+}
+.rate {
+  height: 34px;
+  min-width: 40px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+}
+.rate + .rate {
+  border-inline-start: 1px solid var(--line);
+}
+.rate:active {
+  background: var(--ink-3);
+  transition-duration: 0ms;
+}
+.rateOn,
+.rateOn:active {
+  color: var(--ink-0);
+  background: var(--bone);
+}
+@media (pointer: coarse) {
+  .play {
+    width: 44px;
+    height: 44px;
+  }
+  .rate {
+    height: 40px;
+    min-width: 44px;
+    position: relative;
+  }
+  /* RS-M2: a 44 px touch target, drawn at 40 */
+  .rate::after {
+    content: '';
+    position: absolute;
+    inset: -2px 0;
+  }
+}
+.clock {
+  margin-inline-start: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tminus {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+.utc {
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: var(--track-label);
+  color: var(--bone-3);
+}
+
+/* ── scrubber ─────────────────────────────────────────────────── */
+/* A time axis: earlier on the left in every language, the native range input too (docs/I18N.md, Right to left). */
+.scrub {
+  position: relative;
+  height: 24px;
+  direction: ltr;
+}
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.field {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 100%;
+  height: 9px;
+  background: var(--signal-2);
+  transform-origin: 0 0;
+}
+.closest {
+  position: absolute;
+  top: -7px;
+  width: 1px;
+  height: 15px;
+  background: var(--bone-2);
+}
+/* Moved every frame by transform only (R20): no width/left layout per tick. */
+.progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--bone);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.headRail {
+  position: absolute;
+  inset: 0;
+  transform: translateX(0);
+  pointer-events: none;
+}
+.head {
+  position: absolute;
+  left: -0.5px;
+  top: -8px;
+  width: 1px;
+  height: 17px;
+  background: var(--signal);
+}
+.head::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 7px;
+  height: 4px;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.scrub:has(.range:focus-visible) .track {
+  outline: 1px solid var(--signal);
+  outline-offset: 10px;
+}
+
+/* The axis's own labels: its first second under its left end, its last under its right end. */
+.legend {
+  display: flex;
+  direction: ltr;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+/* The middle may wrap (a translated "In view 7 min 15 s" beside "Closest" is wider than a 390 px phone leaves it),
+   between its two groups only, centred, the clocks staying on the first line. */
+.legendMid {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+  /* 2 px of each 8 px gap to the clocks, so a group a fraction too wide (Turkish at 390 px: 0.2 px) keeps one line */
+  margin-inline: -2px;
+}
+.legendItem {
+  display: inline-block;
+  white-space: normal;
+  text-align: center;
+}
+/* A group is one run of text, its key inline, so one wider than the middle on its own (Turkish «Görüş alanında 7 dk
+   37 sn», Russian, Vietnamese on a 360 px phone ran into the clocks) wraps as centred lines, the key on the first. The
+   key sits where a centred flex row put it: 6 px before its words, centred on the line. */
+.legendItem > i {
+  display: inline-block;
+  vertical-align: top;
+  /* The legend's line (a browser without the lh unit keeps this one) */
+  margin-block-start: calc((16.5px - var(--key-h)) / 2);
+  margin-block-start: calc((1lh - var(--key-h)) / 2);
+  margin-inline-end: 6px;
+}
+.fieldKey {
+  --key-h: 7px;
+  width: 12px;
+  height: var(--key-h);
+  background: var(--signal-2);
+}
+.closestKey {
+  --key-h: 9px;
+  width: 1px;
+  height: var(--key-h);
+  margin-inline-start: 8px;
+  background: var(--bone-2);
+}
+
+/* Two groups, key and words, 22 px apart; the second wraps under the first when the panel is too narrow for both
+   (it was clipped at the panel's edge in every language, and the squeezed SPACE cap ran into its words). */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.keyPair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* A key cap is never squeezed below its label */
+.keyPair kbd {
+  flex: none;
+}
+/* The ← → pair: one row of the keys line in left to right (see right to left below). */
+.arrows {
+  display: contents;
+}
+
+/* ── phone header strip ───────────────────────────────────────── */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  height: 44px;
+}
+.stripPlay.stripPlay {
+  width: 44px;
+  height: 44px;
+}
+.scrubCompact {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+.scrubCompact .track {
+  top: 22px;
+}
+.stripClock {
+  flex: none;
+  min-width: 7ch;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-readout, 12.5px);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play,
+  .rate {
+    transition: none;
+  }
+}
+
+/* ── right to left ────────────────────────────────────────────── */
+/* The row, the rates and the keys line follow the reading (play first, on the right); the scrubber and its legend
+   do not. The clocks and the rates are left-to-right runs («02:17:15 UTC» would otherwise read «UTC 02:17:15», and
+   «30×» «×30»); the words between the legend's ends read right to left again; the arrow keys keep their physical
+   order, ← then →, as on the keyboard (docs/i18n/ar.md §6.2, 8). */
+:root[dir='rtl'] :is(.tminus, .utc, .stripClock, .rate) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:root[dir='rtl'] .stripClock {
+  text-align: left;
+}
+/* A rate is laid out left to right inside, so its separator is placed by the row's side, not its own. */
+:root[dir='rtl'] .rate + .rate {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+:root[dir='rtl'] .legendMid {
+  direction: rtl;
+}
+:root[dir='rtl'] .arrows {
+  display: inline-flex;
+  gap: 6px;
+  direction: ltr;
+}

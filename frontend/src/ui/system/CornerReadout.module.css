@@ -1,0 +1,70 @@
+/*
+ * Corner readouts sit inside the bezel, horizontally on the grid's outer margin so they share a
+ * vertical axis with the content column below (Swiss grid), vertically just under the frame line.
+ */
+.corner {
+  position: fixed;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  max-width: calc(50vw - var(--bezel-inset) - var(--margin) - 12px);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.corner :is(a, button, [tabindex]) {
+  pointer-events: auto;
+}
+.tl,
+.tr {
+  top: calc(var(--bezel-inset) + 14px + env(safe-area-inset-top, 0px));
+}
+.bl,
+.br {
+  bottom: calc(var(--bezel-inset) + 14px + env(safe-area-inset-bottom, 0px));
+}
+.tl,
+.bl {
+  inset-inline-start: calc(var(--bezel-inset) + var(--margin) + var(--safe-start));
+  justify-items: start;
+  text-align: start;
+}
+/* Right corners hold a fixed box (their widest allowed measure) and align their lines to its right
+   edge: a line that grows, appears or goes (the scene time during a replay) then never moves the box's
+   left edge, so nothing shifts (CLS) and the other lines stay exactly where they were.
+   Logical sides: right to left, the corners swap (tl is the top right), as an Arabic reader starts there. */
+.tr,
+.br {
+  inset-inline-end: calc(var(--bezel-inset) + var(--margin) + var(--safe-end));
+  width: calc(50vw - var(--bezel-inset) - var(--margin) - 12px);
+  justify-items: end;
+  text-align: end;
+}
+
+/* Narrow phones (375): "HOW THIS WORKS" and "SUN 16.9°S 030.7°E" / "SCENE 12:06:47 CET" ran into each other at the
+   label tracking; half the tracking leaves a clear gap between the two top corners. */
+@media (max-width: 380px) {
+  .corner {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* phone spacing */
+@media (max-width: 760px) {
+  .tl,
+  .tr {
+    top: calc(var(--bezel-inset) + 12px + env(safe-area-inset-top, 0px));
+  }
+  .bl,
+  .br {
+    bottom: calc(var(--bezel-inset) + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}

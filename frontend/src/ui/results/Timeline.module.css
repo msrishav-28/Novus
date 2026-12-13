@@ -1,0 +1,373 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+  color: var(--bone);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.compact {
+  background: transparent;
+  border: 0;
+}
+
+/* ── header ───────────────────────────────────────────────────── */
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 28px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.idx {
+  color: var(--bone-2);
+}
+.sep {
+  color: var(--bone-4);
+}
+.meta {
+  margin-inline-start: 10px;
+  color: var(--bone-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--bone-3);
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dayKey i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  background: color-mix(in srgb, var(--bone) 9%, transparent);
+  border: 1px solid var(--line);
+}
+
+/* ── body ─────────────────────────────────────────────────────── */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding-block: 10px 0;
+  padding-inline: 0 14px;
+}
+.compact .body {
+  padding: 0;
+}
+.lanes {
+  position: relative;
+  flex: none;
+  /* English's 124 px, or the widest label's room in a language whose words run longer (the sizer below) */
+  width: max-content;
+  min-width: 124px;
+  margin-bottom: 22px;
+  border-inline-end: 1px solid var(--line);
+}
+.laneLabel {
+  position: absolute;
+  inset-inline: 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+/* The labels' hidden copies, in the flow and zero tall: their width is the column's. Each glyph keeps its size. */
+.laneSizer {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.laneSizer > .laneLabel {
+  position: static;
+  width: max-content;
+  padding-inline: 14px 10px;
+}
+.laneLabel > svg {
+  flex: none;
+}
+/* Photographs lead the strip (decision #7). */
+.laneLead {
+  color: var(--bone);
+}
+.laneEmpty {
+  opacity: 0.5;
+}
+/* Narrow strips (the timeline beside the panel at ≤ 1180 px): glyph + count, so days keep ≥ 60 px. */
+@media (max-width: 1180px) {
+  .lanes {
+    min-width: 64px;
+  }
+  .laneLabel {
+    inset-inline: 10px 6px;
+    gap: 6px;
+  }
+  .laneSizer > .laneLabel {
+    padding-inline: 10px 6px;
+  }
+  .laneLabel .laneWord {
+    display: none;
+  }
+  .laneCount {
+    margin-inline-start: auto;
+  }
+}
+.laneWord {
+  flex: 1;
+}
+.laneCount {
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+}
+.geoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -2px;
+  font-size: var(--fs-micro, 9.5px);
+  color: var(--bone-3);
+}
+.signal {
+  color: var(--signal);
+}
+
+.plotWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 12px;
+}
+@media (max-width: 1180px) {
+  .plotWrap {
+    margin-inline-start: 8px;
+  }
+  .body {
+    padding-inline-end: 10px;
+  }
+}
+.compact .plotWrap {
+  margin-inline-start: 0;
+}
+/* The plot and its day labels are a time axis: they run left to right in every language, as clocks and charts do in
+   Arabic (docs/I18N.md, Right to left). The chrome around them (the header, the lane labels) follows the reading. */
+.plot {
+  position: relative;
+  flex: 1;
+  direction: ltr;
+  min-height: 0;
+  cursor: crosshair;
+  border-bottom: 1px solid var(--line-strong);
+}
+.compact .plot {
+  cursor: pointer;
+}
+/* The label lanes' least height (Timeline.tsx laneMinOf), only where a script's marks need it: at 1280 × 800 the
+   lanes are 11.8 px, and Vietnamese's «QUÉT QUA» touched «CÓ THỂ» below it, Arabic's «مرجّح» came within 1.75 px of
+   «ممكن». Thai stacks both ways (a tone mark over an upper vowel, a vowel under the letter: 16 px of ink at the
+   label's size), and «วันนี้» met the line above it. Latin, Cyrillic and CJK keep 3 px or more at the shares. */
+:root[data-script='thai'] .plot {
+  --lane-min: 16px;
+}
+:root:lang(vi) .plot {
+  --lane-min: 14px;
+}
+:root[data-script='arabic'] .plot {
+  --lane-min: 13px;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── overlays ─────────────────────────────────────────────────── */
+.selLine,
+.hoverLine,
+.playhead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: -1px;
+  width: 1px;
+  margin-left: -0.5px;
+  pointer-events: none;
+  will-change: transform;
+}
+.selLine {
+  background: var(--signal);
+  /* Stepping between passes glides; seeking and reduced motion cut. */
+  transition: transform var(--d-sm) var(--ease-out);
+}
+.noAnim {
+  transition: none;
+}
+.hoverLine {
+  background: var(--bone-3);
+}
+.selGlyph,
+.hoverGlyph {
+  position: absolute;
+  left: 0;
+  display: flex;
+  padding: 2px;
+  background: var(--ink-1);
+  transform: translate(-50%, -50%);
+}
+.compact .selGlyph {
+  background: var(--ink-1);
+}
+.playhead {
+  background: var(--signal);
+  opacity: 0.9;
+}
+.playhead[data-on='false'] {
+  opacity: 0;
+}
+.playheadCap {
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  width: 7px;
+  height: 5px;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* ── axis ─────────────────────────────────────────────────────── */
+.axis {
+  position: relative;
+  flex: none;
+  direction: ltr;
+  height: 22px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.compact .axis {
+  height: 18px;
+  font-size: var(--fs-micro, 10.5px);
+}
+.day {
+  position: absolute;
+  top: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--bone-4);
+  line-height: 1;
+}
+.dayStart {
+  border-left-color: transparent;
+  padding-left: 0;
+}
+.compact .day {
+  top: 5px;
+  padding-left: 3px;
+  border-left: 0;
+}
+.end {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  line-height: 1;
+  color: var(--bone-2);
+}
+.compact .end {
+  top: 5px;
+}
+
+/* ── tooltip ──────────────────────────────────────────────────── */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 200px;
+  padding: 9px 11px;
+  background: var(--ink-0);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tip_center {
+  transform: translateX(-50%);
+}
+.tip_left {
+  transform: translateX(-12px);
+}
+.tip_right {
+  transform: translateX(calc(-100% + 12px));
+}
+.tipName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+  font-stretch: 80%;
+  font-weight: 540;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--bone);
+}
+.tipLine {
+  line-height: 1.45;
+}
+
+/* ── right to left ────────────────────────────────────────────── */
+/* Each label on the axis reads in its own direction: an Arabic day («الأحد، 1 نوفمبر») right to left, a clock and
+   its zone («23:00 UTC-5») left to right; the axis only places them. The tooltip follows the reading already. */
+:root[dir='rtl'] .axis > span {
+  unicode-bidi: plaintext;
+}

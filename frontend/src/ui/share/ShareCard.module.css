@@ -1,0 +1,248 @@
+/*
+ * The share card at its native 1200 × 630, scaled into the sheet. Positions come from the shared spec
+ * (api/_lib/cardSpec.ts PANEL) as inline styles; this file only sets type and colour, mirroring the
+ * canvas and satori renderers (mono 350 at 87.5 % width, +0.08em tracking; display 560 at 75 %).
+ */
+.wrap {
+  position: relative;
+  /* Sized by CSS from the first layout: the content box (inside the hairline) is 1200 : 630, which is exactly the
+     scaled card (630 × k, k = content width / 1200). A JS height (set after the scale is measured) made the
+     stacked sheet measure the card ~130px too tall in the same commit, so it opened at its 780px cap and then
+     shrank by 100px (a layout shift on phones). Auto width stretches it across its column, border included. */
+  box-sizing: content-box;
+  width: auto;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-0);
+}
+/* The preview is the picture card.ts and api/og.tsx draw, and they lay the card out left to right in every language:
+   so does this, or the preview and the shared image differ. Inside its box each text is one paragraph in its own
+   direction, read from its first letter outside isolates (card.ts rtlRun; ShareCard.tsx isolates clocks, percentages
+   and Latin names as the PNG does, bidi.ts), and starts at the box's left edge, as the canvas draws it. unicode-bidi
+   is not inherited: each box that holds text, the chip's segments and the scale's label included, takes it. */
+:root[dir='rtl'] .wrap {
+  direction: ltr;
+}
+:root[dir='rtl'] .wrap :is(.row, .cell, .lead, .place, .sub, .valueNum, .unit, .chip > span:not(.bar)) {
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: var(--ink-0);
+  color: var(--bone);
+}
+/* A Thai card tracks nothing (api/_lib/cardSpec.ts cardTracked), as the PNG and the server card draw it: tracking
+   moves a Thai letter out from under its marks, and a row half tracked reads as two settings. By the card's language,
+   not the page's, so the preview is the picture whatever page shows it. */
+.untracked :where(*) {
+  letter-spacing: 0 !important;
+}
+
+/* ── the plate ─────────────────────────────────────────────────── */
+.plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 630px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--ink-1);
+}
+.svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+/* The picture and everything drawn over it, as one layer over the geometry stand-in. Already decoded:
+   opaque from the first frame (.pictureNow). Loaded while the sheet is open: fades in (.pictureOn). */
+.picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.pictureNow {
+  opacity: 1;
+}
+.pictureOn {
+  opacity: 1;
+  transition: opacity var(--d-md) var(--ease-out);
+}
+/* The geometry stand-in's chips (plate coordinates). They leave in the small step as the picture fades in. */
+.labels {
+  position: absolute;
+  inset: 0;
+}
+.labelsOut {
+  opacity: 0;
+  transition: opacity var(--d-sm) var(--ease-out);
+}
+/* The card's own crop, filling the plate. */
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The pass view's larger crop, placed (inline style) so the plate's overflow cuts out the card's square. */
+.cut {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(7 8 10 / 0.45);
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 6px;
+  background: rgb(7 8 10 / 0.78);
+  border: 1px solid rgb(236 232 224 / 0.22);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 350;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone);
+}
+/* ├── 1 KM ──┤ */
+.bar {
+  position: relative;
+  height: 10px;
+  border-left: 2px solid var(--bone);
+  border-right: 2px solid var(--bone);
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+  background: var(--bone);
+}
+
+/* ── the panel ─────────────────────────────────────────────────── */
+.divider {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 630px;
+  background: rgb(236 232 224 / 0.22);
+}
+.hair {
+  position: absolute;
+  height: 1px;
+  background: rgb(236 232 224 / 0.1);
+}
+.vrule {
+  position: absolute;
+  width: 1px;
+  background: rgb(236 232 224 / 0.1);
+}
+.rowBox {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.row,
+.lockup,
+.host,
+.unit {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 350;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lockup {
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.26em;
+  color: var(--bone);
+}
+.host {
+  text-transform: none;
+  letter-spacing: 0.5px;
+  color: rgb(236 232 224 / 0.64);
+}
+
+.head {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  /* centred in its band (PANEL.headTop … headBottom), as the server card and the PNG */
+  justify-content: center;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  color: var(--bone);
+}
+/* The serif place sits on its own line box with clear space above it: descenders of the condensed
+   line (p, g) never touch its ascenders (share SH2). */
+.place {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bone);
+}
+.sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: rgb(236 232 224 / 0.64);
+}
+
+.cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.value {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.valueNum {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 350;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+}
+/* A readout's unit is a unit symbol ("km", "m", "km/s"): it keeps its case, as the PNG and the server card draw it. */
+.unit {
+  font-size: 14px;
+  line-height: 1;
+  text-transform: none;
+  color: rgb(236 232 224 / 0.52);
+}
+
+/* The serif wordmark (SVG) as the card lockup. */
+.lockupMark {
+  display: block;
+  color: var(--bone);
+}

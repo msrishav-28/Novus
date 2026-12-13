@@ -1,0 +1,528 @@
+/*
+ * Type per writing system (docs/I18N.md). html[data-script] is set by index.html's boot script and by the language
+ * switcher: latin | cyrillic | cjk | arabic | thai. These rules override tokens and a few families, so components
+ * never special-case a language; English (and every Latin-script language) is untouched by this file. The values come from
+ * specimens of each script set in this design's styles next to the English and judged against it (2026-11-19).
+ *
+ * Why the stacks are built this way:
+ * - Latin letters and digits stay in the brand faces (Instrument, Martian Mono) in every language: satellite names,
+ *   numbers and units look the same everywhere. A script the brand faces lack falls through to the next family.
+ * - Chinese, Japanese and Korean use each platform's own fonts (PingFang / Hiragino / Apple SD Gothic Neo,
+ *   Microsoft YaHei / JhengHei / Yu Gothic / Malgun Gothic, Noto Sans CJK): no download, the fonts their readers
+ *   already read everything in. The stack is per language, so shared Han characters take that language's forms.
+ * - Cyrillic, Arabic and Thai faces are fetched only by pages that show those scripts (unicode-range), and are pinned
+ *   to the widths and weights the design uses, so no glyph ever renders in a face the design did not choose.
+ * - Synthetic italics are never drawn for scripts that have none: the accent is upright there, carried by the serif
+ *   and the signal colour. Nor is tracking, for scripts whose letters join (Arabic) or whose words are unbroken runs
+ *   with marks over their neighbours (Thai).
+ */
+
+/* ── Every language but English: room in the hero's line masks for capital diacritics (Ü, É, Ż, İ, Ї), so a line never
+   wipes in with its accents clipped and then pops them in (the mask's padding is cancelled by a margin: no layout
+   moves). Arabic's marks rise further. ─────────────────────────────────────────────────────────────────────── */
+:root:not(:lang(en)) {
+  --hl-top: 0.16em;
+}
+:root[data-script='arabic'] {
+  --hl-top: 0.32em;
+}
+
+/* ── Vietnamese ─────────────────────────────────────────────────────────────────────────────────── */
+
+/* Instrument Sans, Instrument Serif and Martian Mono have no Vietnamese letters (Ơ ư, ạ ả, ấ ệ ộ …): left to fallback,
+   "Việt" was V-i-t in Instrument and ệ in a system face. A Vietnamese page sets everything, Latin letters and digits
+   too, in faces that have them all, matched to the brand faces' widths, weights and sizes (and their vertical metrics,
+   so every line box and baseline is the English one): Noto Sans as the Cyrillic stack has it, the Cyrillic accent's
+   Noto Serif Display, and JetBrains Mono for Martian Mono (scripts/build-vietnamese-fonts.py says how each was matched).
+   Every face is behind :lang(vi), so no other page lists or downloads one. Three files per role, one design: the
+   Latin Extended-A ones load only for a Polish, Czech or Turkish name on a Vietnamese page. */
+@font-face {
+  font-family: 'Watched Vietnamese';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/noto-sans-latin-ext-a-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-017F, U+0218-021B;
+}
+@font-face {
+  font-family: 'Watched Vietnamese';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-vietnamese-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Watched Vietnamese';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The same files pinned at the display width, for the share card's canvas (as 'Watched Cyrillic Display'). */
+@font-face {
+  font-family: 'Watched Vietnamese Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 67.5%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/noto-sans-latin-ext-a-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-017F, U+0218-021B;
+}
+@font-face {
+  font-family: 'Watched Vietnamese Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 67.5%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-vietnamese-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Watched Vietnamese Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 67.5%;
+  size-adjust: 95%;
+  ascent-override: 102.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The accent: the Cyrillic accent's instance of Noto Serif Display italic (wght 320, wdth 62.5), its latin, Vietnamese
+   and Latin Extended-A letters in one static file (23 kB). Declared italic for the .serif rules, as the Cyrillic one. */
+@font-face {
+  font-family: 'Watched Vietnamese Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 320;
+  font-stretch: 62.5%;
+  size-adjust: 98.5%;
+  ascent-override: 100.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/noto-serif-display-vietnamese-italic-320-62.woff2') format('woff2');
+  unicode-range: U+0000-017F, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+2000-206F, U+20AB-20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The mono: JetBrains Mono at 108.33 % has Martian Mono's 0.65 em cell (at the 87.5 % width every mono rule sets) and
+   its capital height, and its weight axis is renamed so each CSS weight draws Martian's stems. Its ascent is Martian's
+   plus room for a stacked mark on a capital (Ấ, Ể), which rises 0.1 em above Martian's own accents: an ellipsised
+   label would otherwise cut it. Code ligatures are not in the files. */
+@font-face {
+  font-family: 'Watched Vietnamese Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  size-adjust: 108.333%;
+  ascent-override: 101.5%;
+  descent-override: 18.5%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/jetbrains-mono-latin-ext-a-wght300-700.woff2') format('woff2-variations');
+  unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-017F, U+0218-021B;
+}
+@font-face {
+  font-family: 'Watched Vietnamese Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  size-adjust: 108.333%;
+  ascent-override: 101.5%;
+  descent-override: 18.5%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/jetbrains-mono-vietnamese-wght300-700.woff2') format('woff2-variations');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Watched Vietnamese Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  size-adjust: 108.333%;
+  ascent-override: 101.5%;
+  descent-override: 18.5%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/jetbrains-mono-latin-wght300-700.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root:lang(vi) {
+  /* the brand faces after them, for a symbol the Vietnamese faces lack (as on an English page); Noto Sans's own
+     Cyrillic after that, for a Cyrillic place name */
+  --font-sans: 'Watched Vietnamese', 'Instrument Sans Variable', 'Instrument Sans', 'Watched Cyrillic', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Watched Vietnamese Mono', 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
+  --font-serif: 'Watched Vietnamese Serif', 'Instrument Serif', 'Watched Cyrillic Serif', ui-serif, Georgia, serif;
+  /* Noto Sans condensed to Instrument's density, as for Cyrillic */
+  --stretch-display: 67.5%;
+  /* A stacked mark on a capital (Ấ, Ộ: 0.93 em) rises above the Latin display's 0.92 leading into the descenders of the
+     line above (gặp ấy over Ấn Độ touched): hero 0.92 → 1.01, headline 0.98 → 1.08, and the hero a touch smaller so
+     its column keeps the English height. */
+  --lh-k: 1.1;
+  --display-k: 0.95;
+  --font-card-display: 'Watched Vietnamese Display', 'Instrument Sans Variable', 'Instrument Sans', 'Watched Cyrillic Display', ui-sans-serif, system-ui, sans-serif;
+}
+/* A Vietnamese name on another language's page (the language switcher's entry) is set whole in the system's sans,
+   which has every Vietnamese letter, as the switcher's Cyrillic, Arabic and CJK names are: never half in the page's
+   faces, and nothing downloaded. */
+:root:not(:lang(vi)) :lang(vi) {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: system-ui, sans-serif;
+}
+
+/* ── Cyrillic (Ukrainian) ───────────────────────────────────────────────────────────────────────── */
+
+/* Noto Sans condenses on its own width axis to Instrument's density at 67.5%; Instrument's axis stops at 75%, so the
+   Latin and digits of a Ukrainian line are exactly the English ones. Only the Cyrillic file, never the whole family. */
+@font-face {
+  font-family: 'Watched Cyrillic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  size-adjust: 95%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-cyrillic-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* The same file pinned at the display width, for the share card's canvas: a canvas can only ask for "condensed"
+   (75%), and a variable face clamps any requested width to its descriptor, so this one draws at 67.5% whatever the
+   canvas asks, as the page and the server card do (src/ui/share/card.ts reads --font-card-display). */
+@font-face {
+  font-family: 'Watched Cyrillic Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 67.5%;
+  size-adjust: 95%;
+  src: url('../../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-cyrillic-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* The accent: one instance of Noto Serif Display italic (wght 320, wdth 62.5) that matches Instrument Serif italic's
+   measure and colour, generated as a static font by scripts/build-cyrillic-fonts.py (11 kB; the variable file it is
+   cut from is 65 kB). The .serif rules still ask for 400 / 100%: this is the family's only face, so it is the one
+   drawn, as it is, with nothing synthesised. */
+@font-face {
+  font-family: 'Watched Cyrillic Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 320;
+  font-stretch: 62.5%;
+  size-adjust: 98.5%;
+  src: url('../assets/fonts/noto-serif-display-cyrillic-italic-320-62.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+:root[data-script='cyrillic'] {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', 'Watched Cyrillic', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Watched Cyrillic Serif', ui-serif, Georgia, serif;
+  /* --font-mono unchanged: Martian Mono has its own Cyrillic */
+  --stretch-display: 67.5%;
+  /* the share card canvas's display stack (see 'Watched Cyrillic Display') */
+  --font-card-display: 'Instrument Sans Variable', 'Instrument Sans', 'Watched Cyrillic Display', ui-sans-serif, system-ui, sans-serif;
+  /* Cyrillic lowercase is a denser picket fence than Latin */
+  --track-display: -0.015em;
+}
+
+/* ── Arabic ─────────────────────────────────────────────────────────────────────────────────────── */
+
+/* Generated by scripts/build-arabic-fonts.py: Noto Sans Arabic at wght 400-700 / wdth 75-100, basic Arabic only. */
+@font-face {
+  font-family: 'Watched Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  src: url('../assets/fonts/noto-sans-arabic-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+/* The same file again for Arabic words in mono slots (labels, units): full width, never under 400, drawn at the size
+   an Arabic label needs beside 10.5 px Latin caps. Same URL, so it is not downloaded twice. */
+@font-face {
+  font-family: 'Watched Arabic Label';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  size-adjust: 114%;
+  src: url('../assets/fonts/noto-sans-arabic-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+/* Its space, first in the Arabic page's mono stack: Martian Mono's space is a full 0.65 em cell, so two Arabic words in
+   a mono label read with a gap between them ("البحث  عن  مكان"). Latin mono text on an Arabic page takes this
+   narrower space too; no other page lists it. */
+@font-face {
+  font-family: 'Watched Arabic Space';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  size-adjust: 114%;
+  src: url('../assets/fonts/noto-sans-arabic-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0;
+}
+/* The serif accent (Amiri, Naskh). The upright file is declared italic on purpose: .serif asks for italic, so a Latin
+   place name keeps Instrument Serif's real italic and Arabic is never slanted (Arabic has no italic). */
+@font-face {
+  font-family: 'Watched Arabic Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/amiri-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+:root[data-script='arabic'] {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', 'Watched Arabic', system-ui, sans-serif;
+  --font-mono: 'Watched Arabic Space', 'Martian Mono Variable', 'Martian Mono', 'Watched Arabic Label', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', 'Watched Arabic Serif', serif;
+  /* Arabic's ascenders and marks need room: hero 0.92 → 1.25, headline 0.98 → 1.33 */
+  --lh-k: 1.36;
+  /* ...so the wide hero is set smaller to keep the column's height (Arabic at 76 % reads as large as the English
+     capitals, and the column then still ends clear of the bottom readouts, 1024 × 768 to 1440 × 900) */
+  --display-k: 0.76;
+  --lh-text-k: 1.15;
+  --accent-k: 1.08;
+  /* tracking breaks the joins: none, anywhere (a length, as a calc() adding it to one needs: `1ch + 0` is invalid) */
+  --track-display: 0em;
+  --track-label: 0em;
+  --w-display: 600;
+  --w-strong: 600;
+  font-synthesis-style: none;
+}
+/* Literal letter-spacing in components would still pull Arabic letters apart. */
+:root[data-script='arabic'] :where(*) {
+  letter-spacing: 0 !important;
+}
+
+/* ── Thai ───────────────────────────────────────────────────────────────────────────────────────── */
+
+/* Generated by scripts/build-thai-fonts.py: Noto Sans Thai (the loopless one, the register of a condensed grotesque;
+   the looped Thai of a system face beside Instrument reads as another document) at wght 400-700 / wdth 75-100, the
+   Thai block only (23 kB). The display sets it at 75%, the condensed width of the Instrument Sans beside it, so a Thai
+   headline and its Latin names and numbers share one measure; running text sets it at 100%. Its consonants stand a
+   little over Instrument's x-height (0.56 em to 0.51), as Thai set beside Latin should: drawn at its own size. */
+@font-face {
+  font-family: 'Watched Thai';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  src: url('../assets/fonts/noto-sans-thai-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0E00-0E7F, U+200B-200D, U+25CC;
+}
+/* The same file for Thai words in mono slots (labels, chips, units), which Martian Mono cannot draw: full width, never
+   under 400. Thai has no capitals, so a label cannot be set in them: its consonants are 0.56 em against the 0.8 em
+   Latin capitals of the same label, and the vowels and tone marks above them are a fifth of an em, so the label's
+   size itself is raised on a Thai page (--fs-label below). The face adds only 8%: a one-line label that cuts its
+   overflow is a box 1.42 to 1.5 em tall, and Thai's ink (1.03 em up, 0.27 em down) at 108% is the most that fits it
+   with the baseline where Martian Mono puts it; at 118% every stacked tone mark lost its top (measured in the photo
+   rows, the pass rows and the chips, 2026-12-01). Same URL, so it is not downloaded twice. */
+@font-face {
+  font-family: 'Watched Thai Label';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  size-adjust: 108%;
+  src: url('../assets/fonts/noto-sans-thai-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0E00-0E7F, U+200B-200D, U+25CC;
+}
+/* Its space, first in the Thai page's mono stack: Martian Mono's is a full 0.65 em cell, and Thai writes a space only
+   between phrases and around numbers («ดาวเทียม 256 ดวง»), where a cell reads as a hole. Latin mono text on a Thai
+   page takes this narrower space too; no other page lists it. Being first, it is also the face a mono line box is
+   measured by: its ascent and descent are Martian Mono's (Noto Sans Thai's own, 1.06 and 0.45 em, would make every
+   `line-height: normal` label half as tall again and move the Latin beside it), so a label's box is the English one. */
+@font-face {
+  font-family: 'Watched Thai Space';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  size-adjust: 108%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/noto-sans-thai-wght400-700-wdth75-100.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0;
+}
+/* The serif accent: one instance of Noto Serif Thai (wght 380, wdth 75), the stroke and measure of Instrument
+   Serif's italic beside it (10 kB). Thai has no italic: the upright file is declared italic on purpose, as Arabic's
+   is, so a Latin place name keeps Instrument Serif's real italic and Thai is never slanted; the accent is carried by
+   the serif (its loops, against the loopless sans) and the signal colour. */
+@font-face {
+  font-family: 'Watched Thai Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 380;
+  font-stretch: 75%;
+  src: url('../assets/fonts/noto-serif-thai-380-75.woff2') format('woff2');
+  unicode-range: U+0E00-0E7F, U+200B-200D, U+25CC;
+}
+:root[data-script='thai'] {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', 'Watched Thai', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Watched Thai Space', 'Martian Mono Variable', 'Martian Mono', 'Watched Thai Label', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', 'Watched Thai Serif', ui-serif, Georgia, serif;
+  /* Thai stacks above and below the letter: a tone mark over an upper vowel (ที่ ปี้ น้ำ) rises to 1.03 em, a lower
+     vowel (กู้ คุณ ฐู) hangs to 0.27 em. Hero 0.92 → 1.31, headline 0.98 → 1.39: a line's lower vowels never meet the
+     stacked marks of the line below (ฎู ฏู, 0.44 em, clear an upper vowel or a lone tone mark). The tallest marks
+     then sit inside the line box, so the hero's line masks need no more room than other languages' (--hl-top). */
+  --lh-k: 1.42;
+  /* ...so the hero is set smaller to keep the column's height; at 78 % Thai's letters (0.56 em) read as the body of
+     the English beside it, not its capitals */
+  --display-k: 0.78;
+  --lh-text-k: 1.15;
+  /* the serif's letters are as tall as the sans': no lift over the display (English's 1.08 lifts a lowercase "you") */
+  --accent-k: 0.93;
+  /* No tracking, anywhere (a length, as calc() needs: `1ch + 0` is invalid). Thai letters do not join, but a word is
+     an unbroken run and a space ends a phrase: tracked, every letter reads as a word; and sara am's ring (น้ำ) and the
+     marks of the tall letters (ป้ ฝี) sit over the neighbouring letter's edge, where tracking pulls them off. */
+  --track-display: 0em;
+  --track-label: 0em;
+  /* 10.5 px Thai is a smudge on a laptop's screen (its marks are 2 px): labels at 11.5 px, where the Thai face draws
+     12.4 px letters. Untracked, the Latin capitals and digits of a label then take the width the English ones do
+     tracked at 10.5 px (a cell of 0.65 em against 0.73), so a row holds what it held. Phones keep 11 px (below). */
+  --fs-label: 11.5px;
+  /* The results panel's headline at 34 px took three lines where English takes two («ใน 7 วันที่ผ่านมา ดาวเทียม 260 ดวง
+     เฝ้ามอง เชียงใหม่» at 1440 × 900), each 1.39 em tall: the panel's first screen lost its counts. At 30 px it is two. */
+  --fs-panel-h: 30px;
+  /* What a Thai first screen still holds over the English one at the heights it is fitted for (results.module.css
+     --hero-chrome): two headline lines at Thai's leading (+11 px) and the caption's and the counts' taller labels
+     (+9 px). The hero photo gives it, so the four counts end above the fold as English's do (measured at 1280 × 800
+     and 1440 × 900, 2026-12-01). */
+  --script-chrome: 20px;
+  font-synthesis-style: none;
+}
+@media (max-width: 760px) {
+  :root[data-script='thai'] {
+    --fs-label: 11px;
+    /* the phone hero's sizes are fixed (Landing.module.css): its last rule applies this to each line. A little larger
+       than the desktop's, so three short Thai lines hold the sheet's width as the English ones do */
+    --display-k: 0.84;
+  }
+}
+/* Literal letter-spacing in components would still pull the letters apart. */
+:root[data-script='thai'] :where(*) {
+  letter-spacing: 0 !important;
+}
+
+/* ── Chinese, Japanese, Korean ──────────────────────────────────────────────────────────────────── */
+
+/* The space in a CJK page's mono labels: Martian Mono's is a 0.65-0.75 em cell, so Korean words in a mono label read
+   «이  지점  위에» and a Chinese label's spaces around digits gape («有  256  颗»). Instrument Sans's space (0.2 em, plus
+   the label's tracking: about the system CJK fonts' own word space) is the space-only face first in the CJK mono
+   stack. It is the Latin file fontsource already declares for Instrument Sans (same URL, one asset in the build), so
+   nothing new is downloaded; Latin mono on these pages takes the narrower space too, no other page lists it. */
+@font-face {
+  font-family: 'Watched CJK Space';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0020, U+00A0;
+}
+
+:root:lang(ja) {
+  --cjk-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', YuGothic, Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  --cjk-serif: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP', var(--cjk-sans);
+  /* proportional punctuation in the results headline too (in Chinese it would pull the full-width comma onto a number) */
+  --feat-heading: 'palt';
+}
+:root:lang(zh-Hans) {
+  --cjk-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --cjk-serif: 'Songti SC', STSong, 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', var(--cjk-sans);
+}
+:root:lang(zh-Hant) {
+  --cjk-sans: 'PingFang TC', 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans CJK TC', 'Source Han Sans TC', sans-serif;
+  --cjk-serif: 'Songti TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Source Han Serif TC', var(--cjk-sans);
+}
+:root:lang(ko) {
+  --cjk-sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', 'Source Han Sans K', sans-serif;
+  --cjk-serif: 'AppleMyungjo', 'Noto Serif KR', 'Noto Serif CJK KR', 'Source Han Serif K', var(--cjk-sans);
+}
+:root[data-script='cjk'] {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', var(--cjk-sans);
+  --font-mono: 'Watched CJK Space', 'Martian Mono Variable', 'Martian Mono', var(--cjk-sans);
+  /* place names: the platform serif, then the sans (never a subset face: names are unbounded) */
+  --font-serif: 'Instrument Serif', var(--cjk-serif);
+  /* the static accents (the hero's word for "you"): a subset face the language's bundle installs (src/i18n/accentFont.ts) */
+  --font-accent: 'Instrument Serif', 'Watched Accent', var(--cjk-serif);
+  font-synthesis-style: none;
+  /* a CJK line as tall as the Latin one reads heavier; and it needs leading the condensed Latin does not */
+  --display-k: 0.8;
+  --lh-k: 1.2;
+  --lh-text-k: 1.1667;
+  --accent-k: 0.96;
+  --track-display: -0.01em;
+  /* never 501-599: system CJK fonts round those up to Semibold or Bold */
+  --w-display: 600;
+  --w-panel-h: 500;
+  --w-strong: 600;
+  --w-panel-sub: 500;
+  --w-serif: 500;
+  --fs-panel-h: 27px;
+  --fs-panel-sub: 18px;
+  /* 10.5 px Han or hangul is a smudge on a laptop's screen: labels at 12 px (phones below) */
+  --fs-label: 12px;
+  --track-label: 0.1em;
+  --feat-display: 'palt';
+}
+@media (max-width: 760px) {
+  :root[data-script='cjk'] {
+    /* the phone hero's sizes are fixed (Landing.module.css): its last rule applies this to each line */
+    --display-k: 0.9;
+    /* Phones draw an 11 px Han, kana or hangul at 2-3 device pixels per px: crisp, and the guides' floor. At the Latin
+       label's own size the Latin and digits beside it stay the English ones, and the rows that cut (the photo viewer's
+       meta, the computing header's zone) cut no more than English's (measured 2026-11-19 at 390 and 360). */
+    --fs-label: 11px;
+  }
+}
+/* Phrase-aware line breaking and the language's own spacing between Han and Latin/digits where browsers support it. */
+:root:lang(ja) {
+  line-break: strict;
+  text-autospace: normal;
+}
+/* Chinese: the catalogs write the space between Han and Latin or digits themselves, and a date token takes none inside
+   (both guides, §5.1 and §6.2); autospace put quarter-em gaps into 11月1日. */
+:root:lang(zh-Hans),
+:root:lang(zh-Hant) {
+  line-break: strict;
+  text-autospace: no-autospace;
+}
+:root:lang(ko) {
+  word-break: keep-all;
+}
+/* Japanese breaks at phrase boundaries (never inside a word: 撮／られた, 公開さ／れた): headings, the landing's sub line,
+   the results' second line, the notes. Chromium only; a phrase longer than its box still breaks inside. */
+:root:lang(ja) {
+  word-break: auto-phrase;
+}
+
+/* ── Right to left ──────────────────────────────────────────────────────────────────────────────── */
+
+/* Numbers, clocks and Latin names inside right-to-left text keep their own order (and a minus stays in front:
+   without direction ltr, −6° would read 6°−). */
+:root[dir='rtl'] [data-num] {
+  unicode-bidi: isolate;
+  direction: ltr;
+}

@@ -1,0 +1,1061 @@
+/*
+ * The gallery (owner B): one carousel for the summary hero and the pass view. Flat ink, hairlines, radius 0.
+ * Scrolling stays on the compositor: native scroll-snap, transform-only chrome.
+ */
+.gallery {
+  --slide-w: 100%;
+  --slide-gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  /* the bar compacts on narrow columns (container queries at the end of the bar rules) */
+  container: gallery / inline-size;
+}
+/* Phones, pass view: a tighter bar, so the image step keeps a band of globe above the sheet (R2R3). */
+.detail.mobile {
+  gap: 6px;
+}
+.detail.mobile .seg {
+  height: 32px;
+}
+.detail.mobile .cap {
+  margin-top: 6px;
+  gap: 2px;
+}
+.mobile {
+  /* The next photo peeks ~12 % at the right edge: swiping is discoverable. */
+  --slide-w: 88%;
+  --slide-gap: 8px;
+}
+
+/* ── bar: filter · counter · ‹ › ─────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+.barLabel,
+.counter {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.counter {
+  color: var(--bone-2);
+  margin-inline-end: 6px;
+  /* a stable width: the nav never shifts as the number changes (A1), the longest form included ("28 this week", the
+     counter on a last clear look; U-2: 7.5ch let it grow 42 px when the final report landed) */
+  min-width: calc(12 * (1ch + var(--track-label, 0.08em)));
+  text-align: end;
+}
+/* No last clear look in the list: the counter only ever says "3 / 29", so the filter keeps that room (its four
+   segments, with Radar, need it in the 382 px dock). */
+.counterShort {
+  min-width: calc(7.5 * (1ch + var(--track-label, 0.08em)));
+}
+/* The counter shares one grid cell with hidden copies of its language's widest forms (Gallery.tsx `sizers`): the
+   min-widths above are English's room, and a language whose words run longer takes theirs. */
+.counterBox {
+  display: inline-grid;
+}
+.counterBox > * {
+  grid-area: 1 / 1;
+}
+.counterSizer {
+  visibility: hidden;
+}
+.filter {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  /* Never narrower than its segments: squeezed, the last one's word left its box (the bar's rules below make room). */
+  flex: none;
+}
+.seg {
+  height: 26px;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.seg + .seg {
+  border-inline-start: 1px solid var(--line-strong);
+}
+/* Touch (U-6): "All" is 35 px of text; every segment at least a 44 px wide target. */
+@media (pointer: coarse) {
+  .seg {
+    min-width: 44px;
+  }
+}
+.segOn {
+  color: var(--bone);
+  background: var(--ink-2);
+}
+.seg:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg:hover:not(.segOn):not(:disabled) {
+    color: var(--bone-2);
+  }
+  .navBtn:hover:not(:disabled),
+  .expand:hover {
+    color: var(--signal);
+  }
+}
+@media (pointer: coarse) {
+  .seg {
+    height: 36px;
+    padding: 0 11px;
+  }
+  /* RS-M2: a 44 px touch target (the pass view's slimmer 32 px bar included), drawn no taller */
+  .seg {
+    position: relative;
+  }
+  .seg::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+  /* the bar is as tall as the filter even before the filter shows (the final report adding the weather photos, A1) */
+  .bar {
+    min-height: 38px;
+  }
+  .detail.mobile .bar {
+    min-height: 34px;
+  }
+}
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border: 1px solid var(--line);
+  color: var(--bone-2);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out);
+}
+.navBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.navBtn:active:not(:disabled) {
+  background: var(--ink-2);
+}
+/*
+ * Narrow columns (the dock on 1024–1440 px laptops, phones in landscape, ≤ 400 px): the filter, the counter and the
+ * ‹ › never overlap, whatever the counter says ("29 this week" on the last clear look is 12 characters, "3 / 29" is
+ * 6): the segments and gaps tighten. Touch screens drop the ‹ › there (swiping is native, and 32 px buttons are under
+ * the 44 px touch target); phones in portrait never show them.
+ */
+@container gallery (max-width: 400px) {
+  .bar {
+    gap: 8px;
+  }
+  /* Four segments (with Radar) beside the longest counter ("33 this week") need 408 px at the 6 px padding this
+     had; the laptop dock gives 382 and 350. Measured 2026-11-13 at Abidjan: "Radar" ran out of its box and under
+     the counter at every desktop width. */
+  .seg {
+    padding: 0 4px;
+  }
+  .nav {
+    gap: 2px;
+  }
+  .navBtn {
+    width: 28px;
+  }
+  .counter {
+    margin-inline-end: 2px;
+  }
+}
+@container gallery (max-width: 360px) {
+  .bar {
+    gap: 6px;
+  }
+  .seg {
+    padding: 0 3px;
+  }
+  .seg,
+  .counter {
+    letter-spacing: 0.02em;
+  }
+  .navBtn {
+    width: 26px;
+  }
+}
+/* The short-landscape dock's half column (263 px): the words stay inside their segments (PH-14). */
+@container gallery (max-width: 300px) {
+  .seg {
+    flex: none;
+    padding: 0 3px;
+    font-size: 10px;
+  }
+  .counter {
+    min-width: 0;
+    font-size: 10px;
+  }
+  /* here the counter takes only what it says, as it always has */
+  .counterSizer {
+    display: none;
+  }
+}
+/* Chinese, Japanese and Korean labels are two or three full-width characters with no side bearing to speak of: at the
+   narrow bars' 3–4 px they touched their dividers ("全部|精细|气象"). Thai's upper vowels and tone marks reach past
+   their letter's right edge (the ี้ of a label's last letter met the divider). Half a character each side, in every bar. */
+@container gallery (max-width: 400px) {
+  :root:is([data-script='cjk'], [data-script='thai']) .seg {
+    padding-inline: 0.5em;
+  }
+}
+@media (pointer: coarse) {
+  .navBtn {
+    display: none;
+  }
+}
+/* Laptops up to 860 px tall (R2R1): a slimmer bar. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px) and (pointer: fine), (min-width: 1101px) and (max-height: 860px) and (pointer: fine) {
+  .gallery {
+    gap: 6px;
+  }
+  .bar {
+    min-height: 26px;
+  }
+  .seg {
+    height: 24px;
+  }
+  .navBtn {
+    height: 26px;
+  }
+}
+
+/* ── the track ────────────────────────────────────────────────── */
+.viewport {
+  position: relative;
+  min-width: 0;
+}
+.track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+/*
+ * A phone's bottom sheet below its top snap (Sheet.tsx: the body is then the sheet's handle): a vertical swipe on the
+ * photos must move the sheet. With pan-y allowed here (the track is its own scroll container, so the body's
+ * touch-action: none doesn't reach it) the browser claimed every vertical pan on the photo and cancelled the sheet's
+ * drag, so only the thin strip above the photos could pull the sheet down. Sideways swipes stay native.
+ */
+:global([data-at-max='false']) .track {
+  touch-action: pan-x;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.mobile .track::after {
+  /* the last photo can come to rest at the left edge like the others */
+  content: '';
+  flex: 0 0 calc(100% - var(--slide-w) - var(--slide-gap));
+}
+.slide {
+  flex: 0 0 var(--slide-w);
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.mobile .slide {
+  scroll-snap-stop: always;
+}
+.figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The rail: a slim progress line along the top edge of the current photo (position, not a scrollbar). */
+.rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: var(--slide-w);
+  height: 2px;
+  background: rgb(7 8 10 / 0.5);
+  overflow: hidden;
+  pointer-events: none;
+}
+.railThumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: var(--bone-2);
+}
+
+/* ── one frame ────────────────────────────────────────────────── */
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--ink-0);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.square {
+  aspect-ratio: 1 / 1;
+}
+/*
+ * The summary hero: a wider crop of the same square (the place stays centred). Laptops: 3:2 at most, and never
+ * taller than what leaves the caption, the counts strip and the 02 / PASSES notch on the first screen (R2R1):
+ * --hero-chrome is everything else the first screen holds (set on the panel, results.module.css).
+ */
+.heroFrame {
+  aspect-ratio: 3 / 2;
+  max-height: max(130px, calc(100dvh - var(--hero-chrome, 700px)));
+}
+.mobile .heroFrame {
+  aspect-ratio: 3 / 2;
+  max-height: none;
+}
+@media (max-height: 800px) {
+  .mobile .heroFrame {
+    aspect-ratio: 16 / 9;
+  }
+}
+.zoomable {
+  cursor: zoom-in;
+}
+.img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.imgFade {
+  animation: img-in 200ms linear backwards;
+}
+@keyframes img-in {
+  from {
+    opacity: 0;
+  }
+}
+/* A scene that is mostly cloud must never be the brightest thing on screen (decision #2). */
+.dimCloud {
+  filter: brightness(0.82);
+}
+.dimOvercast {
+  filter: brightness(0.72);
+}
+/* The pushbroom reveal fills the frame (the frame owns the border and the aspect). */
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.fillFrame.fillFrame {
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 25% 25%;
+  background-position: -1px -1px;
+}
+.waitMain {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-readout, 12px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-inline-start: 6px;
+  background: var(--bone-2);
+  animation: blink 1s steps(1, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.retry {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.reticleSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* expand (owner B2): corner arrows, top right; a 44 px target on touch */
+.expand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  color: var(--bone);
+  transition: color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.expand svg {
+  box-sizing: content-box;
+  padding: 5px;
+  background: color-mix(in srgb, var(--ink-0) 78%, transparent);
+}
+/* LAP-08: the focus ring goes round the visible glyph box, inside the clipped photo frame, not round the corner hit
+   box (whose ring was cut by the frame and drawn off the glyph). */
+.expand:focus-visible {
+  outline: none;
+}
+.expand:focus-visible svg {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .expand {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* The pass view's corners hold the scale and north chips: the reveal's LINE counter rides bottom centre there. */
+.detail [data-scan-chip] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* pass-view overlays: sensor (top left), scale (bottom left), north (bottom right) */
+.chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  background: color-mix(in srgb, var(--ink-0) 78%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  white-space: nowrap;
+}
+.tl {
+  top: 8px;
+  left: 8px;
+}
+.noteChip {
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  /* a sentence: on the narrowest cards it takes a second line rather than lose its end */
+  white-space: normal;
+  line-height: 1.35;
+  color: var(--bone);
+  pointer-events: none;
+}
+.noteChip.warn {
+  color: var(--warn);
+}
+/* A cover's tag (top left): why it leads. Clear of the expand control on the right. */
+.tagChip {
+  max-width: calc(100% - 72px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* A radar image's tag: the design's one colour for radar (DESIGN §2). */
+.ice {
+  color: var(--ice);
+}
+.br {
+  bottom: 8px;
+  right: 8px;
+}
+.scale {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.scaleBar {
+  display: block;
+  height: 5px;
+  border: 1px solid var(--bone);
+  border-top: 0;
+}
+.scaleText {
+  align-self: flex-start;
+  padding: 2px 5px;
+  background: color-mix(in srgb, var(--ink-0) 78%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+/* echo of the scan at the capture moment (a photo already shown, owner C4) */
+.echo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.echo[data-on='true'] {
+  opacity: 1;
+}
+.echoLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--signal);
+}
+.echoLine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 2px;
+  width: 10px;
+  background: linear-gradient(to left, rgb(255 106 26 / 0.32), rgb(255 106 26 / 0));
+}
+.echoLine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.5px;
+  width: 1px;
+  background: rgb(236 232 224 / 0.6);
+}
+
+/* ── captions ─────────────────────────────────────────────────── */
+.cap {
+  /* the plate adapts to the frame's width (container queries below) */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+  min-width: 0;
+}
+.capRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.capMain {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.capMain b,
+.mLine b {
+  font-weight: 400;
+  color: var(--bone-2);
+}
+.capMain b.lead,
+.mLine b.lead {
+  color: var(--bone);
+}
+.ago,
+.status {
+  flex: none;
+  color: var(--bone-2);
+}
+.warn,
+b.warn,
+.capMain b.warn,
+.mLine b.warn {
+  color: var(--warn);
+}
+.credit {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: 0.04em;
+}
+.capCoords {
+  color: var(--bone-2);
+}
+/* A frame too narrow for the crop width next to the status (phones, short laptops): the scale bar on the picture says it. */
+@container (max-width: 349px) {
+  .capKm {
+    display: none;
+  }
+}
+/*
+ * Phones: the coordinates are in the globe's place label right above the sheet. The credit (legal wording) is set at
+ * the laptop's micro size so the Copernicus line fits one row on a 390 px phone (the image step keeps its globe band,
+ * R2R3); narrower, it wraps rather than truncate.
+ */
+@container (max-width: 399px) {
+  .mobile .capCoords {
+    display: none;
+  }
+  .mobile .cap .credit {
+    font-size: calc(var(--fs-micro, 10.5px) - 1px);
+    letter-spacing: 0.02em;
+  }
+}
+@container (max-width: 300px) {
+  .mobile .cap .credit {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+.dim {
+  color: var(--bone-3);
+}
+.mCap {
+  /* the caption adapts to the card's width (container query below) */
+  container: card / inline-size;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  min-width: 0;
+}
+/*
+ * The time ends the first line when that line holds it whole, else it opens the second, where the relative age and
+ * then the status give way (Gallery.tsx useClockFit writes the attributes). A piece set aside stays measurable: out
+ * of flow, unpainted, unspoken. Phones always set the time on the second line.
+ */
+.mobile .mLines {
+  --clock-below: 1;
+}
+.mLines:not([data-below]) [data-fit='clock2'],
+.mLines[data-below] [data-fit='clock1'],
+.mLines[data-no-ago] [data-fit='ago'],
+.mLines[data-no-status] [data-fit='status'] {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+/* A narrow card (the 400 px panel at 1024, the short-landscape dock's half column; PH-14 / LAP-09): the replay control
+   is its glyph, the status leaves the second line and the time opens it. */
+@container card (max-width: 360px) {
+  .gallery:not(.mobile) .mLines {
+    --clock-below: 1;
+  }
+  .gallery:not(.mobile) .mReplayText {
+    display: none;
+  }
+  .gallery:not(.mobile) .mReplay {
+    justify-content: center;
+    width: 44px;
+    padding-inline-start: 0;
+  }
+  .gallery:not(.mobile) .mStatus {
+    display: none;
+  }
+  /* Share stays in the pass view's own actions; here the two lines keep the room */
+  .gallery:not(.mobile) .mShare {
+    display: none;
+  }
+}
+
+.mLines {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mLine {
+  /* holds the pieces set aside (above), clipped with the line */
+  position: relative;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mReplay {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline-start: 12px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--signal);
+  border-inline-start: 1px solid var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Thai is never tracked (scripts.css), and the label's only room before the share button's rule was its last letter's
+   tracking: «เล่นซ้ำ» touched the rule. Not where the control is its glyph alone (below). */
+@media (min-width: 381px) {
+  :root[data-script='thai'] .mReplay {
+    padding-inline-end: 6px;
+  }
+}
+/* The narrowest phones: the replay control is its glyph (a 44 px square, labelled), so the two caption lines never truncate. */
+@media (max-width: 380px) {
+  .mReplayText {
+    display: none;
+  }
+  .mReplay {
+    justify-content: center;
+    width: 44px;
+    padding-inline-start: 0;
+  }
+}
+.mReplay:active,
+.mShare:active {
+  background: var(--ink-2);
+}
+.mShare {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-height: 40px;
+  margin-inline-start: -8px;
+  color: var(--bone-2);
+  border-inline-start: 1px solid var(--line);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mReplay:hover {
+    color: var(--bone);
+  }
+  .mShare:hover {
+    color: var(--signal);
+  }
+}
+.note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--bone-2);
+}
+.tabletOnly {
+  display: none;
+}
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .tabletOnly {
+    display: inline;
+  }
+}
+.coverNote {
+  margin: 6px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--bone-2);
+}
+
+
+/* R3-6, laptops up to 860 px tall: the pass plate drops its coordinates row (the globe's place label says them), so
+   the photo reaches the column's width. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px), (min-width: 1101px) and (max-height: 860px) {
+  .detail:not(.mobile) .capCoords {
+    display: none;
+  }
+}
+/* ── pass view: the square never runs under the footer (--detail-chrome is measured by the view) ── */
+.detail .figure {
+  width: min(100%, max(240px, calc(100dvh - var(--detail-chrome, 0px))));
+  margin-inline: auto;
+}
+/* …and the rail runs along the square's own top edge, not the column's */
+.detail:not(.mobile) .rail {
+  left: 50%;
+  width: min(100%, max(240px, calc(100dvh - var(--detail-chrome, 0px))));
+  transform: translateX(-50%);
+}
+/* Phones: the full slide, unless the sheet's top snap is too short for the square and its caption above the footer
+   (375×667, U-3): then the square shrinks to what --detail-chrome (measured by the view) leaves. */
+.detail.mobile .figure {
+  width: min(100%, max(220px, calc(100dvh - var(--detail-chrome, 0px))));
+  margin-inline: auto;
+}
+/* Short landscape phones (U-3): the square fills the height the dock leaves and the plate (product, place, credit) sits
+   beside it, so the whole photo is on the first screen. --detail-chrome then counts no caption below. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 540px) {
+  .detail:not(.mobile) .figure {
+    --sq: min(58%, max(132px, calc(100dvh - var(--detail-chrome, 0px))));
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--sq) minmax(0, 1fr);
+    align-items: end;
+    column-gap: 14px;
+  }
+  .detail:not(.mobile) .figure > .cap {
+    align-self: end;
+  }
+  .detail:not(.mobile) .rail {
+    left: 0;
+    width: min(58%, max(132px, calc(100dvh - var(--detail-chrome, 0px))));
+    transform: none;
+  }
+  .detail:not(.mobile) .capRow {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .detail.mobile {
+    --slide-w: 100%;
+    --slide-gap: 16px;
+  }
+  .detail.mobile .track::after {
+    display: none;
+  }
+  .detail .figure,
+  .detail.mobile .figure {
+    width: min(100%, 520px);
+  }
+  .detail.mobile .rail {
+    left: 50%;
+    width: min(100%, 520px);
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+  .imgFade {
+    animation-duration: 160ms;
+  }
+}
+
+/*
+ * R2R6: portrait tablets read as a tablet layout: one card per page, the picture (58 %, 16:9) beside its
+ * caption, which sits top-aligned with the picture and ends on a full-width 44 px "Replay this pass" bar
+ * aligned with the picture's bottom. The peek stays under 45 % of the screen.
+ */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero.mobile {
+    --slide-w: 100%;
+    --slide-gap: 16px;
+  }
+  .hero.mobile .track::after {
+    display: none;
+  }
+  .hero.mobile .figure {
+    display: grid;
+    grid-template-columns: 58% minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+  }
+  .hero.mobile .heroFrame {
+    aspect-ratio: 16 / 9;
+  }
+  .hero.mobile .mCap {
+    height: 100%;
+    margin-top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero.mobile .mLines {
+    flex: none;
+    gap: 6px;
+  }
+  .hero.mobile .mLine {
+    font-size: var(--fs-readout);
+    white-space: normal;
+  }
+  .hero.mobile .mReplay {
+    justify-content: center;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-inline-start: 0;
+    background: var(--signal);
+    color: var(--ink-0);
+  }
+  .hero.mobile .mReplay:active {
+    background: color-mix(in srgb, var(--signal) 85%, var(--ink-0));
+  }
+  .hero.mobile .coverNote {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Touch (U-6, landscape phones show the card's Share icon): a 44 px square. */
+@media (pointer: coarse) {
+  .mShare {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+/*
+ * Right to left (docs/I18N.md). The photos are a sequence, like a time axis: the track, its rail and the < > keep
+ * running left to right (the first photo on the left, the next one peeking at the right, ← steps back), and so does
+ * the scroll arithmetic above, which reads scrollLeft as a forward distance. What is text follows the reading: the
+ * bar's filter starts on the right, the counter sits beside it with the < > at the outer edge, the captions mirror.
+ * Chips that are words (a cover's tag, a note, the sensor) are the frame's labels, not the ground's: they move to the
+ * reading's corner, and the expand control trades corners with them. What is drawn on the ground stays where the
+ * picture puts it, as in the viewer: the scale bar (its label at its own left end), the north arrow, the crosshair.
+ */
+:root[dir='rtl'] .nav {
+  direction: ltr;
+}
+:root[dir='rtl'] .counterBox {
+  order: 1;
+  direction: rtl;
+}
+:root[dir='rtl'] .viewport {
+  direction: ltr;
+}
+:root[dir='rtl'] .slide {
+  direction: rtl;
+}
+:root[dir='rtl'] .tl {
+  left: auto;
+  right: 8px;
+}
+:root[dir='rtl'] .noteChip {
+  left: auto;
+  right: 8px;
+}
+:root[dir='rtl'] .expand {
+  right: auto;
+  left: 0;
+}
+/* the corner arrows point into the corner they now sit in */
+:root[dir='rtl'] .expand svg {
+  transform: scaleX(-1);
+}
+/* the reveal's LINE counter: bottom right with the note in the summary (PushbroomReveal), bottom centre here */
+:root[dir='rtl'] .detail [data-scan-chip] {
+  left: 50%;
+  right: auto;
+}
+:root[dir='rtl'] .br,
+:root[dir='rtl'] .scale {
+  direction: ltr;
+}
+:root[dir='rtl'] .scaleText {
+  direction: rtl;
+}
+/* The archive's credit is English: it ends (and is cut) on the right, set flush with the Arabic plate. */
+:root[dir='rtl'] .credit {
+  direction: ltr;
+  text-align: right;
+}
+/* Short landscape phones: the square sits at the reading's start, on the right; its rail rides along it. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 540px) {
+  :root[dir='rtl'] .detail:not(.mobile) .rail {
+    left: auto;
+    right: 0;
+  }
+}

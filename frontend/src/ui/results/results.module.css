@@ -1,0 +1,1437 @@
+/*
+ * The results panel (DESIGN §4, §8): right dock on desktop above a full-width timeline, bottom sheet on
+ * stacked layouts. Flat ink, hairlines, no radius, no shadow. Numbers mono + tabular.
+ *
+ * Breakpoints copy src/lib/layout.ts by hand:
+ *   STACKED = (max-width: 760px), (orientation: portrait) and (max-width: 1100px)
+ *   WIDE    = (min-width: 761px) and (orientation: landscape), (min-width: 1101px)
+ */
+
+/*
+ * Timeline strip geometry, shared by the dock (which it pushes up) and the strip itself.
+ * Both elements carry .vars so the numbers live in one place.
+ */
+.vars {
+  /* The same at every desktop height. Shorter strips (112 px on screens ≤ 720 px tall) cut the three label lanes to
+     7.8 px and the labels' ink overlapped, in every script; on those screens the panel runs beside the strip (below),
+     so the strip's height takes nothing from it, only 20 px from the globe above. */
+  --timeline-h: 132px;
+  --timeline-gap: 16px;
+  --timeline-bottom: 56px;
+  --timeline-clear: calc(var(--timeline-bottom) + var(--timeline-h) + var(--timeline-gap));
+  /* Full dock height at results: from under the top readouts to above the timeline strip. */
+  --dock-h: calc(100dvh - 2 * var(--bezel-inset) - var(--sheet-clear, 56px) - var(--timeline-clear));
+  /* What sits under the panel (the timeline strip, or just the bottom readouts on short desktops) */
+  --below-panel: var(--timeline-clear);
+  /*
+   * R2R1: the summary's first screen, apart from the hero picture: the top bezel and readouts, the header, the
+   * headline, the gallery's bar, the caption, the counts strip, 48 px of 02 / PASSES, and what is below the
+   * panel. The hero takes what is left (Gallery.module.css). The constants are English's lines; a script whose
+   * lines are taller adds what it measured (--script-chrome, scripts.css), or its counts strip is cut at the fold.
+   */
+  --hero-chrome: calc(2 * var(--bezel-inset) + var(--sheet-clear, 56px) + var(--below-panel) + 572px + var(--script-chrome, 0px));
+}
+
+/*
+ * Desktop dock: one panel from computing to results. While computing it is as tall as its readout
+ * (--computing-h, measured); when results land it grows to the full dock (480 ms ease-in-out).
+ */
+.panel.desk {
+  bottom: auto;
+  transition: height var(--d-md) var(--ease-in-out);
+}
+.panel.isComputing {
+  height: var(--computing-h, auto);
+}
+.panel.isResults {
+  height: var(--dock-h);
+}
+/* Remounted mid-flow (computing → results): no second entrance. */
+.panel.noEnter {
+  animation: none;
+}
+
+/*
+ * Desktops up to 1000 px tall (R2R1: 1280×800, 1440×900, 1536×864, 1470×956, iPad landscape): the panel takes
+ * the full height and the timeline runs beside it, so the summary, the photos and the pass image fit (MOB-17).
+ */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 1000px), (min-width: 1101px) and (max-height: 1000px) {
+  .vars {
+    --dock-h: calc(100dvh - 2 * var(--bezel-inset) - 2 * var(--sheet-clear, 56px));
+    --below-panel: var(--sheet-clear, 56px);
+  }
+  /* doubled class: must beat the base .timelineDock rule below */
+  .vars.timelineDock {
+    inset-inline-end: calc(var(--bezel-inset) + var(--margin) + var(--panel-w) + var(--gutter));
+  }
+}
+/* Laptops up to 860 px tall (1280×800): no summary notch, a smaller headline and tighter counts (below) buy the photo room. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px), (min-width: 1101px) and (max-height: 860px) {
+  .vars {
+    --hero-chrome: calc(2 * var(--bezel-inset) + 2 * var(--sheet-clear, 56px) + 500px + var(--script-chrome, 0px));
+  }
+}
+/* …and on narrow ones a slightly narrower panel keeps ≥ 60 px per day in the strip. */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) and (max-height: 1000px) {
+  .vars {
+    --panel-w: 400px;
+  }
+}
+
+/* Short landscape phones (≤ 540 px tall): a compact full-height dock, timeline inside it (MOB-14). U-3: wider, so the
+   summary and the pass view can set the photo beside the words (a 390 px tall screen has no room to stack them). */
+.vars.shortLandscape {
+  --dock-h: calc(100dvh - 2 * (var(--bezel-inset) + 8px));
+  /* everything on the first screen besides the hero picture: dock insets, header, body padding, gallery bar, caption */
+  --hero-chrome: 240px;
+}
+.panel.shortLandscape {
+  top: calc(var(--bezel-inset) + 8px);
+  /* PH-04: with the notch's side insets the dock narrows rather than sliding left over the HUD's top-left column
+     (the wordmark, v0.1 and How this works, ≈ 124 px from the margin): its left edge stays a gutter clear of it. */
+  width: min(
+    600px,
+    66vw,
+    calc(100vw - 2 * (var(--bezel-inset) + var(--margin)) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 124px - var(--gutter))
+  );
+}
+.panel.shortLandscape :global(section) {
+  scroll-margin-top: 0;
+}
+
+.timelineDock {
+  position: fixed;
+  z-index: var(--z-panel);
+  inset-inline: calc(var(--bezel-inset) + var(--margin));
+  bottom: calc(var(--bezel-inset) + var(--timeline-bottom));
+  height: var(--timeline-h);
+}
+/* The strip wipes in left → right once results land (backwards only: a retained clip would cut the tooltip). */
+.dockEnter {
+  animation: wipe-x 600ms var(--ease-out) 240ms backwards;
+}
+@keyframes wipe-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dockEnter {
+    animation: fade 200ms linear backwards;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── body ─────────────────────────────────────────────────────── */
+.body {
+  overflow-x: hidden;
+}
+/* A long body ends on a 24 px fade, never on a clipped baseline; once scrolled it starts on a 16 px fade (R2R5). */
+.body[data-more='true'] {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+.body[data-scrolled='true'] {
+  -webkit-mask-image: linear-gradient(transparent, #000 16px);
+  mask-image: linear-gradient(transparent, #000 16px);
+}
+.body[data-more='true'][data-scrolled='true'] {
+  -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 24px), transparent);
+}
+.stage {
+  position: relative;
+}
+
+/* Two-beat content swap: out 160 ms ease-in-out, in 240 ms ease-out (--dir: 1 deeper, -1 back; --dir-x turns "deeper"
+   toward the reading's start, so in right to left a pass comes in from the left). */
+.swapOut {
+  animation: swap-out 160ms var(--ease-in-out) forwards;
+  pointer-events: none;
+}
+@keyframes swap-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-12px * var(--dir, 1) * var(--dir-x)));
+  }
+}
+.swapIn {
+  animation: swap-in var(--d-sm) var(--ease-out) backwards;
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(12px * var(--dir, 1) * var(--dir-x)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swapOut {
+    animation: fade-out 160ms linear forwards;
+  }
+  .swapIn {
+    animation: fade 160ms linear backwards;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Results handoff: summary blocks rise in at 0 / 60 / 120 / 180 ms (--i). */
+.enter {
+  animation: rise var(--d-md) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* The headline: a line wipe (DESIGN §5). */
+.enterWipe {
+  animation: wipe-y var(--d-md) var(--ease-out) backwards;
+}
+@keyframes wipe-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.25em);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enterWipe {
+    animation: fade 200ms linear backwards;
+  }
+}
+
+/* ── header ───────────────────────────────────────────────────── */
+.headTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+.headLeft {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.headLeft > * {
+  grid-area: 1 / 1;
+}
+.headLeft:has(.clock) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Window text and the live "verifying" line cross-fade in one slot (240 ms). */
+.headSwap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--d-sm) var(--ease-in-out);
+}
+.headSwapOff {
+  opacity: 0;
+  pointer-events: none;
+}
+.live {
+  color: var(--bone-2);
+}
+.liveDot {
+  flex: none;
+}
+.computingWord {
+  color: var(--bone-2);
+}
+.clock {
+  color: var(--bone);
+}
+.sep {
+  color: var(--bone-3);
+}
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: -2px;
+  padding: 4px 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .crumb:hover,
+  .stepBtn:hover:not(:disabled) {
+    color: var(--signal);
+  }
+  .verdict:hover .verdictLabel {
+    color: var(--bone);
+  }
+  .chip:hover {
+    border-color: var(--bone-3);
+    color: var(--bone);
+  }
+}
+.crumb:active,
+.verdict:active:not(:disabled),
+.stepBtn:active:not(:disabled) {
+  background: var(--ink-2);
+  transition-duration: 0ms;
+}
+@media (pointer: coarse) {
+  /* RS-M2: a ≥ 44 px touch target; the negative margins keep the row where it was. Positioned, so where its box
+     reaches into the rows around it (the pass title below, 4 px) the crumb keeps the tap, not the words. */
+  .crumb {
+    position: relative;
+    padding: 14px 4px;
+    margin-block: -14px;
+    margin-inline: -6px -4px;
+  }
+}
+.kbdHover {
+  display: inline-flex;
+  margin-inline-start: 2px;
+}
+/* The header action's labels share one cell: the button keeps the longest one's width (R3-8). */
+.crumbLabels {
+  display: inline-grid;
+  justify-items: end;
+}
+.crumbLabel {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.crumbLabelOff {
+  visibility: hidden;
+}
+/* Phones, results: the search bar is the way to a new search; the corner button keeps its box (no shift when it
+   turns into Close or Cancel) but shows and takes nothing. */
+.crumbHidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Desktop: "New search" as a real button (outlined, glyph + label), not a faint label. Drawn on the button itself so
+   the three labels' shared cell keeps its width. */
+.crumbOutlined {
+  height: 30px;
+  margin: -4px 0;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--bone);
+}
+.crumbOutlined:focus-visible {
+  outline-offset: 2px;
+}
+/* Its three labels (New search / Close / Cancel) share one cell sized for the longest: centred in the outline, not
+   pushed to its right edge. */
+.crumbOutlined .crumbLabels {
+  justify-items: center;
+}
+/* Touch in the wide layout (a landscape phone, a tablet): a 44 px tall target, drawn 30 px. */
+@media (pointer: coarse) {
+  .crumbOutlined {
+    position: relative;
+    z-index: 1; /* its hit area runs under the place row below */
+    height: 30px;
+    padding: 0 10px;
+    margin: -4px 0;
+  }
+  .crumbOutlined::after {
+    content: '';
+    position: absolute;
+    inset: -8px -1px; /* from inside the 1 px border: 28 + 16 = 44 */
+  }
+}
+/* The pass header's right end: the stepper, and on phones the one-tap search. */
+.headTopEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.searchIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -12px;
+  margin-inline: 0 -12px;
+  color: var(--bone-2);
+}
+.searchIcon:active {
+  color: var(--bone);
+  background: var(--ink-2);
+}
+
+/* Phones, results: the search bar (the landing field's look: its height, glyph, mono line and hairline). */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  padding: 0;
+  border-bottom: 1px solid var(--line-strong);
+  text-align: start;
+  color: var(--bone);
+}
+.searchBar:active {
+  background: var(--ink-2);
+}
+/* Results: the search bar is the whole top (owner), as tall as the two computing rows it replaces (row 1 and the place
+   row: 48 px), so nothing below moves when the results land. */
+.overviewHeadBar .searchBar {
+  height: 48px;
+  margin-top: 0;
+}
+/* Laptops: the panel header's own rule runs right under it: one line, not two. */
+.searchBarDesk {
+  gap: 12px;
+  border-bottom: 0;
+}
+.searchBarDesk .searchBarPlace {
+  font-size: var(--fs-body);
+}
+@media (hover: hover) and (pointer: fine) {
+  .searchBarDesk:hover .searchBarAction {
+    color: var(--bone);
+  }
+  .searchBarDesk:hover .searchBarGlyph {
+    color: var(--bone);
+  }
+}
+.headTopOff {
+  display: none;
+}
+.searchBar:focus-visible {
+  outline-offset: 2px;
+}
+.searchBarGlyph {
+  display: inline-flex;
+  flex: none;
+  color: var(--bone-3);
+}
+.searchBarPlace {
+  flex: 1;
+  min-width: 0;
+  /* Its own direction is the name's (dir="auto"); where it sits is the page's. Physical, because `start` would read
+     the name's direction (and Chrome has no `match-parent`). */
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 300;
+  font-size: 17px;
+}
+:root[dir='rtl'] .searchBarPlace {
+  text-align: right;
+}
+.searchBarAction {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+@media (hover: none) {
+  .kbdHover {
+    display: none;
+  }
+}
+
+/* Row 2: the place, the same node from computing into results. */
+.placeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--bone-2);
+}
+.placeRow b {
+  font-weight: 400;
+  color: var(--bone);
+}
+.coordsText {
+  color: var(--bone-2);
+}
+.tzText {
+  color: var(--bone-3);
+}
+/* One line, always (R3-8): a long place keeps its row's height; the zone (the least of the three) gives way first,
+   whole (below), instead of wrapping onto a second line when the place changes. */
+.placeRow {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.placeRow .coordsText,
+.placeRow .sep {
+  flex: none;
+}
+.placeRow b,
+.placeRow .tzText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.placeRow b {
+  flex: 0 1 auto;
+}
+.placeRow .tzText {
+  flex: 0 1000 auto;
+}
+/* What fits of the zone, measured (Headers.tsx PlaceRow): the full label, the offset alone, or nothing. */
+.tzShort,
+.placeRow[data-zone='short'] .tzFull,
+.placeRow[data-zone='none'] .tzPart {
+  display: none;
+}
+.placeRow[data-zone='short'] .tzShort {
+  display: inline;
+}
+/* Phones: the summary under the search bar, with room above it (it is the finding, not a caption to the field). */
+.mHead {
+  margin-top: 18px;
+}
+
+/* R16: inline search in the header */
+.inlineSearch {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise var(--d-sm) var(--ease-out) backwards;
+}
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.recentLabel {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  transition:
+    border-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out);
+}
+.chip:active {
+  background: var(--ink-2);
+}
+@media (pointer: coarse) {
+  .chip {
+    height: 40px;
+  }
+}
+
+/* R2R10: a share recipient's tag above the pass header */
+.sharedTag {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+  /* the whole line, wrapped on a phone, never cut before the place's name */
+  white-space: normal;
+  min-width: 0;
+}
+.sharedDot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.5em;
+  background: var(--signal);
+}
+.sharedText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A pass with a photo: the gallery steps, so the header's stepper steps aside (kept for its height). */
+.stepperOff {
+  visibility: hidden;
+  pointer-events: none;
+}
+.titleIn {
+  animation: fade 160ms linear backwards;
+}
+
+/* Phones: the replay strip's row, reserved in the pass header; it fades in when the scene replays (MOB-16). */
+.stripSlot {
+  opacity: 0;
+  transition: opacity var(--d-sm) var(--ease-out);
+}
+.stripOn {
+  opacity: 1;
+}
+
+/* Pass header */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+}
+.position {
+  margin-inline-end: 6px;
+  white-space: nowrap;
+  /* A counter is a mono label: its words (Vietnamese "trên") in capitals, as the gallery's */
+  text-transform: uppercase;
+}
+/* Narrow phones: a four-digit total, or a counter its language writes long, goes (V1); the search icon beside the
+   stepper keeps its 44 px. */
+@media (max-width: 400px) {
+  .positionTotalLong {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .positionTotalWide {
+    display: none;
+  }
+}
+.headTopEnd .searchIcon {
+  flex: none;
+}
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  color: var(--bone-2);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out);
+}
+.stepBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .stepBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .detailHead .headTop {
+    margin: -6px 0;
+  }
+}
+.passTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.passName {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  font-size: 30px;
+  line-height: calc(0.95 * var(--lh-k));
+  letter-spacing: var(--track-display);
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.passTitleCompact {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+/* R3-6, laptops up to 860 px tall: the back crumb (an arrow) and the title share one row. */
+.headInline {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.crumbIcon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  margin-inline-start: -6px;
+}
+.passTitleInline {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+.passTitleCompact svg {
+  align-self: center;
+}
+.passWhen {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  white-space: nowrap;
+}
+.placeSub {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  line-height: 1.5;
+}
+.placeSub b {
+  font-weight: 400;
+  color: var(--bone-2);
+}
+
+/* ── sections ─────────────────────────────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.section + .section {
+  margin-top: 36px;
+}
+/* Laptops: the passes notch follows the summary a little closer, so it shows on the first screen (R2R1). */
+@media (min-width: 761px) and (orientation: landscape), (min-width: 1101px) {
+  .section + .section {
+    margin-top: 28px;
+  }
+}
+/* Laptops up to 860 px tall (1280×800): closer still; the summary's own notch gives way (R2R1, see Overview). */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px), (min-width: 1101px) and (max-height: 860px) {
+  .section + .section {
+    margin-top: 20px;
+  }
+}
+.rule {
+  margin-bottom: 2px;
+}
+.headBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+/* R15: invite bar for people who arrived on a shared link */
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-block: 10px;
+  padding-inline: 12px 0;
+  border: 1px solid var(--line-strong);
+  border-inline-start: 1px solid var(--signal);
+}
+.inviteText {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--bone);
+}
+.inviteClose {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--bone-3);
+}
+@media (pointer: coarse) {
+  .inviteClose {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ── headline ─────────────────────────────────────────────────── */
+.headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-panel-h);
+  font-feature-settings: var(--feat-heading);
+  font-size: var(--fs-panel-h, 34px);
+  line-height: calc(0.98 * var(--lh-k));
+  letter-spacing: var(--track-display);
+  color: var(--bone-2);
+  text-wrap: balance;
+}
+.headline strong,
+.mHeadline strong {
+  font-weight: var(--w-strong);
+  color: var(--bone);
+}
+.headline .serif,
+.mHeadline .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--w-serif);
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+  font-size: calc(1.16em * var(--accent-k));
+  color: var(--bone);
+}
+/* A place that fits the headline's line stays on one (wholePlace.ts): the balance never splits «New / York». */
+.headline .serif[data-whole],
+.mHeadline .serif[data-whole] {
+  white-space: nowrap;
+}
+/* The headline's width for wholePlace.ts to observe: an empty block whose size the place's wrapping never changes. */
+.ruler {
+  display: block;
+  height: 0;
+}
+/* Numbers inside display sentences: the display face, tabular (V19), so "7 days, 7 satellites" match. */
+.numDisplay {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+}
+.headlineMore {
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-panel-sub);
+  font-feature-settings: var(--feat-heading);
+  font-size: var(--fs-panel-sub, 22px);
+  line-height: calc(1.05 * var(--lh-k));
+  letter-spacing: -0.01em;
+  color: var(--bone-3);
+  text-wrap: balance;
+}
+/* The second line with the week's Share at its end: one baseline, no row of its own. The row takes the line's top
+   margin (.moreInRow drops it), and the word never wraps or shrinks; the sentence wraps beside it if it must. */
+.moreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+.mMoreRow {
+  margin-top: 8px;
+}
+.moreRow > .moreInRow {
+  margin: 0;
+  min-width: 0;
+}
+/* A hairline button (as the gallery's filter and the search bar's Change are drawn), level with the line it ends: an
+   intended action at the summary's right edge, not a stray word. */
+.weekShare {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--signal);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--d-hover) var(--ease-out);
+}
+/* The tap target (44 px tall on touch) without growing the row: from inside the 1 px border, 28 + 16 = 44. */
+.weekShare::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+@media (pointer: coarse) {
+  .weekShare::after {
+    inset: -8px -4px;
+  }
+}
+.weekShare:active {
+  color: var(--bone);
+  background: var(--ink-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .weekShare:hover {
+    color: var(--bone);
+    border-color: var(--bone-3);
+  }
+}
+/* (after the base rules, so they apply) Laptops up to 860 px tall: a slightly smaller headline (R2R1). */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px), (min-width: 1101px) and (max-height: 860px) {
+  .headline {
+    font-size: 28px;
+  }
+  .headlineMore {
+    font-size: 20px;
+    margin-top: 6px;
+  }
+  /* Thai's panel headline is 30 px for English's 34 (scripts.css): the same step down here. */
+  :root[data-script='thai'] .headline {
+    font-size: 25px;
+  }
+}
+.moreProse {
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--bone-2);
+}
+.moreProse .num {
+  font-family: inherit;
+  font-size: 1em;
+  letter-spacing: inherit;
+  font-weight: inherit;
+}
+.outageHead {
+  color: var(--bone);
+}
+/* "At least" settles away in place when the final report lands (owner F, A1): no reflow of the panel. */
+.atLeast {
+  transition: opacity var(--d-sm) var(--ease-out);
+}
+.atLeastOff {
+  display: none;
+}
+/* The animated count and the words its no-break space ties to it ("1 037 снимков."): a line may break on either side
+   of the count's box even against that space, never inside this span (Summary.tsx PhotosCount). */
+.held {
+  white-space: nowrap;
+}
+/* Why there is no photo: one plain sentence under the photos line. */
+.why {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--bone-2);
+  text-wrap: pretty;
+}
+.mWhy {
+  margin: 4px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--bone-2);
+}
+.outage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.retry {
+  margin-top: 2px;
+}
+.num {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-size: 0.86em;
+}
+
+/* ── verdict readouts: 2 × 2, number + unit over the verdict's name ── */
+.verdicts {
+  display: grid;
+  /* Equal tiles: each keeps 10 px between its words and the divider, and the outer edges none, as the first's start
+     never had any; the second also carries the 1 px divider, so it gets 0.5 px more of the width. Both tiles' words
+     then have the same width (they differed by 13 px), and a long verdict name breaks alike in both columns. */
+  grid-template-columns: minmax(0, calc(50% - 0.5px)) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-block: 11px;
+  padding-inline: 0 10px;
+  text-align: start;
+  min-width: 0;
+  color: var(--bone);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.verdict:nth-child(2n) {
+  padding-inline: 10px 0;
+  border-inline-start: 1px solid var(--line);
+}
+/* Laptops: a tighter counts strip (after the base rule, so it applies), tighter still up to 860 px tall (R2R1). */
+@media (min-width: 761px) and (orientation: landscape), (min-width: 1101px) {
+  .verdict {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 860px), (min-width: 1101px) and (max-height: 860px) {
+  .verdict {
+    gap: 5px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+.verdict:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--line);
+}
+.verdict:disabled {
+  cursor: default;
+}
+.verdictTop {
+  display: flex;
+  /* A count too wide for its tile ("1.565 overvluchten" on a phone) puts its unit under the number, never into the
+     divider; English's fit one line. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.verdictTop svg {
+  align-self: center;
+}
+.verdictValue {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.verdictUnit {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.verdictLabel {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  line-height: 1.35;
+  /* A verdict name too long for its tile takes two balanced lines rather than be cut: English's fit one line on
+     laptops; "Probablemente observada" or "Pudo haber apuntado aquí" do not (LAP-09 did this for 1024 px first). */
+  text-wrap: balance;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: color var(--d-hover) var(--ease-out);
+}
+/* Thai (scripts.css): a tone mark over an upper vowel («ครั้ง», «นี้») rises 0.8 px above this 1.35 line's box, which
+   cuts its overflow. The box takes the room inside itself and gives it back outside: no layout moves. */
+:root[data-script='thai'] .verdictLabel {
+  padding-block-start: 0.1em;
+  margin-block-start: -0.1em;
+}
+.signal {
+  color: var(--signal);
+}
+.signal .verdictUnit {
+  color: color-mix(in srgb, var(--signal) 70%, transparent);
+}
+.zero {
+  color: var(--bone-3);
+}
+
+.footnote {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  color: var(--bone-3);
+  font-variant-numeric: tabular-nums;
+}
+.footnote b {
+  font-weight: 400;
+  color: var(--bone-2);
+}
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notes li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+}
+
+/* ── body copy ────────────────────────────────────────────────── */
+.prose {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: calc(1.5 * var(--lh-text-k));
+  color: var(--bone);
+  text-wrap: pretty;
+}
+.prose .num {
+  font-size: 0.84em;
+  letter-spacing: -0.01em;
+  font-weight: 350;
+}
+.unit {
+  margin-inline-start: 0.25em;
+  font-size: 0.82em;
+  color: var(--bone-2);
+}
+.blurb {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: calc(1.5 * var(--lh-text-k));
+  color: var(--bone-3);
+}
+
+/* ── readout grid ─────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+/* Each cell is a subgrid of two rows (label, value) and its Readout's box steps aside (display: contents), so a label
+   that takes two lines in a narrow phone cell ("Scan line here · local", "Elevación desde tu posición") moves its
+   neighbour's value down with its own: the two values of a row stay on one line. */
+.cell {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 4px;
+  padding-block: 11px;
+  padding-inline: 0 12px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.cell > div {
+  display: contents;
+}
+/* A label takes the cell's width and wraps there, balanced, rather than run past the cell's edge. */
+.cell > div > span:first-child {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.cell:nth-child(2n) {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line);
+}
+.cellWide {
+  grid-column: 1 / -1;
+}
+.cellWide.cell {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.cell > div > span:last-child {
+  white-space: normal;
+}
+
+/* ── phone header + body ──────────────────────────────────────── */
+/* The headline spans the sheet's width (29 px on a 393 px phone, 25 px on the smallest), so it reads as the finding
+   rather than a short line hugging the left edge. */
+.mHeadline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-panel-h);
+  font-feature-settings: var(--feat-heading);
+  font-size: clamp(25px, 7.4vw, 30px);
+  line-height: var(--lh-k);
+  letter-spacing: var(--track-display);
+  color: var(--bone-2);
+  text-wrap: balance;
+}
+.mMore {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-panel-sub);
+  font-feature-settings: var(--feat-heading);
+  font-size: 17px;
+  line-height: calc(1.1 * var(--lh-k));
+  letter-spacing: -0.005em;
+  color: var(--bone-3);
+}
+.mMore.moreProse {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.mTimeline {
+  height: 72px;
+}
+
+/* Short landscape phones (U-3): the summary in two columns, the photo beside the headline and the counts, the
+   timeline across both under them. */
+.summaryWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero head'
+    'counts counts'
+    'tl tl';
+  gap: 12px 18px;
+  align-items: start;
+}
+.summaryWide > .headBlock {
+  grid-area: head;
+}
+.summaryWide > [data-peek-end] {
+  grid-area: hero;
+}
+.summaryWide > .verdicts {
+  grid-area: counts;
+}
+.summaryWide > .mTimeline {
+  grid-area: tl;
+}
+.summaryWide .headline {
+  font-size: 24px;
+}
+.summaryWide .headlineMore {
+  margin-top: 6px;
+  font-size: 17px;
+}
+/* No photograph, and none can still come (ResultsView `open`): the words take the summary's whole width (their
+   column alone was 196 px at 844 × 390 beside an empty one, the second line 86 px beside Share, in four lines in
+   Vietnamese). */
+.summaryOpen > .headBlock {
+  grid-column: 1 / -1;
+}
+/* Beside the photo the column is narrow: where the second line and Share do not fit side by side, Share goes under
+   the line, at the same edge, and the line takes the column's width (beside it: 101 px and two lines in English, 48 px
+   and four in Portuguese). */
+.summaryWide .moreRow {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.summaryWide .weekShare {
+  margin-inline-start: auto;
+}
+
+/* The list waiting for the archives (a partial report, U-2): an instrument line, no spinner. */
+.listWait {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.listCaret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-inline-start: 6px;
+  background: var(--bone-3);
+  animation: list-caret 1s steps(1, end) infinite;
+}
+@keyframes list-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listCaret {
+    animation: none;
+  }
+}
+
+/* ── footer actions ───────────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions .primary {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 400px) {
+  .ctaLead,
+  .ctaTail {
+    display: none;
+  }
+}
+/* A label never wraps inside the button (it fits by the short labels above). */
+.actions .primary {
+  white-space: nowrap;
+}
+.iconBtn {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+/* Short landscape phones: the pass actions at the end of the header's line (U-3). */
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.headActions > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.actionsCompact {
+  flex: none;
+}
+.actionsCompact .primary {
+  flex: none;
+  padding-inline: 14px;
+}
+.actionsThree .primary {
+  flex: 1;
+}
+
+.empty {
+  padding: 32px 0;
+}
+
+/* ── stacked layouts ──────────────────────────────────────────── */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .body.body {
+    padding-top: 16px;
+  }
+  .passName {
+    font-size: 24px;
+  }
+  .passTitle {
+    margin-top: 6px;
+  }
+  .placeSub {
+    margin-top: 6px;
+  }
+}
+/* R2R6: portrait tablets: the summary headline is a 28 px two-line headline, not a phone line. */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .mHeadline {
+    font-size: 28px;
+    line-height: var(--lh-k);
+    max-width: 22ch;
+  }
+}
+
+/* Touch (U-6): the one-line pass header's back icon draws 28 px and takes a 44 px tap. */
+@media (pointer: coarse) {
+  .crumbIcon {
+    position: relative;
+  }
+  .crumbIcon::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+/* ── right to left (docs/I18N.md) ─────────────────────────────── */
+/* The dock sits on the left and slides in from there (src/ui/system/Sheet.module.css mirrors it; useInsets reads
+   where it is, so the globe frames itself in what is left). A remount mid-flow still gets no second entrance: the
+   Sheet's right-to-left animation rule would otherwise outrank .noEnter. */
+:root[dir='rtl'] .panel.noEnter {
+  animation: none;
+}
+/* Stepping through a verdict's passes is a sequence: "3 / 31 < >" reads left to right as the gallery does (ar.md),
+   its arrows keep their keys' physical meaning. */
+:root[dir='rtl'] .stepper {
+  direction: ltr;
+}

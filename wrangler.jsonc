@@ -1,0 +1,26 @@
+// Cloudflare Worker configuration for Novus: static frontend from frontend/dist plus edge API handlers in backend/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "novus",
+  "main": "backend/worker/index.ts",
+  "compatibility_date": "2026-10-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  // Option B ($0/mo Cloudflare Free default): OG_MODE="static" (< 1 ms CPU) and GEO_CRON="0" (no background cron).
+  // Option A ($5/mo Workers Paid upgrade): set OG_MODE="dynamic" and GEO_CRON="1" for live per-location resvg cards + Meteosat cuts.
+  "vars": {
+    "PRODUCTION_HOSTS": "www.novus.earth,novus.earth",
+    "OG_MODE": "static",
+    "GEO_CRON": "0"
+  },
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/s/*", "/api/*", "/place", "/place/*"]
+  },
+  "kv_namespaces": [{ "binding": "GEO_FRAMES", "id": "850fcd2c858c4eaa806bd14401a57da5" }],
+  "r2_buckets": [{ "binding": "GEO_TILES", "bucket_name": "novus-geo-tiles" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "alias": { "harfbuzzjs": "./backend/worker/harfbuzz.ts" },
+  "rules": [{ "type": "Data", "globs": ["**/*.ttf", "**/*.jpg"], "fallthrough": true }]
+}

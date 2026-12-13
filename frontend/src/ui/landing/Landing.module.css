@@ -1,0 +1,1242 @@
+/*
+ * Landing layout on the 12-column grid inside the bezel (DESIGN §4):
+ *   wide ≥ 1200px     text column spans 6 columns, left (search, chips and copy 5); globe owns the right
+ *   wide 761–1199px   text column spans 7 columns
+ *   stacked           (≤ 760px, or portrait ≤ 1100px) a compact ink panel in the bottom ~47%, the
+ *                     whole globe above it (decision 4)
+ *   short landscape   (landscape, ≤ 540px tall) copy in the right half, the globe on the left
+ *
+ * Vertical rhythm scales with the viewport height (clamped), so the column fits between the top and
+ * bottom corner readouts from 1440 × 900 down to 1280 × 720 and shorter laptop windows.
+ *
+ * Media queries copy src/lib/layout.ts by hand (CSS can't import it):
+ *   STACKED          (max-width: 760px), (orientation: portrait) and (max-width: 1100px)
+ *   WIDE             (min-width: 761px) and (orientation: landscape), (min-width: 1101px)
+ *   SHORT_LANDSCAPE  (orientation: landscape) and (max-height: 540px)
+ * Phone-only sizing stays on (max-width: 760px).
+ *
+ * Right to left every side is the logical one (inline start / end), so the page mirrors: the column is on the right,
+ * the short-landscape copy in the left half, the chip rows scroll and fade toward the left. Landing.tsx publishes
+ * the insets from where the column is, so the globe frames itself in what is left either way.
+ */
+.landing {
+  --safe-x: calc(env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px));
+  --content-w: calc(100vw - 2 * (var(--bezel-inset) + var(--margin)) - var(--safe-x));
+  --col: calc((var(--content-w) - 11 * var(--gutter)) / 12);
+  --span-7: calc(var(--col) * 7 + var(--gutter) * 6);
+  --span-6: calc(var(--col) * 6 + var(--gutter) * 5);
+  --span-5: calc(var(--col) * 5 + var(--gutter) * 4);
+  /* the search line, the rows that align with its right edge, and notes under it */
+  --search-w: min(var(--span-5), 640px);
+  /* clear of the two-line corner readouts (bezel + 14 px + 2 lines) with a 12 px breath */
+  --clear-y: 64px;
+  --gap-kicker: clamp(16px, 3.4vh, 30px);
+  --gap-sub: clamp(16px, 3.4vh, 30px);
+  --gap-search: clamp(24px, 5.4vh, 48px);
+  --gap-examples: clamp(20px, 4.4vh, 40px);
+  --gap-stats: clamp(14px, 3vh, 28px);
+  /* Landing.tsx: how long the entrance waits for the boot curtain */
+  --enter-delay: 0ms;
+  position: absolute;
+  inset: 0;
+}
+/* Doubled selector: the app layer sets pointer-events: auto on its direct children. The globe
+   behind must stay draggable through the empty parts of the landing. */
+.landing.landing {
+  pointer-events: none;
+}
+
+.column {
+  position: absolute;
+  inset-inline-start: calc(var(--bezel-inset) + var(--margin) + var(--safe-start));
+  top: calc(var(--bezel-inset) + var(--clear-y));
+  bottom: calc(var(--bezel-inset) + var(--clear-y));
+  width: var(--span-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* if it ever doesn't fit, overflow downward, never up into the top readouts */
+  justify-content: safe center;
+  pointer-events: none;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  /* each block is as wide as its text: Landing.tsx measures where the text ends for the camera */
+  align-items: flex-start;
+  pointer-events: none;
+}
+.content > * {
+  pointer-events: auto;
+}
+
+/* Return visit (back from results): one short rise of the whole column instead of the full entrance. */
+.landing[data-return] .column {
+  animation: column-rise 360ms var(--ease-out) var(--enter-delay) backwards;
+}
+@keyframes column-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ── kicker ───────────────────────────────────────────────────── */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--gap-kicker);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.kickerRule {
+  width: 24px;
+  height: 1px;
+  background: var(--bone-4);
+}
+.kickerIdx {
+  color: var(--bone-2);
+}
+.kickerSep {
+  color: var(--bone-4);
+}
+
+/* ── headline ─────────────────────────────────────────────────── */
+.headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  font-feature-settings: var(--feat-display);
+  /* never taller than the viewport allows */
+  font-size: calc(min(var(--fs-display), 11.4vh) * var(--display-k));
+  line-height: calc(0.92 * var(--lh-k));
+  letter-spacing: var(--track-display);
+  color: var(--bone);
+  font-kerning: normal;
+}
+/* Each line is a mask; pad the box so descenders and the italic's overhangs (the swash of the "y"
+   hangs left of the margin) are inside the clip while it wipes. */
+.hl {
+  padding: var(--hl-top, 0.05em) 0.08em 0.16em 0.14em;
+  margin: calc(-1 * var(--hl-top, 0.05em)) -0.08em -0.16em -0.14em;
+}
+.serif {
+  /* The one serif accent, in the signal colour: "you" is the subject, the same colour as the reticle on your spot. */
+  color: var(--signal);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: var(--w-serif);
+  font-stretch: 100%;
+  font-size: calc(1.08em * var(--accent-k));
+  line-height: 0;
+  letter-spacing: -0.015em;
+  margin-inline-end: 0.02em;
+}
+
+/* ── sub copy ─────────────────────────────────────────────────── */
+.sub {
+  margin: var(--gap-sub) 0 0;
+  max-width: min(var(--search-w), 34em);
+  font-size: clamp(15px, 1.22vw, 18px);
+  line-height: calc(1.45 * var(--lh-text-k));
+  color: var(--bone-2);
+  text-wrap: pretty;
+}
+
+/* ── search + locate ──────────────────────────────────────────── */
+.searchBlock {
+  width: var(--search-w);
+  margin-top: var(--gap-search);
+}
+/* Mask rise for blocks that must not stay clipped afterwards (the suggestion list overflows). The
+   delays follow the boot curtain (--enter-delay); once the entrance has played they are dropped, so
+   a block that is hidden and shown again (search mode) never replays it. */
+.rise {
+  animation: rise var(--d-lg) var(--ease-out) backwards;
+}
+.riseSearch {
+  animation-delay: calc(var(--enter-delay) + 540ms);
+}
+.riseExamples {
+  animation-delay: calc(var(--enter-delay) + 680ms);
+}
+.landing[data-entered] .rise {
+  animation: none;
+}
+@keyframes rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* "Use my location" lives at the end of the search line, behind a hairline divider. */
+.locateInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+}
+/* Search mode (phones): the location button as its glyph alone, beside Cancel. */
+.locateGlyphOnly {
+  justify-content: center;
+  gap: 0;
+  min-width: 44px;
+  padding: 0;
+  padding-inline: 15px 14px;
+}
+/* Search mode (phones): the way back out. Its own class: the location button's narrow-phone and short-landscape
+   rules (hidden ≤ 400 px, a 44 px icon box) must not reach it. */
+.searchCancel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0;
+  padding-inline: 14px 2px;
+  border-inline-start: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone);
+  white-space: nowrap;
+}
+/* a 44 px tall touch target, drawn no taller */
+.searchCancel::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.searchCancel:active {
+  color: var(--signal);
+}
+.locateInline:active {
+  color: var(--bone);
+  transition-duration: 0ms;
+}
+/* the ring hugs the button (its leading edge is the divider) instead of floating over the line */
+.locateInline:focus-visible {
+  outline-offset: 0;
+}
+.locStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  white-space: nowrap;
+}
+/* Locating is about "you are here": the signal colour, hard 1 Hz blink. */
+.locDot {
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+  animation: hard-blink 1s steps(1, end) infinite;
+}
+.locTime {
+  color: var(--bone-3);
+}
+@keyframes hard-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* Notes under the field. flow-root keeps the first note's margin inside, so its measured height is
+   its real footprint (see useBalance). */
+.notes {
+  display: flow-root;
+}
+/* honesty footnote: mono, bone-3 (DESIGN §7) */
+.footnote {
+  margin: 14px 0 0;
+  max-width: 58ch;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--bone-3);
+}
+/* A plain fault line in the panel language: flat ink, hairline frame, mono label. Not --warn, which
+   DESIGN reserves for data caveats. */
+.error {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 10px 10px 11px;
+  padding-inline-start: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--bone-2);
+}
+.errorLabel {
+  flex: none;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.errorText {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+}
+.errorClose {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px 0;
+  color: var(--bone-3);
+}
+.errorClose:active {
+  color: var(--bone);
+}
+
+/* ── examples ─────────────────────────────────────────────────── */
+/* As wide as the search line: the chips wrap inside it, so every right edge aligns with its hairline. */
+.examples {
+  margin-top: var(--gap-examples);
+  width: var(--search-w);
+}
+/* "02 / Or try" left, the hovered place right: the same row as the field's label + status */
+.examplesHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: var(--search-w);
+}
+.examplesHead,
+.exHint,
+.chipLead {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.exIdx {
+  color: var(--bone-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* the inline "Or try" lead of the swipeable phone row */
+.chipLead {
+  display: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  white-space: nowrap;
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out);
+}
+/* pressed: instant on, eased off */
+.chip:active {
+  color: var(--bone);
+  background: var(--ink-2);
+  transition-duration: 0ms;
+}
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* "Surprise me": the one chip in signal (a hairline and its words), so the invitation reads at a glance. */
+.chipSurprise {
+  color: var(--signal);
+  border-color: var(--signal-2);
+}
+.chipSurprise:active {
+  color: var(--signal-hover);
+  background: var(--signal-3);
+}
+.exHint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.exCoord {
+  color: var(--bone-2);
+}
+/* Coordinates are Latin notation: one left-to-right island inside the right-to-left hint. */
+:root[dir='rtl'] .exCoord {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* The header's idle hint (a mouse): a click on the globe drops a pin. */
+.pinHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--bone-3);
+  animation: pin-hint-in var(--d-md) var(--ease-out) both;
+}
+@keyframes pin-hint-in {
+  from {
+    opacity: 0;
+  }
+}
+.exSep {
+  margin: 0 0.7em;
+  color: var(--bone-4);
+}
+
+/* Under the chips: the maker's credit, then (wide screens) the link to the code, one line. */
+.foot {
+  container-type: inline-size;
+  display: flex;
+  align-items: baseline;
+  width: var(--search-w);
+  margin-top: var(--gap-stats);
+}
+.credit {
+  flex: none;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--bone-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+}
+.credit:active {
+  color: var(--signal);
+  transition-duration: 0ms;
+}
+/* The maker's Buy Me a Coffee link after the credit (LandingFoot), on wide screens. The credit always shows (owner):
+   where the two do not fit one line (.footTight, measured) the link is out of the flow, unseen but still laid out (so
+   the measurement never flips); phones and short landscape never show it (owner, 2026-11-23: no room on a phone's ink
+   panel; the computing screen, the results and About carry it there). */
+.coffee {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+}
+.footTight .coffee {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* The link's two forms: the one not shown is out of the flow, unseen, still measured (LandingFoot). */
+.coffeeLink[data-ask='full'] .askShort,
+.coffeeLink[data-ask='short'] .askFull {
+  position: absolute;
+  visibility: hidden;
+}
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 540px) {
+  .coffee {
+    display: none;
+  }
+}
+.foot {
+  position: relative;
+}
+/* The coffee link: the credit's own type and colours, and the external-link arrow after the words. */
+.footSep {
+  margin: 0 0.7em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--bone-4);
+}
+.coffeeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.coffeeLink svg {
+  flex: none;
+}
+/* While the welcome shows on the top row, the foot's link gives way: one ask on the screen at a time (LandingFoot). */
+.askAway .coffee {
+  display: none;
+}
+/* Right to left the arrow ends the line on the left, so it points up and out to the left, away from the words, as it
+   points away from them here (PassDetail's arrows lead their words, so they keep pointing right). */
+:root[dir='rtl'] .coffeeLink svg,
+:root[dir='rtl'] .welcomeArrow {
+  scale: -1 1;
+}
+
+/* The welcome (Landing.tsx Welcome): the results' bar's shape (src/ui/results/Colophon.module.css .bar), copied here
+   because the landing's chunk must not pull in the results' styles. A hairline box, the cup in signal (owner,
+   2026-12-05), the greeting in bone-2 and the ask as the link. Stacked it opens the ink panel, the greeting over the
+   ask; wide it sits on the HUD's top row on a raised plate, placed and sized by Landing.tsx. */
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-block: 10px;
+  padding-inline: 12px 0;
+  border: 1px solid var(--line-strong);
+}
+.welcomeMark {
+  flex: none;
+  color: var(--signal);
+}
+.welcomeText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  column-gap: 0.3em;
+  row-gap: 2px;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: calc(1.4 * var(--lh-text-k));
+  color: var(--bone-2);
+}
+.welcomeLead {
+  white-space: nowrap;
+}
+.welcomeLink {
+  color: var(--bone);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--bone-4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--d-hover) var(--ease-out);
+}
+.welcomeArrow {
+  margin-inline-start: 4px;
+  vertical-align: baseline;
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+.welcomeClose {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-block: -8px;
+  color: var(--bone-3);
+}
+.welcomeLink:focus-visible,
+.welcomeClose:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .welcomeLink:hover {
+    text-decoration-color: var(--bone-3);
+  }
+  .welcomeLink:hover .welcomeArrow {
+    color: var(--signal);
+  }
+  .welcomeClose:hover {
+    color: var(--bone);
+  }
+}
+@media (pointer: coarse) {
+  .welcomeClose {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* Wide: out of the column, on the top row. Unseen until it is placed, and wherever it finds no room. */
+.welcomeFloat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  margin: 0;
+  background: var(--ink-1);
+  pointer-events: auto;
+}
+.welcomeFloat[data-lines='one'] .welcomeText {
+  flex-direction: row;
+  align-items: baseline;
+}
+.welcomeFloat:not([data-lines]),
+.welcomeFloat[data-lines='none'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Touch (U-6): a 44 px tall target for the 15 px line, reaching mostly downward: the chips' own 44 px targets end
+   ~6 px above it (10 px up took the bottom 3 px of the first chip's taps at 375 and 844 px wide). */
+@media (pointer: coarse) {
+  .credit {
+    position: relative;
+  }
+  .credit::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -6px;
+    bottom: -23px;
+  }
+}
+
+/* "Use my location" in full on wide screens; the short form on phones */
+.locateLabelShort {
+  display: none;
+}
+/* The "Near me" chip is the narrow phones' form of "Use my location" (≤ 400 px, below). */
+.nearMe {
+  display: none;
+}
+.chipLocate {
+  gap: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .locateInline:hover,
+  .errorClose:hover {
+    color: var(--bone);
+  }
+  .chip:hover {
+    color: var(--bone);
+    border-color: var(--bone-3);
+    background: var(--ink-2);
+  }
+  .chipSurprise:hover {
+    color: var(--signal-hover);
+    border-color: var(--signal);
+    background: var(--signal-3);
+  }
+  .credit:hover {
+    color: var(--signal);
+  }
+}
+
+/*
+ * ── search mode, wide ─────────────────────────────────────────────
+ * When suggestions open, the copy fades and the field rises to the headline's place (--search-lift,
+ * measured by Landing.tsx), so five rows fit above the bottom readouts. Leaving, the field settles
+ * back first and the copy returns after it. The camera holds still throughout.
+ * Query: WIDE minus SHORT_LANDSCAPE (short landscape has the stacked search mode, below).
+ */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px), (min-width: 1101px) and (min-height: 541px), (min-width: 1101px) and (orientation: portrait) {
+  .column :is(.kicker, .headline, .sub, .examples, .foot) {
+    transition: opacity 240ms var(--ease-out) 120ms;
+  }
+  .searchBlock {
+    transition: transform 240ms var(--ease-in-out);
+  }
+  .landing[data-searching='true'] .column :is(.kicker, .headline, .sub, .examples, .foot) {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease-out);
+  }
+  .landing[data-searching='true'] .searchBlock {
+    transform: translateY(calc(-1 * var(--search-lift, 0px)));
+    transition: transform 480ms var(--ease-out);
+  }
+  /* Reduced motion: the field cuts to its place; the copy fades. */
+  @media (prefers-reduced-motion: reduce) {
+    .searchBlock,
+    .landing[data-searching='true'] .searchBlock {
+      transition: none;
+    }
+    .column :is(.kicker, .headline, .sub, .examples, .foot),
+    .landing[data-searching='true'] .column :is(.kicker, .headline, .sub, .examples, .foot) {
+      transition: opacity 200ms var(--ease-out);
+    }
+  }
+}
+
+/* ── short desktop windows (≈ 1280 × 720 and below) ────────────── */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 760px), (min-width: 1101px) and (max-height: 760px) {
+  .headline {
+    font-size: calc(min(var(--fs-display), 10.6vh) * var(--display-k));
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 900px), (min-width: 1101px) and (max-height: 900px) {
+  /* Not enough height for both: a locate note takes the chips' place until it is dismissed (the
+     chips are disabled while locating anyway), so the hero never moves and stays clear of the
+     corner readouts from 1440 × 900 down to 1280 × 720. Taller screens keep both. */
+  .landing[data-note] .examples {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 620px), (min-width: 1101px) and (max-height: 620px) {
+  /* the kicker is the first thing to go; the window is still in the sub copy */
+  .kicker {
+    display: none;
+  }
+}
+/* Short wide windows: a slightly tighter rhythm under the headline makes room for the credit row. */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px) and (max-height: 800px), (min-width: 1101px) and (min-height: 541px) and (max-height: 800px) {
+  .landing {
+    --gap-search: clamp(24px, 4.8vh, 48px);
+    --gap-examples: clamp(20px, 3.8vh, 40px);
+    --gap-stats: clamp(14px, 2.4vh, 28px);
+  }
+}
+/* Shorter wide windows (a 1366 x 768 laptop's browser window is ~620 px tall): a tighter rhythm, so the
+   column (chips and credit included) ends clear of the bottom-left readout down to 541 px. */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px) and (max-height: 660px), (min-width: 1101px) and (min-height: 541px) and (max-height: 660px) {
+  .landing {
+    --gap-kicker: clamp(12px, 2.6vh, 30px);
+    --gap-sub: clamp(12px, 2.6vh, 30px);
+    --gap-search: clamp(18px, 4.2vh, 48px);
+    --gap-examples: clamp(14px, 3.4vh, 40px);
+    --gap-stats: clamp(10px, 2.2vh, 28px);
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px) and (max-height: 600px), (min-width: 1101px) and (min-height: 541px) and (max-height: 600px) {
+  .headline {
+    font-size: calc(min(var(--fs-display), 9.4vh) * var(--display-k));
+  }
+  .sub {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+/* Short wide windows (1000 x 680, a 1366 x 768 laptop's browser window): the chips keep to one row, a
+   strip that fades where it continues (as on phones), so they never wrap down into the bottom-left
+   readout. The 4 px of padding keeps the focus ring inside the strip's clip; the margin gives it back. */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px) and (max-height: 760px), (min-width: 1101px) and (min-height: 541px) and (max-height: 760px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 8px -4px -4px;
+    padding: 4px;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+    mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+  }
+  .chips[data-end] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > li {
+    flex: none;
+  }
+}
+/* Shorter still: "Or try" leads the chip row instead of taking a line of its own. */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 541px) and (max-height: 700px), (min-width: 1101px) and (min-height: 541px) and (max-height: 700px) {
+  .examplesHead {
+    display: none;
+  }
+  .chips {
+    margin-top: -4px;
+  }
+  .chipLead {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding-inline-end: 4px;
+  }
+}
+
+/* ── narrower wide screens ────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .landing {
+    --search-w: var(--span-6);
+  }
+  .column {
+    width: var(--span-7);
+  }
+}
+
+/* ── stacked: phones and portrait tablets ─────────────────────── */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .landing {
+    --search-w: 100%;
+  }
+  .column {
+    top: auto;
+    inset-inline-end: calc(var(--bezel-inset) + var(--margin) + var(--safe-end));
+    bottom: calc(var(--bezel-inset) + 22px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    justify-content: flex-end;
+    isolation: isolate;
+  }
+  .content {
+    align-items: stretch;
+  }
+  /* The copy sits on a flat ink panel (hairline top, inside the bezel lines) so it stays legible
+     wherever the globe is framed: the same language as the results bottom sheet. Its top is 22 px
+     above the first line (Landing.tsx PANEL_PAD_TOP), and the camera frames the globe above it. */
+  .column::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: calc(1px - var(--margin) - env(safe-area-inset-left, 0px));
+    right: calc(1px - var(--margin) - env(safe-area-inset-right, 0px));
+    top: -22px;
+    bottom: calc(1px - 22px - env(safe-area-inset-bottom, 0px));
+    background: var(--ink-0);
+    border-top: 1px solid var(--line);
+    pointer-events: none;
+  }
+  /* Content budget (≤ 47% of the height): the window is in the sub copy; the stats are a nicety. */
+  .kicker,
+  .examplesHead,
+  .exHint {
+    display: none;
+  }
+  .headline {
+    font-size: clamp(38px, 11.2vw, 56px);
+  }
+  .sub {
+    margin-top: 12px;
+    max-width: 30em;
+    font-size: 15px;
+  }
+  .searchBlock,
+  .examples {
+    width: 100%;
+  }
+  .searchBlock {
+    margin-top: 18px;
+  }
+  .locateLabel {
+    display: none;
+  }
+  .locateLabelShort {
+    display: inline;
+  }
+  .locateInline {
+    height: 40px;
+    padding: 0;
+    padding-inline: 14px 2px;
+  }
+  .examples {
+    margin-top: 14px;
+  }
+  .foot {
+    margin-top: 12px;
+  }
+  /* One swipeable row of chips, led by "Or try", bleeding to the bezel; the fade at the trailing edge
+     says it scrolls (it lifts once the row is scrolled to its end). It is 28 px, or reaches back to the end of the
+     last whole chip where the edge would cut the next one mid-word (--chips-fade, Landing.tsx). */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--margin));
+    padding: 0 var(--margin);
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+    mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+  }
+  .chips[data-end] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .chipLead {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding-inline-end: 4px;
+  }
+  .chip {
+    height: 40px;
+    padding: 0 14px;
+  }
+}
+
+/* Search mode, stacked: a flat dim over the globe (no blur, no gradient) so the field and the list
+   read alone; the HUD chrome stays above it (Hud.module.css). The field band and the list run bezel to
+   bezel (portrait tablets cap the resting measure). */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .landing::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: var(--ink-0);
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+    pointer-events: none;
+  }
+  .landing[data-searching='true']::before {
+    opacity: 0.9;
+  }
+  .column {
+    z-index: 1;
+  }
+  .landing[data-searching='true'] .column:not([data-ghost]) .content {
+    max-width: none;
+  }
+}
+
+/* Search mode (stacked and short landscape): the field rises to the top, clear of the keyboard. The
+   frozen copy that fades out on entry (data-ghost) keeps the resting layout. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 540px) {
+  .landing[data-searching='true'] .column:not([data-ghost]) {
+    top: calc(var(--bezel-inset) + 64px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    justify-content: flex-start;
+  }
+  .landing[data-searching='true'] .column:not([data-ghost])::before {
+    display: none;
+  }
+  .landing[data-searching='true'] .column:not([data-ghost]) :is(.welcome, .kicker, .headline, .sub, .examples, .foot, .footnote, .error) {
+    display: none;
+  }
+  /* a flat ink band behind the field, edge to edge inside the bezel, so typing reads over the globe */
+  .landing[data-searching='true'] .column:not([data-ghost]) .searchBlock {
+    margin: 0 calc(-1 * var(--margin));
+    padding: 12px var(--margin) 0;
+    width: auto;
+    background: var(--ink-0);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Portrait tablets: room for a larger hero, kept to a readable measure. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .content {
+    max-width: 620px;
+  }
+  .headline {
+    font-size: clamp(56px, 9vw, 84px);
+  }
+  .sub {
+    max-width: 560px;
+    font-size: 17px;
+  }
+  .examples {
+    margin-top: 18px;
+  }
+  .locateLabel {
+    display: inline;
+  }
+  .locateLabelShort {
+    display: none;
+  }
+}
+
+/* Short phones (360 × 740, 375 × 667): tighter, so the globe keeps the top half. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .welcome {
+    margin-bottom: 12px;
+    padding-block: 8px;
+  }
+  .headline {
+    font-size: clamp(36px, 10.6vw, 40px);
+  }
+  .sub {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .searchBlock {
+    margin-top: 12px;
+  }
+  .examples {
+    margin-top: 10px;
+  }
+  .foot {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .sub {
+    line-height: 1.4;
+  }
+}
+
+/* Narrow phones: "Use my location" leaves the field (so "Search a place" has the whole line) and leads
+   the example row as a labelled "Near me" chip, in the chips' own box, type and hairline. */
+@media (max-width: 400px) {
+  .locateInline {
+    display: none;
+  }
+  .nearMe {
+    display: block;
+  }
+}
+
+/* The half-width column of a small landscape phone: "Use my location" becomes a 44 × 44 icon so
+   "Search a place" fits in full. The long label stays as the button's (visually hidden) name. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 760px) {
+  .locateInline {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-inline-end: -10px;
+  }
+  .locateLabelShort {
+    display: none;
+  }
+  .locateLabel {
+    display: inline;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── short landscape phones (844 × 390, 667 × 375) ─────────────── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .landing {
+    --search-w: 100%;
+  }
+  .column {
+    inset-inline-start: 50%;
+    inset-inline-end: calc(var(--bezel-inset) + var(--margin) + var(--safe-end));
+    top: calc(var(--bezel-inset) + 52px);
+    bottom: calc(var(--bezel-inset) + 14px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    justify-content: safe center;
+  }
+  .column::before {
+    display: none;
+  }
+  .content {
+    align-items: stretch;
+  }
+  .kicker,
+  .sub,
+  .examplesHead,
+  .exHint {
+    display: none;
+  }
+  .headline {
+    font-size: 34px;
+  }
+  .searchBlock,
+  .examples {
+    width: 100%;
+  }
+  .searchBlock {
+    margin-top: 14px;
+  }
+  .examples {
+    margin-top: 12px;
+  }
+  .foot {
+    margin-top: 10px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0;
+    margin-inline-end: calc(-1 * var(--margin));
+    padding: 0;
+    padding-inline-end: var(--margin);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+    mask-image: linear-gradient(var(--to-inline-end), #000 calc(100% - var(--chips-fade, 28px)), transparent);
+  }
+  .chips[data-end] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > li {
+    flex: none;
+  }
+  .chipLead {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding-inline-end: 4px;
+  }
+  .chip {
+    height: 40px;
+  }
+  .landing[data-searching='true'] .column:not([data-ghost]) {
+    top: calc(var(--bezel-inset) + 8px);
+  }
+}
+
+/* Larger landscape phones (844 × 390): the short label fits beside the field. */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 761px) {
+  .locateLabel {
+    display: none;
+  }
+  .locateLabelShort {
+    display: inline;
+  }
+}
+
+/* Touch: 44 px hit boxes without moving the type. */
+@media (pointer: coarse) {
+  .locateInline {
+    height: 44px;
+  }
+}
+/* Touch, swipeable chip row: the 40 px chips take 44 px taps. The row gains 4 px of padding above and
+   below (and gives it back in margin, so nothing moves) for the hit box to extend into: a scroller
+   clips what overflows its padding box (2 px exactly lost a pixel each side to sub-pixel placement at 375 px). */
+@media (pointer: coarse) and (max-width: 760px), (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .chips {
+    margin-block: -4px;
+    padding-block: 4px;
+  }
+  .chip {
+    position: relative;
+  }
+  /* Absolute insets start inside the chip's 1 px border: -3 px reaches 2 px past its border box. */
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: -3px -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation-name: fade;
+    animation-duration: 200ms;
+    animation-delay: 0ms !important;
+  }
+  .landing[data-return] .column {
+    animation: fade 200ms linear backwards;
+  }
+  .locDot {
+    animation: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A scrolled chip row (the stacked and short-wide layouts, where it is a scroller): the leading edge fades as the
+   trailing one does, so the chip leaving at the start is never hard-cut at the bezel (U-5). */
+.chips[data-scrolled] {
+  -webkit-mask-image: linear-gradient(
+    var(--to-inline-end),
+    transparent,
+    #000 28px,
+    #000 calc(100% - var(--chips-fade, 28px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    var(--to-inline-end),
+    transparent,
+    #000 28px,
+    #000 calc(100% - var(--chips-fade, 28px)),
+    transparent
+  );
+}
+.chips[data-scrolled][data-end] {
+  -webkit-mask-image: linear-gradient(var(--to-inline-end), transparent, #000 28px);
+  mask-image: linear-gradient(var(--to-inline-end), transparent, #000 28px);
+}
+
+/* Search mode (phones): the location glyph beside Cancel. Its divider is drawn 32 px tall like Cancel's (the button
+   keeps its 44 px touch box, whose own border would draw a taller line). Last in the file: it overrides the location
+   button's size rules above. */
+.locateInline.locateGlyphOnly {
+  position: relative;
+  border-inline-start: 0;
+}
+.locateInline.locateGlyphOnly::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  height: 32px;
+  margin-top: -16px;
+  border-inline-start: 1px solid var(--line-strong);
+}
+
+
+/* Phones (the chips are one swipeable row): "Surprise me" comes right after "Or try", in view without a swipe; wide
+   layouts keep it after the examples. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 540px) {
+  .chipLead {
+    order: -2;
+  }
+  .surpriseItem {
+    order: -1;
+  }
+}
+
+/* CJK and Thai (scripts.css): the phone, portrait-tablet and short-landscape heroes above are fixed sizes that never
+   read --display-k, so Han, kana and hangul came out at the full English size there, a much heavier block than the
+   condensed Latin, and Thai at its taller leading pushed the sheet up the globe. Each line takes the factor itself;
+   English and every other script never match this rule. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 540px) {
+  :root:is([data-script='cjk'], [data-script='thai']) .hl {
+    font-size: calc(1em * var(--display-k));
+  }
+}
