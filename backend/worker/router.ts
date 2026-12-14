@@ -22,10 +22,10 @@
  * WebAssembly, so worker/router.test.ts can run it under Node.
  */
 import { isProductionHost } from '../api/_lib/env.js'
-import { CACHE_LAYERS, CUT_MAX_PX, CUT_MIN_PX } from '@shared/imagery/geoGrid'
-import { isPlacePath } from '@shared/seo/placePage'
-import { isReader } from '@shared/seo/reader'
-import { readerPage } from '@shared/seo/readerPage'
+import { CACHE_LAYERS, CUT_MAX_PX, CUT_MIN_PX } from '../../shared/imagery/geoGrid.js'
+import { isPlacePath } from '../../shared/seo/placePage.js'
+import { isReader } from '../../shared/seo/reader.js'
+import { readerPage } from '../../shared/seo/readerPage.js'
 
 /** Link unfurlers: the fetchers that read a pasted link's Open Graph tags, by user agent. */
 export const UNFURLER_UA =

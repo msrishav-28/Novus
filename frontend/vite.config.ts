@@ -8,7 +8,8 @@ import { PLACE_PREFIX } from '../shared/seo/placePage.ts'
 import { blockerNames } from '../scripts/blockerNames.ts'
 
 function siteOrigin(env: Record<string, string>): string {
-  return (env.VITE_SITE_ORIGIN || 'https://www.novus.earth').replace(/\/+$/, '')
+  const vercelProd = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : ''
+  return (env.VITE_SITE_ORIGIN || vercelProd || 'https://www.novus.earth').replace(/\/+$/, '')
 }
 
 const PURE_UI_MODULES = /src[\\/]ui[\\/]system[\\/](Sheet|sheetMath)\.tsx?$/
@@ -128,7 +129,7 @@ function withLocaleBoot(html: string, preload: Record<string, string[]> | undefi
 }
 
 function appVersion(): string {
-  const sha = process.env.WORKERS_CI_COMMIT_SHA || ''
+  const sha = process.env.VERCEL_GIT_COMMIT_SHA || process.env.WORKERS_CI_COMMIT_SHA || ''
   const v = process.env.VITE_APP_VERSION || sha.slice(0, 7) || process.env.npm_package_version || 'dev'
   return /^[A-Za-z0-9._-]{1,24}$/.test(v) ? v : 'dev'
 }

@@ -23,7 +23,7 @@
  * The URL says which (coord_crs), so a plan read back from a URL (tonePlanForUrl) knows its geometry. The cloud
  * mask is always geographic (maskUrl): one request per capture and place, whatever the crop's geometry.
  */
-import { gridBearingOfNorthDeg, utmForward, utmInverse, utmZoneAt, utmZoneOf } from './utm'
+import { gridBearingOfNorthDeg, utmForward, utmInverse, utmZoneAt, utmZoneOf } from './utm.js'
 
 export type ToneCollection = 'sentinel-2-l2a' | 'landsat-c2-l2'
 /** [west, south, east, north]: degrees for a geographic crop, metres on the grid for a native one. */

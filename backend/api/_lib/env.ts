@@ -47,7 +47,8 @@ export function isProductionHost(hostname: string): boolean {
     ?.split(',')
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean)
-  return !hosts?.length || hosts.includes(hostname.toLowerCase())
+  if (!hosts?.length) return env('VERCEL_ENV') !== 'preview'
+  return hosts.includes(hostname.toLowerCase())
 }
 
 /** Bare host for the card footer ("overflight.app"); empty for local/dev hosts, which are hidden. */

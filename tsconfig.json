@@ -1,5 +1,15 @@
 {
   "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "jsx": "react",
+    "types": ["node"],
     "paths": {
       "@/*": ["./frontend/src/*"],
       "@shared/*": ["./shared/*"],

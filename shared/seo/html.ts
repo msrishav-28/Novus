@@ -6,9 +6,9 @@
  * screen reader read the title in the right language, and the one visible line ("Opening Watched") comes from the
  * card catalog. English pages are byte for byte what they always were.
  */
-import { cardMessages } from '@shared/i18n/card/index'
-import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from '@shared/i18n/locales'
-import { isAccent, plain } from '@shared/i18n/parts'
+import { cardMessages } from '../i18n/card/index.js'
+import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from '../i18n/locales.js'
+import { isAccent, plain } from '../i18n/parts.js'
 
 /** Escape for HTML text and double-quoted attribute values. */
 export function esc(s: string): string {

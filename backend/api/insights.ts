@@ -6,15 +6,15 @@
  * `x-goog-api-key` header, verifies every citation/number via `verifyCitations`, and caches
  * verified insights for 5 minutes on rounded coordinates + bundle digest.
  */
-import { assessObservability } from '@shared/monitoring/hazards'
+import { assessObservability } from '../../shared/monitoring/hazards.js'
 import {
   buildDeterministicInsight,
   buildEvidenceBundle,
   extractCitationIds,
   validateMonitoringReport,
   verifyCitations,
-} from '@shared/monitoring/evidence'
-import type { EvidenceItem } from '@shared/monitoring/types'
+} from '../../shared/monitoring/evidence.js'
+import type { EvidenceItem } from '../../shared/monitoring/types.js'
 import { MAX_BODY_BYTES, readUtf8BodyCapped } from './e.js'
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'

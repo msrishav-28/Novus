@@ -24,8 +24,8 @@
  * (api/og.tsx) and by the app only with a share (src/ui/share/measure.ts), so a search never downloads the tables. It
  * imports nothing but its tables, so the app's chunk of it is the two modules alone.
  */
-import { ARABIC_FROM, ARABIC_WIDTHS, BRAND_FILES, KERNING, THAI_FROM, THAI_WIDTHS, WIDTHS, WIDTH_RANGES } from './cardWidths.gen'
-import type { Locale } from '@shared/i18n/locales'
+import { ARABIC_FROM, ARABIC_WIDTHS, BRAND_FILES, KERNING, THAI_FROM, THAI_WIDTHS, WIDTHS, WIDTH_RANGES } from './cardWidths.gen.js'
+import type { Locale } from '../i18n/locales.js'
 
 /** The headline's two faces: the condensed display (its text parts) and the serif italic (its accent, the place). */
 export type HeadRole = 'display' | 'serif'

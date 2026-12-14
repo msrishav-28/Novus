@@ -31,11 +31,11 @@
  * except the licence credit, which is English and uppercased as English (Chip.lang). Units keep their case in every
  * renderer ("10 m", "1 km", a readout's "km": ./i18n/units.ts).
  */
-import type * as Measure from './cardMeasure'
-import { cardMessages, type CardMessages } from '@shared/i18n/card/index'
-import { fmt } from '@shared/i18n/format'
-import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from '@shared/i18n/locales'
-import { accent, isAccent, plain, type Part, type Rich } from '@shared/i18n/parts'
+import type * as Measure from './cardMeasure.js'
+import { cardMessages, type CardMessages } from '../i18n/card/index.js'
+import { fmt } from '../i18n/format.js'
+import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from '../i18n/locales.js'
+import { accent, isAccent, plain, type Part, type Rich } from '../i18n/parts.js'
 
 export type { Locale, Rich }
 

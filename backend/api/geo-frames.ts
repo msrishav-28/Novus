@@ -13,7 +13,7 @@
  *   200  application/json · 405 · 503 the store is missing (local dev without the Worker) or unreadable
  */
 import { listedFrames } from './_lib/geoFill.js'
-import { CACHE_LAYERS } from '@shared/imagery/geoGrid.js'
+import { CACHE_LAYERS } from '../../shared/imagery/geoGrid.js'
 import { loadFrames, plain, type GeoServe } from './_lib/geoServe.js'
 
 export async function handleGeoFrames(req: Request, deps: GeoServe | null): Promise<Response> {

@@ -4,10 +4,10 @@
  * Element 84 Earth Search STAC (Sentinel-2 optical & Sentinel-1 SAR) + NASA FIRMS NOAA-20/21 +
  * Rothfusz Heat Index + IPCC Tier-1 exposure + [E1..E7] Evidence Bundle.
  */
-import { assessImpact } from '@shared/monitoring/impact'
-import { assessMonitoring } from '@shared/monitoring/hazards'
-import { buildDeterministicInsight, buildEvidenceBundle } from '@shared/monitoring/evidence'
-import type { MonitoringCapture } from '@shared/monitoring/types'
+import { assessImpact } from '../../shared/monitoring/impact.js'
+import { assessMonitoring } from '../../shared/monitoring/hazards.js'
+import { buildDeterministicInsight, buildEvidenceBundle } from '../../shared/monitoring/evidence.js'
+import type { MonitoringCapture } from '../../shared/monitoring/types.js'
 import {
   aqiQueryUrl,
   floodQueryUrl,
@@ -18,7 +18,7 @@ import {
   type OpenMeteoAqiResponse,
   type OpenMeteoFloodResponse,
   type OpenMeteoForecastResponse,
-} from '@shared/monitoring/weatherAndAir'
+} from '../../shared/monitoring/weatherAndAir.js'
 import { FIRMS_SENSORS, queryFirmsHotspots, splitAntimeridianBboxes } from './firms.js'
 
 export const ES_STAC_SEARCH = 'https://earth-search.aws.element84.com/v1/search'

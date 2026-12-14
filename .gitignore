@@ -6,6 +6,9 @@ frontend/dist/
 dist/
 *.tsbuildinfo
 
+# Vercel local link & build output
+.vercel/
+
 # Cloudflare Workers local state & secrets
 .wrangler/
 .dev.vars
@@ -23,3 +26,5 @@ dist/
 coverage/
 npm-debug.log*
 yarn-debug.log*
+
+.vercel

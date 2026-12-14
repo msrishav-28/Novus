@@ -9,7 +9,7 @@
  *
  * Tiles a frame does not have (off the disc, a daylight product in the dark) are black, as EUMETSAT draws them.
  */
-import { MOSAIC_PX, TILE_PX, TILES, type GridWindow } from '@shared/imagery/geoGrid'
+import { MOSAIC_PX, TILE_PX, TILES, type GridWindow } from '../../../shared/imagery/geoGrid.js'
 
 interface Taps {
   /** First grid pixel each output pixel reads */

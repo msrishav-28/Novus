@@ -29,7 +29,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bundled } from './bundled.js'
-import { LOCALE_INFO, type Locale } from '@shared/i18n/locales'
+import { LOCALE_INFO, type Locale } from '../../../shared/i18n/locales.js'
 
 export const FONT = {
   display: 'Overflight Display', // Instrument Sans, wdth 75 / wght 560

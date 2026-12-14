@@ -58,15 +58,15 @@ import {
   type Prim,
   type ScaleBar,
   type Tone,
-} from '@shared/card/cardSpec'
-import { cardMessages } from '@shared/i18n/card/index'
-import { DEFAULT_LOCALE, LOCALE_INFO, type Locale, type Script } from '@shared/i18n/locales'
-import { isAccent, plain, type Rich } from '@shared/i18n/parts'
-import { capsExceptUnits } from '@shared/i18n/units'
+} from '../../../shared/card/cardSpec.js'
+import { cardMessages } from '../../../shared/i18n/card/index.js'
+import { DEFAULT_LOCALE, LOCALE_INFO, type Locale, type Script } from '../../../shared/i18n/locales.js'
+import { isAccent, plain, type Rich } from '../../../shared/i18n/parts.js'
+import { capsExceptUnits } from '../../../shared/i18n/units.js'
 import { bundled } from './bundled.js'
-import { textPx } from '@shared/card/cardMeasure'
+import { textPx } from '../../../shared/card/cardMeasure.js'
 import { cardFamily } from './fonts.js'
-import { WORDMARK_ASPECT, wordmarkSvg } from '@shared/card/wordmark'
+import { WORDMARK_ASPECT, wordmarkSvg } from '../../../shared/card/wordmark.js'
 import { box, h, type Child } from './h.js'
 
 export { CARD_H, CARD_W, PLATE, niceLength }

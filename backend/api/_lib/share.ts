@@ -23,13 +23,13 @@ import {
   type MonitorInput,
   type SummaryInput,
   type SummaryLook,
-} from '@shared/card/cardSpec'
+} from '../../../shared/card/cardSpec.js'
 import { supabaseConfig } from './env.js'
-import { cardMessages, type CardWhen } from '@shared/i18n/card/index'
+import { cardMessages, type CardWhen } from '../../../shared/i18n/card/index.js'
 // Every language's card copy for the server's cards and pages (the app never imports this module).
-import '@shared/i18n/card/server'
-import { DEFAULT_LOCALE, LOCALE_INFO, isLocale, type Locale } from '@shared/i18n/locales'
-import type { Rich } from '@shared/i18n/parts'
+import '../../../shared/i18n/card/server.js'
+import { DEFAULT_LOCALE, LOCALE_INFO, isLocale, type Locale } from '../../../shared/i18n/locales.js'
+import type { Rich } from '../../../shared/i18n/parts.js'
 
 export type Verdict = 'imaged' | 'likely' | 'could' | 'overhead'
 

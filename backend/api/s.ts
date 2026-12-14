@@ -30,9 +30,9 @@
  * default card included). The people the page hands on are not given `l`: the app speaks their browser's language.
  */
 import { siteOrigin } from './_lib/env.js'
-import { sharePageHtml } from '@shared/seo/html.js'
-import { cardMessages } from '@shared/i18n/card/index.js'
-import { DEFAULT_LOCALE, type Locale } from '@shared/i18n/locales.js'
+import { sharePageHtml } from '../../shared/seo/html.js'
+import { cardMessages } from '../../shared/i18n/card/index.js'
+import { DEFAULT_LOCALE, type Locale } from '../../shared/i18n/locales.js'
 import {
   CARD_VERSION,
   DEEP_LINK_PASS_KEYS,

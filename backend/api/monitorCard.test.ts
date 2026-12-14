@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import { buildMonitorSpec } from '@shared/card/cardSpec.js'
 import { monitorDescription, monitorFromParams, monitorTitle } from './_lib/share.js'
-import { handleOg } from './og.tsx'
+import { handleOg } from './og.ts'
 import { handleSharePage } from './s.ts'
 
 describe('Novus Monitor share card & Option B/A toggle', () => {

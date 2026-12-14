@@ -2,8 +2,8 @@
  * Ecological, agricultural, and watershed impact metrics computed directly from AOI radius and hazard scores
  * using published IPCC Tier-1 temperate/tropical mixed biomass constants (150 tC/ha, 44/12 CO2 stoichiometry).
  */
-import { riskLevelFor } from './hazards'
-import type { ImpactAssessment, MonitoringReport } from './types'
+import { riskLevelFor } from './hazards.js'
+import type { ImpactAssessment, MonitoringReport } from './types.js'
 
 const IPCC_BIOMASS_TC_PER_HA = 150
 const CO2_PER_CARBON = 44 / 12

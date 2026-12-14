@@ -14,8 +14,8 @@ import type {
   RiskLevel,
   TrustTier,
   WeatherSnapshot,
-} from './types'
-import { missingWeatherFields } from './weatherAndAir'
+} from './types.js'
+import { missingWeatherFields } from './weatherAndAir.js'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const round1 = (v: number) => Math.round(v * 10) / 10

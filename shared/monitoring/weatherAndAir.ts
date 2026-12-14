@@ -1,4 +1,4 @@
-import type { AirQualitySnapshot, AqiCategory, FloodSnapshot, WeatherSnapshot } from './types'
+import type { AirQualitySnapshot, AqiCategory, FloodSnapshot, WeatherSnapshot } from './types.js'
 
 export const OPEN_METEO_WEATHER = 'https://api.open-meteo.com/v1/forecast'
 export const OPEN_METEO_AQI = 'https://air-quality-api.open-meteo.com/v1/air-quality'

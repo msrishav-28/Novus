@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Server-side tests for the share page, the OG card and their helpers.
  *   npx vitest run --config scripts/backend-vitest.config.ts
  * Fixtures are real-shaped (Sentinel-2C over Waterloo); network calls are mocked except where the
@@ -449,7 +449,7 @@ describe('share page', () => {
 
 describe('og card', () => {
   it('draws a right-to-left link in English: satori has no bidirectional layout', async () => {
-    const { cardLocale } = (await import('../og.tsx' as string)) as { cardLocale: (l: string) => string }
+    const { cardLocale } = (await import('../og.ts' as string)) as { cardLocale: (l: string) => string }
     expect(cardLocale('ar')).toBe('en')
     expect(['ja', 'de', 'uk', 'ru', 'vi', 'en'].map(cardLocale)).toEqual(['ja', 'de', 'uk', 'ru', 'vi', 'en'])
   })
@@ -457,7 +457,7 @@ describe('og card', () => {
     // Pass-through spy: the renderer reads its WebAssembly from node_modules, and the card itself must not
     // reach any remote host.
     const fetch = vi.spyOn(globalThis, 'fetch')
-    const { handleOg } = (await import('../og.tsx' as string)) as { handleOg: (r: Request) => Promise<Response> }
+    const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const res = await handleOg(new Request('https://overflight.app/api/og'))
     const buf = new Uint8Array(await res.arrayBuffer())
     expect(res.status).toBe(200)
@@ -481,7 +481,7 @@ describe('og card', () => {
     const qN = new URLSearchParams(q)
     qN.set('sv', '12')
     expect(buildCardSpec(cardInputFromShare(shareFromParams(qN)!, 'overflight.app')).lead).toBe('12 satellites watched')
-    const { handleOg } = (await import('../og.tsx' as string)) as { handleOg: (r: Request) => Promise<Response> }
+    const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const res = await handleOg(new Request(image))
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toBe('image/jpeg')
@@ -491,7 +491,7 @@ describe('og card', () => {
 
   it('renders a summary link’s card offline: the N / K headline over the instrument face (R3-13)', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))))
-    const { handleOg } = (await import('../og.tsx' as string)) as { handleOg: (r: Request) => Promise<Response> }
+    const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const q = 'kind=summary&q=43.47,-80.54&n=Waterloo&sv=256&sc=31,220,1544,66&sw=1793678400000&bc=sentinel-2-l2a&bi=S2C_MSIL2A_20261101T161421_R140_T17TNJ_20261102T164803&bs=Sentinel-2C&bt=1793549661025&bg=10&v=5'
     const res = await handleOg(new Request(`https://www.watched.earth/api/og?${q}`))
     expect(res.status).toBe(200)
@@ -505,7 +505,7 @@ describe('og card', () => {
   })
 
   it('bakes the default card from a lossless PNG (R3-15)', async () => {
-    const { defaultCardPng } = (await import('../og.tsx' as string)) as { defaultCardPng: (host: string) => Promise<Uint8Array> }
+    const { defaultCardPng } = (await import('../og.ts' as string)) as { defaultCardPng: (host: string) => Promise<Uint8Array> }
     const png = await defaultCardPng('')
     expect([...png.slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
     // IHDR: 1200 × 630
@@ -514,7 +514,7 @@ describe('og card', () => {
   })
 
   it('encodes a card from resvg’s own pixels: byte for byte the JPEG its lossless PNG gives', async () => {
-    const og = (await import('../og.tsx' as string)) as { handleOg: (r: Request) => Promise<Response>; defaultCardPng: (host: string) => Promise<Uint8Array> }
+    const og = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response>; defaultCardPng: (host: string) => Promise<Uint8Array> }
     const request = new Request('https://www.watched.earth/api/og')
     const served = new Uint8Array(await (await og.handleOg(request)).arrayBuffer())
     // The way a card was made until 2026-12-03: resvg's PNG file, read back, its red, green and blue encoded.
@@ -531,7 +531,7 @@ describe('og card', () => {
   })
 
   it('gives a pixel that is not opaque the colour its PNG would hold', async () => {
-    const { cardJpeg } = (await import('../og.tsx' as string)) as { cardJpeg: (p: { data: Uint8Array; width: number; height: number }) => Uint8Array }
+    const { cardJpeg } = (await import('../og.ts' as string)) as { cardJpeg: (p: { data: Uint8Array; width: number; height: number }) => Uint8Array }
     const side = 16
     const multiplied = new Uint8Array(side * side * 4)
     const straight = new Uint8Array(side * side * 4)
@@ -569,7 +569,7 @@ describe('og card', () => {
 
   it('caches an uncroppable capture as final without asking any archive', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
-    const { handleOg } = (await import('../og.tsx' as string)) as { handleOg: (r: Request) => Promise<Response> }
+    const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const q = 'place=Waterloo&lat=43.47&lon=-80.54&verdict=imaged&sat=Sentinel-2C&collection=sentinel-2-l2a&item=S2C_T17TNJ_20261101T161421_L2A'
     const res = await handleOg(new Request(`https://overflight.app/api/og?${q}`))
     expect(res.status).toBe(200)
@@ -650,7 +650,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
 
   describe('the card and EUMETSAT’s map service', () => {
     type Og = (r: Request) => Promise<Response>
-    const og = async () => ((await import('../og.tsx' as string)) as { handleOg: Og }).handleOg
+    const og = async () => ((await import('../og.ts' as string)) as { handleOg: Og }).handleOg
     const FRAME = { collection: 'eumetsat-meteosat-0deg', itemId: `mtg_fd:rgb_geocolour@${AT}`, provider: 'eumetsat', gsdM: 2000, datetime: Date.parse(AT) }
     const stored = (capture: Record<string, unknown>) => ({ ...ROW, placeLabel: 'Paris', lat: 48.86, lon: 2.35, satName: 'Meteosat-12', norad: 54743, tClosest: Date.parse(AT), capture })
     /** A database holding one share, and a map service answering `eumetsat()`; which hosts were asked. */
@@ -709,7 +709,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
     it('keeps every parameter a card reads in its cache key (a new one left out would share another card’s entry)', async () => {
       const { cardCacheQuery, CARD_VERSION } = await import('./share.js')
       const { readFileSync } = await import('node:fs')
-      const read = [...(readFileSync('backend/api/_lib/share.ts', 'utf8') + readFileSync('backend/api/og.tsx', 'utf8')).matchAll(/(?:\bq|searchParams)\.get\('([a-z]+)'\)/g)].map((m) => m[1])
+      const read = [...(readFileSync('backend/api/_lib/share.ts', 'utf8') + readFileSync('backend/api/og.ts', 'utf8')).matchAll(/(?:\bq|searchParams)\.get\('([a-z]+)'\)/g)].map((m) => m[1])
       expect(new Set(read).size).toBeGreaterThan(30)
       for (const name of new Set(read)) {
         // The version and the language are kept in their own form (the current version; a language we speak).

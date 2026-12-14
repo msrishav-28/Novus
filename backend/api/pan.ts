@@ -17,7 +17,7 @@
  *        (now, or within the last 15 minutes) or unreachable
  *   503  not configured
  */
-import { parsePanQuery, processBody } from '@shared/imagery/pan.js'
+import { parsePanQuery, processBody } from '../../shared/imagery/pan.js'
 
 const TOKEN_URL = 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token'
 const PROCESS_URL = 'https://sh.dataspace.copernicus.eu/api/v1/process'

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Render share cards locally, without a server: import the /api/og handler, call it with
  * Request objects and write the cards, each named by its response's content-type (R3-15: /api/og
  * answers JPEG since R2SH4, so the files are og-*.jpg; anything else keeps its own extension).
@@ -118,8 +118,8 @@ const CASES: Record<string, Record<string, string>> = {
 async function main() {
   await loadEnv()
   // Imported through a variable: tsconfig.node.json has no `jsx` setting, and TypeScript refuses to
-  // resolve a static import of a .tsx module without one (even though og.tsx contains no JSX).
-  const ogModule = '@backend/api/og.tsx'
+  // resolve a static import of a .tsx module without one (even though og.ts contains no JSX).
+  const ogModule = '@backend/api/og.ts'
   const { handleOg, defaultCardPng } = (await import(ogModule)) as {
     handleOg: (request: Request) => Promise<Response>
     defaultCardPng: (host: string) => Promise<Uint8Array>

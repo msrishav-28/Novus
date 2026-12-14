@@ -18,5 +18,5 @@
       "@backend/*": ["./*"]
     }
   },
-  "include": ["api", "worker", "../shared", "../scripts", "../frontend/vite.config.ts", "../frontend/vite.admin.config.ts"]
+  "include": ["api", "worker", "../api", "../shared", "../scripts", "../frontend/vite.config.ts", "../frontend/vite.admin.config.ts"]
 }

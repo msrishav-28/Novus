@@ -22,7 +22,7 @@
  */
 import { cutSquare, tilesOf } from './_lib/geoCut.js'
 import { GEOSERVER, findFrame } from './_lib/geoFill.js'
-import { CACHE_LAYERS, CUT_HALF_KM, CUT_MAX_PX, CUT_MIN_PX, hasTile, isoSecond, squareAround, tileKey, windowAround } from '@shared/imagery/geoGrid.js'
+import { CACHE_LAYERS, CUT_HALF_KM, CUT_MAX_PX, CUT_MIN_PX, hasTile, isoSecond, squareAround, tileKey, windowAround } from '../../shared/imagery/geoGrid.js'
 import { loadFrames, loadTile, type GeoServe } from './_lib/geoServe.js'
 
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00Z$/

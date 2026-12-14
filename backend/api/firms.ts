@@ -4,7 +4,7 @@
  * (NOAA-20 and NOAA-21; MODIS Terra & VIIRS S-NPP retired in 2026).
  * Degrades cleanly with 200 { configured: false, hotspots: [] } when FIRMS_MAP_KEY is unset.
  */
-import type { FirmsHotspot } from '@shared/monitoring/types'
+import type { FirmsHotspot } from '../../shared/monitoring/types.js'
 
 export const FIRMS_SENSORS = ['VIIRS_NOAA20_NRT', 'VIIRS_NOAA21_NRT'] as const
 const KM_PER_DEG_LAT = 111.32

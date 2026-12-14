@@ -2,7 +2,7 @@
  * Citation-locked Evidence Bundle, deterministic brief builder, strict CITECHECK-style citation
  * verifier (reconciling [Ex] IDs, numeric claims, and optical abstention), and runtime sanitizer.
  */
-import { assessObservability, computeTrustTier, HAZARD_LABELS, HAZARD_LIMITATIONS, pickDominantHazard, riskLevelFor, seaLevelPressureHpa } from './hazards'
+import { assessObservability, computeTrustTier, HAZARD_LABELS, HAZARD_LIMITATIONS, pickDominantHazard, riskLevelFor, seaLevelPressureHpa } from './hazards.js'
 import type {
   AirQualitySnapshot,
   AqiCategory,
@@ -18,7 +18,7 @@ import type {
   RiskLevel,
   TrustTier,
   WeatherSnapshot,
-} from './types'
+} from './types.js'
 
 const RISK_LEVELS = new Set<RiskLevel>(['LOW', 'MODERATE', 'HIGH', 'EXTREME'])
 const TRUST_TIERS = new Set<TrustTier>(['High', 'Moderate', 'Limited'])

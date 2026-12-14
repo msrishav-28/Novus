@@ -28,7 +28,7 @@
  * white. Radar has no colour; the tint only says "this is not a photograph", and the brightness is the backscatter,
  * as measured. No data stays (0, 0, 0), as in every photo.
  */
-import { boxAround, nativeBox, placeGrid } from './toneRender'
+import { boxAround, nativeBox, placeGrid } from './toneRender.js'
 
 const PC_DATA = 'https://planetarycomputer.microsoft.com/api/data/v1'
 export const RADAR_COLLECTION = 'sentinel-1-rtc'

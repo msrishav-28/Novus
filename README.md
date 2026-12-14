@@ -2,7 +2,8 @@
 
 ![React 19](https://img.shields.io/badge/Frontend-React_19_%2B_Vite_8-61DAFB?style=flat-square&logo=react&logoColor=07080A)
 ![Three.js](https://img.shields.io/badge/3D_Globe-Three.js_WebGL-ECE8E0?style=flat-square&logo=threedotjs&logoColor=07080A)
-![TypeScript 7](https://img.shields.io/badge/Language-TypeScript_7-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/Language-TypeScript_5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vercel Fluid Compute](https://img.shields.io/badge/Vercel-Fluid_Compute_Node_24-000000?style=flat-square&logo=vercel&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Edge-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Database-Supabase_RLS-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![MIT License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
@@ -15,18 +16,19 @@ Real-time orbital imagery discovery, multi-sensor Earth observation, and physica
 flowchart LR
   Client["Browser App (React 19 + Three.js + WebGL)"] -->|Place Search| Geo["Offline Gazetteer & Geocoders"]
   Client -->|Imagery & Cloud Masks| Archives["Planetary Computer / Earth Search / NASA GIBS / EUMETSAT"]
-  Client -->|Telemetry & Briefs| Worker["Cloudflare Worker (backend/worker/router.ts)"]
-  Worker -->|/api/analyze & /api/firms| Feeds["Open-Meteo (Weather, AQI, GloFAS) + FIRMS + Earth Search STAC"]
-  Worker -->|/api/insights| Brief["Server-Verified Evidence [E1..E7] + Optional Gemini 2.5 Flash"]
-  Worker -->|/s/:id & /api/og| Share["Static /og-default.png (Option B) or Dynamic satori/resvg (Option A)"]
+  Client -->|Telemetry & Briefs| Runtime["Vercel Functions (api/*.ts) / Cloudflare Worker (backend/worker/router.ts)"]
+  Runtime -->|/api/analyze & /api/firms| Feeds["Open-Meteo (Weather, AQI, GloFAS) + FIRMS + Earth Search STAC"]
+  Runtime -->|/api/insights| Brief["Server-Verified Evidence [E1..E7] + Optional Gemini 2.5 Flash"]
+  Runtime -->|/s/:id & /api/og| Share["Dynamic satori/resvg (Vercel Hobby / Workers Option A) or Static /og-default.png"]
   Client -->|Shares, Watchlist, Telemetry| DB["Supabase PostgreSQL (database/migrations/0001..0036)"]
 ```
 
-Novus runs natively on **Cloudflare Workers + Static Assets** and **Supabase Free** (`$0/mo` default via **Option B**: `OG_MODE="static"`, `GEO_CRON="0"`), with a zero-code-change upgrade to **Option A** (`$5/mo` Workers Paid: `OG_MODE="dynamic"`, `GEO_CRON="1"`).
+Novus runs natively on **Vercel Hobby (`$0/mo`, Node 24 Fluid Compute with static dist + Web-standard `api/*.ts` handlers)** and **Cloudflare Workers + Static Assets** (`$0/mo` default via **Option B**: `OG_MODE="static"`, `GEO_CRON="0"`, or **Option A** `$5/mo` Workers Paid: `OG_MODE="dynamic"`, `GEO_CRON="1"`), paired with optional **Supabase Free**.
 
 ```text
+api/          Vercel Node.js 24 Web-standard serverless endpoints wrapping backend/api/*
 frontend/     React 19 + Three.js 3D Earth UI, WebGL globe shaders, pixel worker, WCAG 2.2 AA AOI search, timelapse export
-backend/      Cloudflare Worker router & edge APIs (/api/analyze, /api/firms, /api/insights, /api/og, /api/s, /api/e, /api/pan, /api/geo)
+backend/      Shared edge/serverless handlers (/api/analyze, /api/firms, /api/insights, /api/og, /api/s, /api/e, /api/pan, /api/geo) & Worker router
 shared/       Pure TypeScript domain core: hazard models, GloFAS river discharge, Rothfusz Heat Index, IPCC Tier-1 impacts, [E1..E7] verifier, i18n
 database/     PostgreSQL / Supabase SQL migrations (0001_init..0036_novus_monitor) + SQL verification tests
 scripts/      Build-time static SEO generator (2,000+ place pages), favicon/PNG builder, font subsetters, HarfBuzz WASM tools
@@ -55,7 +57,7 @@ scripts/      Build-time static SEO generator (2,000+ place pages), favicon/PNG 
 
 ### For Developers & Operators
 - [Architecture & Module Contracts](./docs/ARCHITECTURE.md) — Monorepo modules, STAC/GIBS/EUMETSAT/Open-Meteo data contracts, Worker caching, and database RPCs.
-- [Deployment Guide (Option B `$0/mo` vs Option A `$5/mo`)](./docs/DEPLOYMENT.md) — Cloudflare Free vs Workers Paid, Supabase Free setup, and GitHub Actions CI/CD.
+- [Deployment Guide (Vercel `$0/mo` & Cloudflare Workers)](./docs/DEPLOYMENT.md) — Vercel Fluid Compute Node 24, Cloudflare Free vs Workers Paid, Supabase Free setup, and GitHub Actions CI/CD.
 - [Self-Hosting Guide](./docs/SELF-HOSTING.md) — Stateless operation, Supabase migrations `0001..0036`, R2/KV Meteosat cache, and build-time assets.
 - [Design System](./docs/DESIGN.md) — Swiss-instrument anti-slop rules, colour tokens, typography, motion, and 3D art direction.
 - [Internationalization (`docs/I18N.md`)](./docs/I18N.md) — Language selection, script typography, exonym tables, and [translation guides](./docs/i18n/TRANSLATING.md).
@@ -73,4 +75,4 @@ npm run dev          # Vite frontend at http://localhost:5173
 npm run build        # Builds frontend/dist + 2,000+ static SEO pages
 ```
 
-See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Cloudflare Free (`$0/mo`) and Workers Paid (`$5/mo`) deployment steps.
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Vercel (`$0/mo`) and Cloudflare Workers (`$0/mo` / `$5/mo`) deployment steps.

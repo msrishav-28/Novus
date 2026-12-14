@@ -34,10 +34,10 @@
  *    fraction for the ranking (src/imagery/cloud.ts).
  */
 
-import { ENC_TOP_REFL, NATIVE_GSD_M, isToneCollection, type Box, type ToneCollection, type TonePlan } from './toneRender'
-import { utmInverse } from './utm'
+import { ENC_TOP_REFL, NATIVE_GSD_M, isToneCollection, type Box, type ToneCollection, type TonePlan } from './toneRender.js'
+import { utmInverse } from './utm.js'
 
-export * from './toneRender'
+export * from './toneRender.js'
 
 // ── The mask (cloud classes around the rounded point) ───────────────────────────────────────
 

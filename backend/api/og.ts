@@ -37,13 +37,13 @@
  */
 import { encode as encodeJpeg } from 'jpeg-js'
 import { CARD_H, CARD_W, defaultCard, defaultPlateDataUri, shareCard } from './_lib/card.js'
-import * as cardMeasure from '@shared/card/cardMeasure.js'
-import { buildCardSpec, buildMonitorSpec, buildSummarySpec, PLATE, provideCardMeasure, type CardSpec, type Locale } from '@shared/card/cardSpec.js'
+import * as cardMeasure from '../../shared/card/cardMeasure.js'
+import { buildCardSpec, buildMonitorSpec, buildSummarySpec, PLATE, provideCardMeasure, type CardSpec, type Locale } from '../../shared/card/cardSpec.js'
 import { bundled } from './_lib/bundled.js'
 import { displayHost, siteOrigin } from './_lib/env.js'
 import { cardFonts } from './_lib/fonts.js'
 import { textOf } from './_lib/h.js'
-import { DEFAULT_LOCALE } from '@shared/i18n/locales.js'
+import { DEFAULT_LOCALE } from '../../shared/i18n/locales.js'
 import { renderCardPixels, renderCardPng, type CardPixels } from './_lib/ogRender.js'
 import { asksEumetsat, cropPlan, fetchCropPicture, isMeteosatFrame } from './_lib/imagery.js'
 import {

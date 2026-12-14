@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Cloudflare Worker entry: the whole site.
  *
  * The handlers in api/ already take a Request and return a Response, so the Worker routes to them (router.ts) and
@@ -48,8 +48,8 @@ import { handleFirms } from '../api/firms.ts'
 import { handleGeoFrames } from '../api/geo-frames.ts'
 import { handleGeo } from '../api/geo.ts'
 import { handleInsights } from '../api/insights.ts'
-import { handleOg } from '../api/og.tsx'
-import { panCacheQuery } from '@shared/imagery/pan'
+import { handleOg } from '../api/og.ts'
+import { panCacheQuery } from '../../shared/imagery/pan.js'
 import { cardCacheQuery } from '../api/_lib/share.js'
 import { handlePan } from '../api/pan.ts'
 import { handleSharePage } from '../api/s.ts'

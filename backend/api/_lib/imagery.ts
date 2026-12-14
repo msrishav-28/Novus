@@ -9,11 +9,11 @@
  */
 import { decode as decodeJpeg, encode as encodeJpeg } from 'jpeg-js'
 import type { ShareCapture } from './share.js'
-import { maskFromResponse, pcCropUrlAt, toneCrop, tonePlanForUrl, type ToneMask } from '@shared/imagery/tone'
-import { isRadarUrl, radarCropUrlAt, radarPolOfItemId, toneRadar } from '@shared/imagery/radar'
-import { frameRedrawFor } from '@shared/imagery/infrared'
-import { GEO_HALF_KM, isGeoCollection } from '@shared/card/cardSpec'
-import { CACHE_LAYERS } from '@shared/imagery/geoGrid'
+import { maskFromResponse, pcCropUrlAt, toneCrop, tonePlanForUrl, type ToneMask } from '../../../shared/imagery/tone.js'
+import { isRadarUrl, radarCropUrlAt, radarPolOfItemId, toneRadar } from '../../../shared/imagery/radar.js'
+import { frameRedrawFor } from '../../../shared/imagery/infrared.js'
+import { GEO_HALF_KM, isGeoCollection } from '../../../shared/card/cardSpec.js'
+import { CACHE_LAYERS } from '../../../shared/imagery/geoGrid.js'
 
 const GIBS_WMS = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi'
 const EUMETSAT_WMS = 'https://view.eumetsat.int/geoserver/wms'

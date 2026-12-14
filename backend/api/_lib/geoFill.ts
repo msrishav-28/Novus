@@ -39,7 +39,7 @@
  * Costs on Cloudflare, by design: a piece is decoded once (WebAssembly, ~80 ms) instead of per visitor; about 50
  * tile writes a frame and two or three state writes; nothing is read or written in a minute with nothing due.
  */
-import { CACHE_LAYERS, NO_TILES, PIECE_COUNT, PIECE_PX, TILES, TILE_BYTES, TILE_PX, pieceRect, pieceUrl, sunElevation, tileKey, withTile, type CacheLayer } from '@shared/imagery/geoGrid'
+import { CACHE_LAYERS, NO_TILES, PIECE_COUNT, PIECE_PX, TILES, TILE_BYTES, TILE_PX, pieceRect, pieceUrl, sunElevation, tileKey, withTile, type CacheLayer } from '../../../shared/imagery/geoGrid.js'
 
 /** The store the cache lives in: Workers KV and R2 on Cloudflare (worker/geoStore.ts), a Map in tests. */
 export interface GeoStore {

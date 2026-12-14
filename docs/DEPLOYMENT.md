@@ -1,32 +1,32 @@
-# Deploying Novus (Option B `$0/mo` vs Option A `$5/mo`)
+# Deploying Novus (Vercel & Cloudflare Workers)
 
+![Vercel](https://img.shields.io/badge/Platform-Vercel_Fluid_Compute_Node_24-000000?style=flat-square&logo=vercel&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Edge-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Supabase Free](https://img.shields.io/badge/Database-Supabase_Free-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-Novus ships configured for **Option B (`$0/mo` Cloudflare Free + Supabase Free)** out of the box and upgrades cleanly to **Option A (`$5/mo` Workers Paid)** using environment variables in [`wrangler.jsonc`](../wrangler.jsonc)—with zero application code edits required.
+Novus deploys natively to **Vercel Hobby (`$0/mo` with Node 24 Fluid Compute)** via [`vercel.json`](../vercel.json) and root [`api/*.ts`](../api) Web-standard serverless functions, as well as **Cloudflare Workers (`$0/mo` Option B / `$5/mo` Option A)** via [`wrangler.jsonc`](../wrangler.jsonc)—with zero application code edits required.
 
 ## Deployment Architecture
 
 ```mermaid
 flowchart LR
-  User["Browser Client"] --> Edge["Cloudflare Worker (backend/worker/index.ts)"]
-  Edge -->|Static Assets| Assets["frontend/dist (Vite + 2,000+ SEO Pages)"]
-  Edge -->|"API Routes (/api/*)"| Handlers["Edge Handlers (analyze, firms, insights, geo, e, s, pan)"]
+  User["Browser Client"] --> Platform["Vercel CDN / Cloudflare Worker"]
+  Platform -->|Static Assets| Assets["frontend/dist (Vite + 2,000+ SEO Pages)"]
+  Platform -->|"API Routes (/api/*)"| Handlers["api/*.ts / backend/api/* (analyze, firms, insights, og, s, e, pan, geo)"]
   Handlers -->|"Weather / AQI / GloFAS"| OpenMeteo["Open-Meteo APIs"]
   Handlers -->|"STAC Verification"| Element84["AWS Element 84 Earth Search"]
-  Handlers -->|"Option B: OG_MODE=static"| StaticOG["/og-default.png (< 1 ms CPU)"]
-  Handlers -->|"Option A: OG_MODE=dynamic"| DynamicOG["/api/og (satori + resvg JPEG)"]
-  Edge -->|"Option A: GEO_CRON=1"| GeoCron["1-min Meteosat Cache (KV + R2 novus-geo-tiles)"]
+  Handlers -->|"Dynamic / Static OG"| ShareCards["Dynamic satori+resvg (Vercel Hobby / CF Option A) or /og-default.png (CF Option B)"]
   Handlers -->|"Optional RPCs"| Supabase["Supabase Free (0001..0036 migrations)"]
 ```
 
-## Cost Modes (`wrangler.jsonc`)
+## Platform Comparison
 
-| Mode | Monthly Cost | `OG_MODE` | `GEO_CRON` | Capabilities |
+| Platform & Mode | Monthly Cost | `OG_MODE` | `GEO_CRON` | Capabilities |
 | :--- | :--- | :--- | :--- | :--- |
-| **Option B (Default)** | **$0/mo** | `"static"` | `"0"` | Full 3D globe, STAC/GIBS/Open-Meteo & GloFAS flood feeds, browser PNG share cards, `/api/analyze`, `/api/firms`, `/api/insights`, Supabase shares & AOI watchlist (`localStorage` fallback when unset), static `/og-default.png` unfurls (`< 1 ms` CPU). |
-| **Option A (Upgrade)** | **$5/mo** | `"dynamic"` | `"1"` | Adds per-share dynamic `satori` + `resvg` JPEG card rendering at `/api/og` and 1-minute EUMETSAT Meteosat frame caching cron (`GEO_FRAMES` KV + `novus-geo-tiles` R2). |
+| **Vercel Hobby (Node 24)** | **$0/mo** | `"dynamic"` (default) | N/A | Full 3D globe, static CDN (`frontend/dist` + 2,000+ SEO pages), Fluid Compute Node 24 `/api/*` endpoints, dynamic `satori` + `resvg` JPEG card rendering at `/api/og`, link-unfurl bot rewrites (`?q` -> `/api/s`, `/s/:id` -> `/api/s?id=:id`). |
+| **Cloudflare Option B (Default)** | **$0/mo** | `"static"` | `"0"` | Full 3D globe, STAC/GIBS/Open-Meteo & GloFAS flood feeds, browser PNG share cards, `/api/analyze`, `/api/firms`, `/api/insights`, Supabase shares & AOI watchlist, static `/og-default.png` unfurls (`< 1 ms` CPU). |
+| **Cloudflare Option A (Upgrade)** | **$5/mo** | `"dynamic"` | `"1"` | Adds per-share dynamic `satori` + `resvg` JPEG card rendering at `/api/og` and 1-minute EUMETSAT Meteosat frame caching cron (`GEO_FRAMES` KV + `novus-geo-tiles` R2). |
 
 ## 1. Supabase Free Setup (Optional)
 
@@ -36,7 +36,24 @@ Novus runs statelessly at `$0/mo` with zero Supabase configuration (watchlist pi
 2. Apply migrations in numerical order from `database/migrations/0001_init.sql` through `database/migrations/0036_novus_monitor.sql`.
 3. Copy your Project URL and **Publishable (anon) Key** (`sb_publishable_...`). Never expose `service_role` in browser variables or Worker config.
 
-## 2. Cloudflare Workers Setup
+## 2. Vercel Deployment (`$0/mo` Hobby, Node 24)
+
+[`vercel.json`](../vercel.json) builds `npm run build` into `frontend/dist`, maps Web-standard Node 24 functions under `api/*.ts` (`/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`), preserves clean URLs (`/admin`, `/place`, `/s/:id`, and link-unfurler `?q` bot rewrites to `/api/s`), and enforces security/cache headers.
+
+1. Link and build/deploy with Vercel CLI:
+   ```bash
+   npx vercel link
+   npx vercel build --prod --yes
+   npx vercel deploy --prod --yes
+   ```
+2. Optional Vercel Environment Variables (Production & Preview):
+   - `GEMINI_API_KEY`: enables Gemini 2.5 Flash executive briefs at `/api/insights` (degrades cleanly to deterministic telemetry synthesis when omitted).
+   - `FIRMS_MAP_KEY`: enables active NASA FIRMS VIIRS hotspot feeds at `/api/firms`.
+   - `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`: enables `/s/<id>` persistent short links and synced watchlists.
+   - `OG_MODE`: defaults to dynamic rendering on Vercel; set `"static"` to always redirect `/api/og` to `/og-default.png`.
+   - `PRODUCTION_HOSTS` and `VITE_SITE_ORIGIN`: comma-separated custom production domains and canonical origin (automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL`).
+
+## 3. Cloudflare Workers Setup
 
 1. Authenticate Wrangler once:
    ```bash
@@ -61,6 +78,6 @@ Novus runs statelessly at `$0/mo` with zero Supabase configuration (watchlist pi
    npm run deploy
    ```
 
-## 3. GitHub Actions CI/CD (`.github/workflows/ci.yml`)
+## 4. GitHub Actions CI/CD (`.github/workflows/ci.yml`)
 
-Every pull request and push runs `npm run typecheck`, `npm run test:backend`, `npm test`, and `npm run build`. Pushing to `main` automatically builds `frontend/dist` (including static SEO place pages) and deploys to Cloudflare Workers when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set (alongside optional `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SITE_ORIGIN` repository variables).
+Every pull request and push runs `npm run typecheck`, `npm run test:backend`, `npm test`, and `npm run build`. Pushing to `main` automatically deploys to Cloudflare Workers when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set, and to Vercel Production when `VERCEL_TOKEN` (with `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables) is set.
