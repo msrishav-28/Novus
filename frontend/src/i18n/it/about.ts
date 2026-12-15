@@ -165,7 +165,7 @@ const about: typeof en = {
 
   /** Product, agency, licence and people's names as they are; *via* stays *via* (it.md §4) */
   credits: {
-    madeBy: { who: 'Realizzato da', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' su X'] },
+    madeBy: { who: 'Realizzato da', text: (handle: string): AboutPart[] => ['', link(handle), ' su X'] },
     support: { who: 'Sostieni', text: [link('Aiuta Novus a restare gratuito :)')] as AboutPart[] },
     gibs: 'Immagini da NASA GIBS, parte di EOSDIS. GOES via NOAA e CIRA, Himawari via JMA.',
     archives: {

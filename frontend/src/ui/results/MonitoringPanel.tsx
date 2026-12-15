@@ -15,6 +15,8 @@ import {
   type WatchlistAoi,
 } from '@/lib/backend'
 import type { Place } from '@/types'
+import { fetchHealthStatus, type HealthStatus } from '@/lib/health'
+import { fetchGeeTileOverlay, type GeeLayer, type GeeTileOverlay } from '@/monitoring'
 import type {
   EvidenceItem,
   HazardAssessment,
@@ -28,6 +30,7 @@ import { Glyph, cx } from '@/ui/system'
 import s from './MonitoringPanel.module.css'
 
 const RADII = [10, 25, 50] as const
+const GEE_LAYERS: GeeLayer[] = ['temperature', 'fire', 'vegetation', 'warming', 'ozone']
 
 export interface ObservabilityStatusMeta {
   label: string
@@ -298,6 +301,22 @@ export function MonitoringPanel({
   const [snapshotsByAoi, setSnapshotsByAoi] = useState<Record<string, MonitorSnapshot[]>>({})
   const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
+  const [health, setHealth] = useState<HealthStatus | null>(null)
+  const [geeLayer, setGeeLayer] = useState<GeeLayer>('temperature')
+  const [geeOverlay, setGeeOverlay] = useState<GeeTileOverlay | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetchHealthStatus(controller.signal).then((status) => { if (!controller.signal.aborted) setHealth(status) })
+    return () => controller.abort()
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setGeeOverlay(null)
+    void fetchGeeTileOverlay(geeLayer, controller.signal).then((overlay) => { if (!controller.signal.aborted) setGeeOverlay(overlay) })
+    return () => controller.abort()
+  }, [geeLayer])
 
   const watchlistDrawerId = useId()
   const evidenceInspectorId = useId()
@@ -656,6 +675,9 @@ export function MonitoringPanel({
           </div>
 
           <div className={s.telemetry}>
+            <label className={s.edgeProbe}>GEE <select aria-label="Earth Engine overlay layer" value={geeLayer} onChange={(event) => setGeeLayer(event.target.value as GeeLayer)}>{GEE_LAYERS.map((layer) => <option key={layer} value={layer}>{layer}</option>)}</select></label>
+            <span>{geeOverlay?.configured ? (geeOverlay.tileUrlTemplate ? 'GEE TILE READY' : 'GEE TILE UNAVAILABLE') : geeOverlay ? 'GEE unconfigured' : 'GEE probing'}</span>
+            {health ? <span className={s.edgeReady}>EDGE READY · FIRMS {health.providers.firmsConfigured ? 'ON' : 'OFF'} · GEMINI {health.providers.geminiConfigured ? 'ON' : 'OFF'} · EARTH ENGINE {health.providers.geeConfigured ? 'ON' : 'OFF'} · SUPABASE {health.providers.supabaseConfigured ? 'ON' : 'OFF'}</span> : null}
             {weather ? (
               <>
                 <span>

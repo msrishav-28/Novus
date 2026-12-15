@@ -49,7 +49,7 @@ describe('handleEvents', () => {
     vi.unstubAllEnvs()
   })
   const req = (body: string, headers: Record<string, string> = {}, method = 'POST') =>
-    new Request('https://www.watched.earth/api/e', { method, body: method === 'POST' ? body : undefined, headers: { 'content-type': 'text/plain', ...headers } })
+    new Request('https://www.novus.earth/api/e', { method, body: method === 'POST' ? body : undefined, headers: { 'content-type': 'text/plain', ...headers } })
 
   it('forwards to log_events with the publishable key and no IP', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co')
@@ -82,10 +82,10 @@ describe('handleEvents', () => {
   it('writes only for the production hosts (a preview or the staging copy writes nothing), with the country from cf-ipcountry', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co')
     vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'k')
-    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth, watched.earth')
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.novus.earth, novus.earth')
     const fetchMock = vi.fn(async () => new Response(null, { status: 204 }))
     vi.stubGlobal('fetch', fetchMock)
-    const staging = new Request('https://next.watched.earth/api/e', { method: 'POST', body: batch(), headers: { 'cf-ipcountry': 'CA' } })
+    const staging = new Request('https://next.novus.earth/api/e', { method: 'POST', body: batch(), headers: { 'cf-ipcountry': 'CA' } })
     expect((await handleEvents(staging)).status).toBe(204)
     expect(fetchMock).not.toHaveBeenCalled()
     await handleEvents(req(batch(), { 'cf-ipcountry': 'CA' }))

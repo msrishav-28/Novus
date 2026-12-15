@@ -155,7 +155,7 @@ const about: typeof en = {
    * a whole line (the font licence, the textures' NASA source) is its own short sentence, not one more list item.
    */
   credits: {
-    madeBy: { who: '制作', text: (handle: string): AboutPart[] => ['Armaan、Xの', link(handle)] },
+    madeBy: { who: '制作', text: (handle: string): AboutPart[] => ['msrishav-28、Xの', link(handle)] },
     support: { who: '支援', text: [link('Novusの無料運営を応援する :)')] as AboutPart[] },
     gibs: '画像はNASAのGIBS（EOSDISの一部）から。GOESはNOAAとCIRA経由、Himawariは気象庁経由。',
     archives: {

@@ -447,7 +447,7 @@ const results: typeof en = {
     sub: 'هذا المكان، عامًا بعد عام',
   },
   colophon: {
-    ask: 'ساعد في إبقاء Watched مجانيًا :)',
+    ask: 'ساعد في إبقاء Novus مجانيًا :)',
     via: 'إكرامية صغيرة عبر Buy Me a Coffee',
   },
 }

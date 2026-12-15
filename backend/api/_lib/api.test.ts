@@ -78,13 +78,13 @@ describe('share parsing', () => {
   it('reads the spot cloud class, and calls a picture clouded when cloud sits on the spot', () => {
     const spotCloud = shareFromRpc({ ...ROW, capture: { ...ROW.capture, spot: 'cloud' } })!
     expect(spotCloud.capture?.spot).toBe('cloud')
-    const spec = buildCardSpec(cardInputFromShare(spotCloud, 'overflight.app'))
+    const spec = buildCardSpec(cardInputFromShare(spotCloud, 'novus.earth'))
     // 25.5 % of the scene, cloud on the spot: the spot words, never "only cloud" (R2SH3).
     expect(spec.sub).toBe('Cloud over the spot itself.')
     expect(spec.plate.kind === 'image' && spec.plate.clouded?.segs[0].text).toBe('Cloud over the spot')
     expect(description(spotCloud)).toContain('Cloud covered the spot.')
     expect(shareFromRpc({ ...ROW, capture: { ...ROW.capture, spot: '<b>' } })?.capture?.spot).toBeUndefined()
-    expect(buildCardSpec(cardInputFromShare(shareFromRpc(ROW)!, 'overflight.app')).sub).toBeUndefined()
+    expect(buildCardSpec(cardInputFromShare(shareFromRpc(ROW)!, 'novus.earth')).sub).toBeUndefined()
   })
   it('rejects unusable rows and unsafe capture ids', () => {
     expect(shareFromRpc(null)).toBeNull()
@@ -128,37 +128,37 @@ describe('share parsing', () => {
 describe('copy', () => {
   it('writes the headline and description in the product voice', () => {
     const s = shareFromRpc(ROW)!
-    expect(headline(s)).toBe('Sentinel-2C watched Waterloo.')
+    expect(headline(s)).toBe('Sentinel-2C observed Waterloo.')
     expect(description(s)).toBe(
-      'Sentinel-2C crossed 795 km above Waterloo at 11:21 EST on Sun 1 Nov 2026. It was looking 5.3° off nadir. Cloud cover: 26%. What watched you this week?',
+      'Sentinel-2C crossed 795 km above Waterloo at 11:21 EST on Sun 1 Nov 2026. It was looking 5.3° off nadir. Cloud cover: 26%. What is orbiting overhead?',
     )
     expect(headline({ ...s, verdict: 'could', satName: 'SkySat-C3' })).toBe('SkySat-C3 passed within view of Waterloo.')
-    expect(headline({ ...s, satName: undefined })).toBe('NORAD 60989 watched Waterloo.')
+    expect(headline({ ...s, satName: undefined })).toBe('NORAD 60989 observed Waterloo.')
     expect(description({ ...s, verdict: 'could', satName: 'SkySat-C3', pass: { ...s.pass, headingDeg: 192 } })).toContain(
-      "SkySat-C3 passed within view of Waterloo at 11:21 EST on Sun 1 Nov 2026, moving south. It could have pointed here. Its operator doesn't say whether it did. What watched you this week?",
+      "SkySat-C3 passed within view of Waterloo at 11:21 EST on Sun 1 Nov 2026, moving south. It could have pointed here. Its operator doesn't say whether it did. What is orbiting overhead?",
     )
   })
 })
 
 describe('summary links (R3-13)', () => {
   const Q = 'q=43.47,-80.54&n=Waterloo&sv=256&sc=31,220,1544,66&sw=1793678400000&bc=sentinel-2-l2a&bi=S2C_MSIL2A_20261101T161421_R140_T17TNJ_20261102T164803&bs=Sentinel-2C&bt=1793549661025&bg=10'
-  it('says the results headline: N satellites watched, K photos made public', () => {
+  it('says the results headline: N satellites observed, K photos made public', () => {
     const sum = summaryFromParams(new URLSearchParams(Q))!
-    expect(summaryTitle(sum)).toBe('256 satellites watched Waterloo this week.')
-    expect(summaryDescription(sum)).toBe('31 images were made public. The closest look is from Sentinel-2C. What watched you this week?')
-    const spec = buildSummarySpec({ ...sum, host: 'www.watched.earth' })
-    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('256 satellites watched Waterloo this week.')
+    expect(summaryTitle(sum)).toBe('256 satellites observed Waterloo this week.')
+    expect(summaryDescription(sum)).toBe('31 images were made public. The closest look is from Sentinel-2C. What is orbiting overhead?')
+    const spec = buildSummarySpec({ ...sum, host: 'www.novus.earth' })
+    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('256 satellites observed Waterloo this week.')
     expect(spec.sub).toBe('31 images were made public.')
     expect(spec.plate.kind === 'image' && spec.plate.chip.segs[0].text).toBe('Closest look · Sentinel-2C · 10 m')
-    expect(summaryTitle({ satellites: 1, placeLabel: 'Waterloo' })).toBe('1 satellite watched Waterloo this week.')
-    expect(summaryTitle({ satellites: 0, placeLabel: 'Waterloo' })).toBe('No satellite we track watched Waterloo this week.')
-    expect(summaryDescription({ ...sum, counts: { ...sum.counts, imaged: 1 }, best: undefined })).toBe('1 image was made public. What watched you this week?')
+    expect(summaryTitle({ satellites: 1, placeLabel: 'Waterloo' })).toBe('1 satellite observed Waterloo this week.')
+    expect(summaryTitle({ satellites: 0, placeLabel: 'Waterloo' })).toBe('No satellite we track observed Waterloo this week.')
+    expect(summaryDescription({ ...sum, counts: { ...sum.counts, imaged: 1 }, best: undefined })).toBe('1 image was made public. What is orbiting overhead?')
     expect(summaryDescription({ ...sum, counts: { ...sum.counts, imaged: 0 } })).toMatch(/^No images were made public\. /)
   })
   it('reads the outage and partial flags', () => {
     const down = summaryFromParams(new URLSearchParams(`${Q}&sa=1`))!
     expect(down.archiveDown).toBe(true)
-    expect(summaryDescription(down)).toBe('The image archives didn’t answer, so we can’t count the public images right now. The closest look is from Sentinel-2C. What watched you this week?')
+    expect(summaryDescription(down)).toBe('The image archives didn’t answer, so we can’t count the public images right now. The closest look is from Sentinel-2C. What is orbiting overhead?')
     expect(buildSummarySpec({ ...down, host: '' }).sub).toBe('The image archives didn’t answer.')
     const partial = summaryFromParams(new URLSearchParams(`${Q}&sp=1`))!
     expect(partial.partial).toBe(true)
@@ -180,10 +180,10 @@ describe('summary links (R3-13)', () => {
     expect(note(Q)).toBe('image')
   })
   it('names the card and the alt text in the same words', async () => {
-    const body = await (await handleSharePage(new Request(`https://www.watched.earth/api/s?${Q}`))).text()
-    expect(body).toContain('<meta property="og:title" content="256 satellites watched Waterloo this week.">')
-    expect(body).toContain('<meta property="og:description" content="31 images were made public. The closest look is from Sentinel-2C. What watched you this week?">')
-    expect(body).toContain('<meta property="og:image:alt" content="256 satellites watched Waterloo this week. The share card, with the week’s closest photo, from Sentinel-2C.">')
+    const body = await (await handleSharePage(new Request(`https://www.novus.earth/api/s?${Q}`))).text()
+    expect(body).toContain('<meta property="og:title" content="256 satellites observed Waterloo this week.">')
+    expect(body).toContain('<meta property="og:description" content="31 images were made public. The closest look is from Sentinel-2C. What is orbiting overhead?">')
+    expect(body).toContain('<meta property="og:image:alt" content="256 satellites observed Waterloo this week. The share card, with the week’s closest photo, from Sentinel-2C.">')
     const card = new URL(/<meta property="og:image" content="([^"]+)">/.exec(body)![1].replace(/&#38;/g, '&'))
     expect(card.searchParams.get('kind')).toBe('summary')
     expect(card.searchParams.get('sv')).toBe('256')
@@ -195,19 +195,19 @@ describe('summary links (R3-13)', () => {
 describe('card spec', () => {
   it('prints local time, the credit, the invitation and the clouded line', () => {
     const s = shareFromRpc(ROW)!
-    const spec = buildCardSpec(cardInputFromShare(s, 'overflight.app'))
+    const spec = buildCardSpec(cardInputFromShare(s, 'novus.earth'))
     expect(spec.stamp).toBe('Sun 1 Nov 2026 · 11:21 EST')
     // A share stored before N was kept: the satellite's own sentence.
-    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('Sentinel-2C watched Waterloo.')
+    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('Sentinel-2C observed Waterloo.')
     // Since 0003 the share keeps N (pass.weekSatellites): the card, the page title and the description lead with it (owner).
     const withN = shareFromRpc({ ...ROW, pass: { ...ROW.pass, weekSatellites: 7 } })!
     expect(withN.satellites).toBe(7)
-    const specN = buildCardSpec(cardInputFromShare(withN, 'overflight.app'))
-    expect(`${specN.lead} ${specN.place}${specN.tail}`).toBe('7 satellites watched Waterloo.')
-    expect(headline(withN)).toBe('7 satellites watched Waterloo.')
+    const specN = buildCardSpec(cardInputFromShare(withN, 'novus.earth'))
+    expect(`${specN.lead} ${specN.place}${specN.tail}`).toBe('7 satellites observed Waterloo.')
+    expect(headline(withN)).toBe('7 satellites observed Waterloo.')
     expect(shareFromRpc({ ...ROW, pass: { ...ROW.pass, weekSatellites: 0 } })!.satellites).toBeUndefined()
     expect(JSON.stringify(specN)).not.toMatch(/43\.47°N|◆/)
-    expect(spec.footLeft).toBe('See what watched you')
+    expect(spec.footLeft).toBe('Track any place on Earth')
     expect(spec.plate.kind === 'image' && spec.plate.credit.segs[0].text).toBe('Contains modified Copernicus Sentinel data 2026')
     expect(spec.readouts.map((r) => `${r.label} ${r.value}${r.unit ? ` ${r.unit}` : ''}`)).toEqual(['Altitude 795 km', 'Off-nadir 5.3°', 'Pixel 10 m'])
     const cloudy = buildCardSpec(cardInputFromShare({ ...s, capture: { ...s.capture!, cloudCoverPct: 86 } }, ''))
@@ -216,7 +216,7 @@ describe('card spec', () => {
     const overcast = buildCardSpec(cardInputFromShare({ ...s, capture: { ...s.capture!, cloudCoverPct: 93 } }, ''))
     expect(overcast.sub).toBe('Clouded over. It saw only cloud.')
     expect(overcast.plate.kind === 'image' && overcast.plate.clouded?.segs[0].text).toBe('Clouded over · 93%')
-    expect(description({ ...s, capture: { ...s.capture!, cloudCoverPct: 81 } })).toContain('It saw mostly cloud (81%). What watched you this week?')
+    expect(description({ ...s, capture: { ...s.capture!, cloudCoverPct: 81 } })).toContain('It saw mostly cloud (81%). What is orbiting overhead?')
     expect(description({ ...s, capture: { ...s.capture!, cloudCoverPct: 93 } })).toContain('It saw only cloud (93%).')
     const landsat = buildCardSpec(cardInputFromShare({ ...s, capture: { collection: 'landsat-c2-l2', itemId: 'LC09_L2SP_018030_20261031_02_T1' } }, ''))
     expect(landsat.plate.kind === 'image' && landsat.plate.credit.segs[0].text).toBe('Landsat: USGS / NASA')
@@ -325,7 +325,7 @@ describe('share page', () => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
   })
-  const req = (id: string) => new Request(`https://overflight.app/api/s?id=${encodeURIComponent(id)}`)
+  const req = (id: string) => new Request(`https://novus.earth/api/s?id=${encodeURIComponent(id)}`)
 
   it('serves Open Graph tags for a found share and hands people to the app', async () => {
     const fetch = vi.fn(async () => new Response(JSON.stringify(ROW), { status: 200 }))
@@ -334,11 +334,11 @@ describe('share page', () => {
     const body = await res.text()
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toContain('text/html')
-    expect(body).toContain('<meta property="og:title" content="Sentinel-2C watched Waterloo.">')
-    expect(body).toContain('<meta property="og:image" content="https://overflight.app/api/og?id=ab3d5f7h&#38;v=5">')
+    expect(body).toContain('<meta property="og:title" content="Sentinel-2C observed Waterloo.">')
+    expect(body).toContain('<meta property="og:image" content="https://novus.earth/api/og?id=ab3d5f7h&#38;v=5">')
     expect(body).toContain('<meta property="og:image:type" content="image/jpeg">')
     expect(body).toContain('<meta name="twitter:card" content="summary_large_image">')
-    expect(body).toContain('<link rel="canonical" href="https://overflight.app/s/ab3d5f7h">')
+    expect(body).toContain('<link rel="canonical" href="https://novus.earth/s/ab3d5f7h">')
     expect(body).toContain('<meta http-equiv="refresh" content="0; url=/?s=ab3d5f7h">')
     expect(body).toContain('location.replace("/?s=ab3d5f7h")')
     // Reads without counting a view.
@@ -361,7 +361,7 @@ describe('share page', () => {
     const missingBody = await missing.text()
     expect(missingBody).toContain('url=/"')
     // The static default card is a PNG.
-    expect(missingBody).toContain('<meta property="og:image" content="https://overflight.app/og-default.png">')
+    expect(missingBody).toContain('<meta property="og:image" content="https://novus.earth/og-default.png">')
     expect(missingBody).toContain('<meta property="og:image:type" content="image/png">')
     const junk = await handleSharePage(req('<x>'))
     expect(junk.status).toBe(404)
@@ -379,27 +379,27 @@ describe('share page', () => {
   it('unfurls an address-bar link as the place, coarsened to 0.01°', async () => {
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
-    const res = await handleSharePage(new Request('https://overflight.app/api/s?q=43.4723,-80.5449&n=Waterloo'))
+    const res = await handleSharePage(new Request('https://novus.earth/api/s?q=43.4723,-80.5449&n=Waterloo'))
     const body = await res.text()
     expect(res.status).toBe(200)
-    expect(body).toContain('<meta property="og:title" content="What watched Waterloo this week">')
+    expect(body).toContain('<meta property="og:title" content="Orbital brief · Waterloo">')
     expect(body).toContain('kind=place&#38;place=Waterloo&#38;lat=43.47&#38;lon=-80.54')
     expect(body).toContain('<meta property="og:image:type" content="image/jpeg">')
     expect(body).toContain(String.raw`location.replace("/?q=43.47%2C-80.54\u0026n=Waterloo")`)
     expect(body).not.toContain('43.4723')
     expect(fetch).not.toHaveBeenCalled()
     // A street address is never printed: the coordinates stand in.
-    const addr = await (await handleSharePage(new Request('https://overflight.app/api/s?q=43.4723,-80.5449&n=123%20King%20St'))).text()
-    expect(addr).toContain('What watched 43.47°N 80.54°W this week')
+    const addr = await (await handleSharePage(new Request('https://novus.earth/api/s?q=43.4723,-80.5449&n=123%20King%20St'))).text()
+    expect(addr).toContain('Orbital brief · 43.47°N 80.54°W')
   })
 
   it('unfurls a fallback pass link as that pass, with its own card (R2SH2)', async () => {
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
-    const res = await handleSharePage(new Request(`https://overflight.app/api/s?${DEEP}`))
+    const res = await handleSharePage(new Request(`https://novus.earth/api/s?${DEEP}`))
     const body = await res.text()
     expect(res.status).toBe(200)
-    expect(body).toContain('<meta property="og:title" content="Sentinel-2C watched Waterloo.">')
+    expect(body).toContain('<meta property="og:title" content="Sentinel-2C observed Waterloo.">')
     expect(body).toContain('<meta property="og:description" content="Sentinel-2C crossed 795 km above Waterloo at 11:14 EST on Sun 1 Nov 2026, moving south.')
     const image = /<meta property="og:image" content="([^"]+)">/.exec(body)![1].replace(/&#38;/g, '&')
     const card = new URL(image)
@@ -423,7 +423,7 @@ describe('share page', () => {
       v: '5',
     })
     expect(body).toContain('<meta property="og:image:type" content="image/jpeg">')
-    expect(body).toContain('<meta property="og:image:alt" content="Sentinel-2C watched Waterloo.">')
+    expect(body).toContain('<meta property="og:image:alt" content="Sentinel-2C observed Waterloo.">')
     // People land on the same pass in the app; the canonical keeps q, n, p and the pass keys.
     const canonical = new URL(/<link rel="canonical" href="([^"]+)">/.exec(body)![1].replace(/&#38;/g, '&'))
     expect(canonical.searchParams.get('q')).toBe('43.47,-80.54')
@@ -433,11 +433,11 @@ describe('share page', () => {
     expect(body).toContain(String.raw`location.replace("/?q=43.47%2C-80.54\u0026n=Waterloo\u0026p=60989-29892501\u0026sat=Sentinel-2C`)
     expect(fetch).not.toHaveBeenCalled()
     // A bare place link still gets the default card; summary links are unchanged.
-    const bare = await (await handleSharePage(new Request('https://overflight.app/api/s?q=43.47,-80.54&n=Waterloo&p=60989-29892501'))).text()
-    expect(bare).toContain('<meta property="og:title" content="What watched Waterloo this week">')
+    const bare = await (await handleSharePage(new Request('https://novus.earth/api/s?q=43.47,-80.54&n=Waterloo&p=60989-29892501'))).text()
+    expect(bare).toContain('<meta property="og:title" content="Orbital brief · Waterloo">')
     expect(bare).toContain('kind=place&#38;place=Waterloo')
-    const sum = await (await handleSharePage(new Request('https://overflight.app/api/s?q=43.47,-80.54&n=Waterloo&sv=256&sc=31,220,1544,66&sw=1793678400000'))).text()
-    expect(sum).toContain('<meta property="og:title" content="256 satellites watched Waterloo this week.">')
+    const sum = await (await handleSharePage(new Request('https://novus.earth/api/s?q=43.47,-80.54&n=Waterloo&sv=256&sc=31,220,1544,66&sw=1793678400000'))).text()
+    expect(sum).toContain('<meta property="og:title" content="256 satellites observed Waterloo this week.">')
     expect(sum).toContain('kind=summary')
   })
 
@@ -458,7 +458,7 @@ describe('og card', () => {
     // reach any remote host.
     const fetch = vi.spyOn(globalThis, 'fetch')
     const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
-    const res = await handleOg(new Request('https://overflight.app/api/og'))
+    const res = await handleOg(new Request('https://novus.earth/api/og'))
     const buf = new Uint8Array(await res.arrayBuffer())
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toBe('image/jpeg')
@@ -472,15 +472,15 @@ describe('og card', () => {
   it('draws a fallback pass link’s card from its parameters (R2SH2)', async () => {
     // No archive: the plate falls back to the pass geometry, the panel still names the pass.
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))))
-    const page = await handleSharePage(new Request(`https://overflight.app/api/s?${DEEP}`))
+    const page = await handleSharePage(new Request(`https://novus.earth/api/s?${DEEP}`))
     const image = /<meta property="og:image" content="([^"]+)">/.exec(await page.text())![1].replace(/&#38;/g, '&')
     const q = new URL(image).searchParams
-    const spec = buildCardSpec(cardInputFromShare(shareFromParams(q)!, 'overflight.app'))
-    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('Sentinel-2C watched Waterloo.')
+    const spec = buildCardSpec(cardInputFromShare(shareFromParams(q)!, 'novus.earth'))
+    expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe('Sentinel-2C observed Waterloo.')
     // With N in the link (`sv`), the fallback card reads as the stored one does.
     const qN = new URLSearchParams(q)
     qN.set('sv', '12')
-    expect(buildCardSpec(cardInputFromShare(shareFromParams(qN)!, 'overflight.app')).lead).toBe('12 satellites watched')
+    expect(buildCardSpec(cardInputFromShare(shareFromParams(qN)!, 'novus.earth')).lead).toBe('12 satellites observed')
     const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const res = await handleOg(new Request(image))
     expect(res.status).toBe(200)
@@ -493,7 +493,7 @@ describe('og card', () => {
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))))
     const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const q = 'kind=summary&q=43.47,-80.54&n=Waterloo&sv=256&sc=31,220,1544,66&sw=1793678400000&bc=sentinel-2-l2a&bi=S2C_MSIL2A_20261101T161421_R140_T17TNJ_20261102T164803&bs=Sentinel-2C&bt=1793549661025&bg=10&v=5'
-    const res = await handleOg(new Request(`https://www.watched.earth/api/og?${q}`))
+    const res = await handleOg(new Request(`https://www.novus.earth/api/og?${q}`))
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toBe('image/jpeg')
     // The archive didn't answer: cached briefly so a later request picks the photo up.
@@ -515,7 +515,7 @@ describe('og card', () => {
 
   it('encodes a card from resvg’s own pixels: byte for byte the JPEG its lossless PNG gives', async () => {
     const og = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response>; defaultCardPng: (host: string) => Promise<Uint8Array> }
-    const request = new Request('https://www.watched.earth/api/og')
+    const request = new Request('https://www.novus.earth/api/og')
     const served = new Uint8Array(await (await og.handleOg(request)).arrayBuffer())
     // The way a card was made until 2026-12-03: resvg's PNG file, read back, its red, green and blue encoded.
     const png = decodePng(await og.defaultCardPng(displayHost(siteOrigin(request))))
@@ -571,7 +571,7 @@ describe('og card', () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
     const { handleOg } = (await import('../og.ts' as string)) as { handleOg: (r: Request) => Promise<Response> }
     const q = 'place=Waterloo&lat=43.47&lon=-80.54&verdict=imaged&sat=Sentinel-2C&collection=sentinel-2-l2a&item=S2C_T17TNJ_20261101T161421_L2A'
-    const res = await handleOg(new Request(`https://overflight.app/api/og?${q}`))
+    const res = await handleOg(new Request(`https://novus.earth/api/og?${q}`))
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toContain('s-maxage=31536000')
     const remote = fetch.mock.calls.map((c) => String(c[0] instanceof Request ? c[0].url : c[0])).filter((u) => /^https?:/.test(u))
@@ -679,7 +679,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
       const pass = `place=Paris&lat=48.86&lon=2.35&verdict=imaged&sat=Meteosat-12&norad=54743&collection=eumetsat-meteosat-0deg&item=${encodeURIComponent(FRAME.itemId)}`
       const summary = `kind=summary&q=48.86,2.35&n=Paris&sv=200&sc=31,220,1544,66&bc=eumetsat-meteosat-iodc&bi=${encodeURIComponent(`msg_iodc:ir108@${AT}`)}&bs=Meteosat-9`
       for (const q of [pass, `${pass}&x=1`, summary]) {
-        const res = await handleOg(new Request(`https://www.watched.earth/api/og?${q}`))
+        const res = await handleOg(new Request(`https://www.novus.earth/api/og?${q}`))
         expect(res.status).toBe(200)
         // Final: there is no picture to come back for.
         expect(res.headers.get('cache-control')).toContain('s-maxage=31536000')
@@ -690,7 +690,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
     it('asks it once for a stored share’s frame, and takes an answer that is no picture as final', async () => {
       const handleOg = await og()
       const asked = world(stored(FRAME), () => new Response('', { status: 502 }))
-      const res = await handleOg(new Request('https://www.watched.earth/api/og?id=ab3d5f7h&v=5'))
+      const res = await handleOg(new Request('https://www.novus.earth/api/og?id=ab3d5f7h&v=5'))
       expect(res.status).toBe(200)
       expect(asked).toEqual(['example-ref.supabase.co', 'view.eumetsat.int'])
       expect(res.headers.get('cache-control')).toContain('s-maxage=31536000')
@@ -700,7 +700,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
       const handleOg = await og()
       for (const at of ['2026-11-11T06:53:00Z', '2026-11-11T09:00:00Z']) {
         const asked = world(stored({ ...FRAME, itemId: `mtg_fd:rgb_geocolour@${at}` }), () => new Response('', { status: 502 }))
-        const res = await handleOg(new Request('https://www.watched.earth/api/og?id=ab3d5f7h'))
+        const res = await handleOg(new Request('https://www.novus.earth/api/og?id=ab3d5f7h'))
         expect(res.status).toBe(200)
         expect(asked).toEqual(['example-ref.supabase.co'])
       }
@@ -722,7 +722,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
 
     it('is read, not posted to', async () => {
       const asked = world(stored(FRAME), () => new Response('', { status: 502 }))
-      const res = await (await og())(new Request('https://www.watched.earth/api/og?id=ab3d5f7h', { method: 'POST' }))
+      const res = await (await og())(new Request('https://www.novus.earth/api/og?id=ab3d5f7h', { method: 'POST' }))
       expect(res.status).toBe(405)
       expect(asked).toEqual([])
     })
@@ -730,7 +730,7 @@ describe('a shared geostationary image (migration 0014 for the Meteosats)', () =
 
   it('says its pixel in km on the card, names the imager and credits EUMETSAT as its policy asks', () => {
     const spec = buildCardSpec({
-      verdict: 'imaged', satName: 'Meteosat-12', placeLabel: 'Paris', lat: 48.86, lon: 2.35, host: 'www.watched.earth', tClosest: Date.parse(AT),
+      verdict: 'imaged', satName: 'Meteosat-12', placeLabel: 'Paris', lat: 48.86, lon: 2.35, host: 'www.novus.earth', tClosest: Date.parse(AT),
       pass: { altitudeKm: 35777, offNadirDeg: 7.6 },
       capture: { collection: 'eumetsat-meteosat-0deg', itemId: `mtg_fd:rgb_geocolour@${AT}`, gsdM: 2000, datetime: Date.parse(AT) },
     })

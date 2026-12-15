@@ -166,7 +166,7 @@ const card: CardMessages = {
     return `${d.month}/${d.day}`
   },
   aSatellite: UNKNOWN_SATELLITE,
-  invite: 'あなたを見ていたものを見る',
+  invite: '地球上のどの場所でも追跡せよ',
 
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -174,21 +174,21 @@ const card: CardMessages = {
    * The landing hero in four lines, not three: 今週、何かが is 6 em at 88 px and would overflow the 466 px column
    * (satori has no palt). Parts touch, so no spaces anywhere (§3.1).
    */
-  hero: [['今週、'], ['何かが'], [accent('あなた'), 'を'], ['見ていた。']] as Rich[],
+  hero: [['何かが'], ['頭上を周回 ', accent('している')], ['。']] as Rich[],
   enterAnyPlace: '地球上の好きな場所を入力',
   defaultPlace: 'パーム・ジュメイラ',
   defaultAlt:
-    'パーム・ジュメイラ（ドバイ）を写した実際のSentinel-2の衛星写真と、「今週、何かがあなたを見ていた。地球上の好きな場所を入力」の一文。',
+    'パーム・ジュメイラ（ドバイ）を写した実際のSentinel-2の衛星写真と、「今週、何かがあなたの頭上を周回している。地球上の好きな場所を入力」の一文。',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '今週、何かがあなたを見ていた。',
+    title: '今週、何かがあなたの頭上を周回している。',
     /** The landing's sub line (§3.2): a consequence conditional, never a command */
     description: '地球上の好きな場所を入力すると、過去7日間にその上空を通ったすべての衛星と、実際に撮られた画像が見られる。',
-    placeTitle: (place: string) => `この1週間、${place}を見ていたもの`,
+    placeTitle: (place: string) => `この1週間、${place}の頭上を周回しているもの`,
     placeDescription: (place: string) =>
-      `過去7日間に${place}の上空を通ったすべての衛星と、実際に撮られた画像。今週、あなたを見ていたのは？`,
+      `過去7日間に${place}の上空を通ったすべての衛星と、実際に撮られた画像。今週、あなたの頭上を周回しているのは？`,
     opening: [accent('Novus'), 'へ移動中…'] as Rich,
   },
   /**
@@ -214,7 +214,7 @@ const card: CardMessages = {
     first: (sat: SatName) => `最初の画像は${named(sat)}によるもの。`,
   },
   /** "What watched you this week?": the product verb, as the English has it (not the post's hookPassed) */
-  question: '今週、あなたを見ていたのは？',
+  question: '今週、あなたの頭上を周回しているのは？',
   cardAlt: {
     /**
      * After the week's title, which already says この1週間. The satellite gets its own sentence, as in bestFrom: put

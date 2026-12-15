@@ -423,7 +423,7 @@ const results: typeof en = {
   },
   colophon: {
     // The brand as a subject takes no suffix (§2.3).
-    ask: 'Segíts, hogy a Watched ingyenes maradjon :)',
+    ask: 'Segíts, hogy a Novus ingyenes maradjon :)',
     // A classifier carries the case, never the brand («a Buy Me a Coffee oldalon»). «támogatás», not «borravaló»,
     // which is what a waiter gets.
     via: 'Apró támogatás a Buy Me a Coffee oldalon',

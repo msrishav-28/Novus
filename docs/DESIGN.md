@@ -36,7 +36,7 @@ All colours are CSS variables in `frontend/src/styles/tokens.css`. Never hard-co
 | `--bone-3-mark` | `rgb(236 232 224 / .40)` | non-text marks only (ticks, glyph strokes) |
 | `--bone-4` | `rgb(236 232 224 / .18)` | hairlines strong |
 | `--line` | `rgb(236 232 224 / .10)` | hairlines default |
-| `--signal` | `#FF6A1A` | sodium orange: watched (a real image exists) / you-are-here / primary action / live |
+| `--signal` | `#FF6A1A` | sodium orange: observed (a real image exists) / you-are-here / primary action / live |
 | `--signal-2` | `rgb(255 106 26 / .22)` | signal fills, swath ribbons |
 | `--ice` | `#A9C7D3` | the ONLY secondary hue: radar + night-capable sensors, used sparingly |
 | `--warn` | `#E8C547` | data caveats only (stale catalog, cloud cover) |
@@ -53,7 +53,7 @@ contrast. They never lead the gallery; a radar slide wears an `--ice` "Radar" ta
 radar image lights itself on the night side (it needs no sun); photos only ever show by day.
 - `weather-leo`: bone circle outline ○
 - `weather-geo`: bone ring with a tick ◎ (a constant presence, drawn as a band, not as events)
-- `crewed`: bone plus ✛
+- `crewed`: bone plus `+`
 - `other`: 1px bone-3 dot
 
 ## 3. Typography
@@ -63,7 +63,7 @@ Self-hosted via `@fontsource-variable/*`, imported in `frontend/src/styles/fonts
 - **Display:** *Instrument Sans Variable* at `font-stretch: 75%` (condensed), weight 520–600, tracking `-0.02em`, leading `0.92`. Sentence case. Big: `clamp(44px, 7.2vw, 128px)`.
 - **Body:** *Instrument Sans Variable* at `font-stretch: 100%`, weight 400, 15px/1.5. Secondary 13px.
 - **Mono / data:** *Martian Mono Variable* at `font-stretch: 87.5%`, weight 300–400. Labels are 10.5px uppercase with tracking `+0.08em`, their units aside (below). Readouts are 12–13px. Always `font-variant-numeric: tabular-nums`.
-- **Serif accent:** *Instrument Serif* italic. At most **one** phrase per screen, for the human moment ("*you*.", "*this week*"). Never for UI.
+- **Serif accent:** *Instrument Serif* italic. At most **one** phrase per screen, for the human moment ("*live*"). Never for UI.
 - **Other scripts** add faces behind these, matched to them (docs/I18N.md, Typography by script). Vietnamese, whose letters the brand faces lack, sets every role in matched faces instead: Noto Sans, Noto Serif Display italic and JetBrains Mono at Martian Mono's cell and stems.
 
 Numbers are always mono. Units are smaller and in `--bone-3`: `786.2 km`, `7.46 km/s`, `98.6°`. A unit keeps its case in a
@@ -135,12 +135,12 @@ The results headline integer is static: it does not count up. It counts the dist
 
 Declarative, specific, quietly uncanny. Second person. Real numbers.
 
-- Hero: "Something watched *you* this week." (three lines: `Something` / `watched *you*` / `this week.`; the serif *you* in signal orange) Sub: "Enter any place on Earth. See every satellite that passed over it in the last 7 days, and the actual pictures they took."
-- Result headline: "In the last 7 days, **256 satellites watched** *Waterloo*." then "**29 photos were made public.**" (N = distinct satellites with any pass; K = real public images in the window; only the photos line can be partial: "At least K photos…"). None: "No satellite we track watched Waterloo this week." One: "1 satellite watched".
-- Pass detail: "Sentinel-2C crossed 786 km overhead at 16:14:21 UTC, moving south at 7.46 km/s. It was looking straight down. Cloud cover: 25%." Per-pass headline and share post: "Sentinel-2C watched Waterloo."
-- Commercial: "WorldView Legion 4 passed within view at 10:52 local. It could have watched Waterloo. We can't know whether it did."
+- Hero: "Earth, observed live from orbit." (three lines: `Earth,` / `observed live` / `from orbit.`; the serif *live* in signal orange) Sub: "Novus orbital observability, public satellite imagery, and live multi-hazard environmental intelligence."
+- Result headline: "In the last 7 days, **256 satellites observed** *Waterloo*." then "**29 images were made public.**" (N = distinct satellites with any pass; K = public images in the window; only the image count can be partial: "At least K images…"). None: "No satellite we track observed Waterloo this week." One: "1 satellite observed".
+- Pass detail: "Sentinel-2C crossed 786 km overhead at 16:14:21 UTC, moving south at 7.46 km/s. It was looking straight down. Cloud cover across the scene: 25%." Spoken row summary: "Sentinel-2C, observed, Friday 6 November 16:14 EST."
+- Commercial: "WorldView Legion 4 passed within view at 10:52 local. It could have observed Waterloo. We can't know whether it did."
 - Geostationary: "Meteosat-12 doesn’t pass. It sits 35,778 km above the equator at 0.2°W and scans the whole face of the Earth below it every 10 minutes. This scan’s line reached Paris at about 07:49 CET, moving north." (its newest image opened like a pass; rows without a picture say "No public image" or "Poor quality")
-- User-facing copy says **watched**, never "photographed" (code comments and identifiers may keep the old word). "{K} photos were made public." stays as the owner wrote it.
+- User-facing copy uses **observed** and **imaged** for verified public imagery; it does not claim that every pass produced an image. The published count uses "{K} images were made public."
 
 Honesty is part of the aesthetic. Uncertainty is stated plainly in `--bone-3` mono footnotes.
 
@@ -148,12 +148,12 @@ Honesty is part of the aesthetic. Uncertainty is stated plainly in `--bone-3` mo
 
 Source of truth: `VERDICT_META` in `frontend/src/ui/results/lib/meta.ts` (the share cards mirror it in `shared/card/cardSpec.ts`).
 
-| verdict | name | count unit | lane label | verb |
+| verdict | name | short label | verb |
 |---|---|---|---|---|
-| imaged | Watched | PASSES | PHOTO | watched |
-| likely | Likely watched | PASSES | LIKELY | swept over |
-| could | Could have pointed here | PASSES | COULD | passed within view |
-| overhead | Passed overhead | PASSES | OVERHEAD | passed overhead |
+| imaged | Observed | Image | observed |
+| likely | Likely observed | Likely | swept over |
+| could | Could have pointed here | Could | passed within view |
+| overhead | Passed overhead | Overhead | passed overhead |
 
 ## 8. Components (`frontend/src/ui/system`)
 
@@ -200,7 +200,7 @@ busy main thread never makes them late.
 
 - Name **Novus**, domain **www.novus.earth** (`novus.earth` redirects to it).
 - Wordmark: serif "Novus." with the full stop in signal. Never set the name in mono caps as a logo.
-- The serif *you* in the hero and the wordmark's full stop are the two brand uses of signal outside data marks. The
+- The serif *live* in the hero and the wordmark's full stop are the two brand uses of signal outside data marks. The
   one other is the cup on the maker's Buy Me a Coffee asks (owner, 2026-12-05), so the ask stands out; its words stay bone.
 
 ## The pass sequence (signature moment, replaces the flat orange swath)

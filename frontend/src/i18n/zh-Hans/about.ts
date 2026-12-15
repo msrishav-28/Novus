@@ -134,7 +134,7 @@ const about: typeof en = {
   },
 
   credits: {
-    madeBy: { who: '制作', text: (handle: string): AboutPart[] => ['Armaan，X 上的 ', link(handle)] },
+    madeBy: { who: '制作', text: (handle: string): AboutPart[] => ['GitHub 上的 ', link(handle)] },
     support: { who: '支持', text: [link('帮 Novus 保持免费 :)')] as AboutPart[] },
     gibs: '图像来自 NASA 的 GIBS（EOSDIS 的一部分）。GOES 图像来自 NOAA 和 CIRA，Himawari 图像来自 JMA。',
     archives: {

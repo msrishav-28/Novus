@@ -12,15 +12,17 @@
 ```mermaid
 flowchart TD
   subgraph Browser["Browser Client (frontend/src/)"]
-    UI["Landing / SearchBox / ResultsView / MonitoringPanel / ShareSheet"]
+    UI["Landing / Search / Results / Monitoring / Share UI"]
     Globe["Three.js WebGL Globe (frontend/src/globe/)"]
     Engine["Archive Report Engine (frontend/src/engine/report.ts)"]
     Imagery["STAC, GIBS, EUMETSAT & Pixel Worker (frontend/src/imagery/)"]
     MonClient["Monitoring Client (frontend/src/monitoring/)"]
+    Bmc["Buy Me a Coffee static assets (frontend/public/brand/bmc/)"]
     UI --> Engine
     UI --> Globe
     Engine --> Imagery
     Engine --> MonClient
+    UI --> Bmc
   end
 
   subgraph Shared["Pure Domain Core (shared/)"]
@@ -28,36 +30,68 @@ flowchart TD
     CardCore["CardSpec, Wordmark, I18N, ToneRender, SEO (shared/card, i18n, imagery, seo)"]
   end
 
-  subgraph Edge["Cloudflare Worker / Vercel Functions (backend/ & api/)"]
-    Router["Router & Cache Normalizers (backend/worker/router.ts)"]
-    Analyze["GET /api/analyze (Element 84 STAC + Open-Meteo + GloFAS + FIRMS)"]
-    Firms["GET /api/firms (VIIRS NOAA-20 & NOAA-21)"]
-    Planetary["GET /api/planetary (USGS Earthquakes + NASA EONET + Indicators)"]
-    Insights["POST /api/insights ([E1..E7] Recompute + Gemini + 300s Cache)"]
-    Health["GET /api/health & /api/gee-tiles (Readiness & Optional GEE)"]
-    Media["/api/og, /api/s, /api/pan, /api/geo, /api/geo-frames, /api/e"]
+  subgraph Edge["Vercel Functions / Cloudflare Worker (api/ and backend/)"]
+    Router["Route dispatch and cache normalization (backend/worker/router.ts)"]
+    Analyze["/api/analyze"]
+    Health["/api/health"]
+    Gee["/api/gee-tiles"]
+    Planetary["/api/planetary (USGS + NASA EONET)"]
+    Firms["/api/firms (NASA FIRMS)"]
+    Insights["/api/insights ([E1..E7] verification, optional Gemini)"]
+    Pan["/api/pan"]
+    Geo["/api/geo and /api/geo-frames"]
+    Share["/api/s and /api/og"]
+    Events["/api/e"]
     Router --> Analyze
-    Router --> Firms
-    Router --> Planetary
-    Router --> Insights
     Router --> Health
-    Router --> Media
+    Router --> Gee
+    Router --> Planetary
+    Router --> Firms
+    Router --> Insights
+    Router --> Pan
+    Router --> Geo
+    Router --> Share
+    Router --> Events
   end
 
   subgraph Storage["Supabase Free (database/migrations/0001..0036)"]
     RPCs["SECURITY DEFINER RPCs (create_share, get_share, pin_aoi, list_aois, record_monitor_snapshot, list_monitor_snapshots, log_events)"]
   end
 
+  subgraph Providers["Upstream providers"]
+    Weather["Open-Meteo weather, AQI and GloFAS"]
+    EarthSearch["Earth Search STAC"]
+    FirmsFeed["NASA FIRMS"]
+    HazardFeed["USGS + NASA EONET"]
+    Gemini["Optional Gemini"]
+    GEE["Optional Google Earth Engine"]
+    CDSE["Copernicus Data Space"]
+    EUMETSAT["EUMETSAT"]
+    DirectImagery["Planetary Computer / Earth Search / NASA GIBS"]
+  end
+
+  UI --> Router
+  Imagery --> DirectImagery
+  Analyze --> Weather
+  Analyze --> EarthSearch
+  Firms --> FirmsFeed
+  Planetary --> HazardFeed
+  Insights --> Gemini
+  Gee --> GEE
+  Pan --> CDSE
+  Geo --> EUMETSAT
   Engine --> MonCore
   MonClient --> Firms
   MonClient --> Insights
+  MonClient --> Planetary
   Analyze --> MonCore
   Insights --> MonCore
-  UI -->|RPC-Only| RPCs
-  Media --> RPCs
+  Share -->|Share records| RPCs
+  Events -->|Usage events| RPCs
+  UI -->|RPC-only data access| RPCs
 ```
 
-Stack: Vite 8 + React 19 + TypeScript 7 (`tsc -b`) + three.js 0.187 via `@react-three/fiber` 9 / `drei` 10 / `postprocessing`. State: zustand (`frontend/src/state/store.ts`). Hosting: Cloudflare Worker (`backend/worker/index.ts`, static files from `frontend/dist/` + `backend/api/` handlers). DB: Supabase (`database/migrations/`, RPC-only access, publishable key).
+Stack: Vite 8 + React 19 + TypeScript 5.9 (`tsc -b`) + three.js 0.187 via `@react-three/fiber` 9 / `drei` 10 / `postprocessing`. State: zustand (`frontend/src/state/store.ts`). Hosting: Cloudflare Worker (`backend/worker/index.ts`, static files from `frontend/dist/` + `backend/api/` handlers) or Vercel Node 24 functions (`api/`). DB: Supabase (`database/migrations/`, RPC-only access, publishable key).
 
 Read first: [`docs/DESIGN.md`](./DESIGN.md) (non-negotiable art direction), `frontend/src/types.ts` (shared frontend contracts), `frontend/src/lib/geo.ts` (coordinate & sun math), `frontend/src/state/store.ts` (app state), `shared/monitoring/types.ts` (monitoring contracts), `frontend/src/ui/system/*` (primitives).
 
@@ -72,6 +106,11 @@ Read first: [`docs/DESIGN.md`](./DESIGN.md) (non-negotiable art direction), `fro
 | Fallback S2 & Edge STAC verification | `https://earth-search.aws.element84.com/v1/search` | Browser fallback (`sentinel-2-c1-l2a`) AND edge `/api/analyze` `POST /v1/search` (`4 s` timeout, trailing 7 days, `±0.15°` bbox split across `±180°` antimeridian via `splitAntimeridianBboxes`, scene ID dedupe, `sentinel-2-l2a` & `sentinel-1-grd`, `limit: 24`). |
 | Weather imagery | NASA GIBS WMS (`https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi`) + WMTS probes (`frontend/src/imagery/gibsTiles.ts`) | Active VIIRS (`NOAA-20`, `NOAA-21`), MODIS Aqua, GOES-East/West GeoColor, Himawari-9 Band 3 visible & Band 13 infrared (`frontend/src/imagery/infrared.ts`). **WMS 1.3.0 EPSG:4326 BBOX axis order is `lat,lon`.** |
 | Meteosat frames | `/api/geo` & `/api/geo-frames` (`backend/api/geo.ts`, `backend/api/geo-frames.ts`, `backend/api/_lib/geoFill.ts`) | On Option A (`GEO_CRON="1"`), Worker caches each frame in KV (`GEO_FRAMES`) + R2 (`GEO_TILES`, bucket `novus-geo-tiles`). On Option B (`GEO_CRON="0"`), `/api/geo` strictly validates cadence & 7-day rolling bounds (`MAX_GEO_ARCHIVE_AGE_MS`) before redirecting or answering `503`/`404` JSON. |
+| Landsat panchromatic detail | `/api/pan` (`backend/api/pan.ts`) | Optional Copernicus Data Space credentials enable the Landsat 15 m panchromatic layer; without them the 30 m image remains available. |
+| Health & Earth Engine tiles | `/api/health` & `/api/gee-tiles` (`backend/api/health.ts`, `backend/api/gee-tiles.ts`) | Health reports deployment/provider readiness without exposing credentials; Earth Engine tiles are optional. |
+| Planetary hazards | `/api/planetary` (`backend/api/planetary.ts`) | Combines the USGS earthquake feed and NASA EONET events for the global hazard stream and notices. |
+| Verified brief | `/api/insights` (`backend/api/insights.ts`) | Recomputes and verifies `[E1..E7]` evidence server-side; Gemini narrative generation is optional. |
+| Shares, cards & telemetry | `/api/s`, `/api/og`, `/api/e` (`backend/api/s.ts`, `backend/api/og.ts`, `backend/api/e.ts`) | Share lookup and Open Graph rendering use optional Supabase RPCs; event intake forwards bounded telemetry to the RPC layer. |
 | Weather, AQI & GloFAS Flood | Open-Meteo Forecast (`forecast_days=0`, `pressure_msl`), Air Quality, and Copernicus GloFAS Flood (`https://flood-api.open-meteo.com/v1/flood`, `past_days=7&forecast_days=3`) | Configured in `shared/monitoring/weatherAndAir.ts`; consumed both by `frontend/src/monitoring/weatherAndAir.ts` and `backend/api/analyze.ts`. |
 | Active thermal hotspots | `GET /api/firms` (`backend/api/firms.ts`) | Queries NASA FIRMS **VIIRS NOAA-20 (`VIIRS_NOAA20_NRT`) and NOAA-21 (`VIIRS_NOAA21_NRT`)** only; splits `±180°` antimeridian crossings, caps CSV reads at `2,000` lines, keeps true `count` separate from top-100 `hotspots`. |
 | Places, offline & geocoding | `frontend/public/places/<version>/s/<prefix>.txt`, `/l.txt`, `/t/<tile>.txt` + Open-Meteo / Photon / Nominatim | Built from GeoNames by `scripts/build-places.ts`; browser searches offline first and falls back to Open-Meteo Geocoding -> Photon -> Nominatim reverse. |
@@ -88,7 +127,8 @@ Read first: [`docs/DESIGN.md`](./DESIGN.md) (non-negotiable art direction), `fro
 | **monitoring (client)** | `frontend/src/monitoring/` | Fetches Open-Meteo weather/AQI/GloFAS + `/api/firms` + `/api/insights` + `/api/planetary` (`planetaryClient.ts` noticing snapshot diff). |
 | **globe** | `frontend/src/globe/` | `<GlobeCanvas/>` (WebGL 2 Earth, sun/terminator, clouds, atmosphere, stars, capture decals, ground tracks, dropped pin, instanced `PlanetaryMarkers`, context-loss recovery). |
 | **ui-shell & results** | `frontend/src/ui/{hud,landing,pages,results,share,system,timelapse}/` | `<Hud/>`, `<Landing/>`, `<SearchBox/>` (`aoiParser.ts` decimal/DMS/bbox/GeoJSON), `<AboutPage/>`, `<ResultsView/>`, `<MonitoringPanel/>` (`Cards \| Table`, `[E1..E7]` Evidence Inspector, `.md` export, Watchlist `All \| Alerts` filter), `<PlanetaryFeedPanel/>`, `<ShareSheet/>`, `<Timelapse/>`. |
-| **backend & api** | `backend/api/`, `backend/worker/`, `api/` | Cloudflare Worker router (`router.ts`, canonical `analyzeCacheQuery`/`firmsCacheQuery`/`planetaryCacheQuery`/`cardCacheQuery`/`panCacheQuery`) & Vercel Node 24 handlers, `readUtf8BodyCapped` (`16,384` bytes), `/api/health`, `/api/planetary`, `/api/gee-tiles`, `/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`. |
+| **backend & api** | `backend/api/`, `backend/worker/`, `api/` | Cloudflare Worker router (`router.ts`, canonical `analyzeCacheQuery`/`firmsCacheQuery`/`planetaryCacheQuery`/`cardCacheQuery`/`panCacheQuery`) & Vercel Node 24 handlers, `readUtf8BodyCapped` (`16,384` bytes), `/api/analyze`, `/api/health`, `/api/gee-tiles`, `/api/planetary`, `/api/firms`, `/api/insights`, `/api/pan`, `/api/geo`, `/api/geo-frames`, `/api/s`, `/api/og`, `/api/e`. |
+| **public brand assets** | `frontend/public/brand/bmc/` | Locally served Buy Me a Coffee logo and button variants used by the app; the external support page opens only when a visitor follows its link. |
 | **database** | `database/migrations/`, `database/tests/` | Migrations `0001_init.sql`..`0036_novus_monitor.sql`; RLS enabled with zero direct client policies; `SECURITY DEFINER` RPCs (`create_share`, `get_share`, `pin_aoi` 200-row cap & score-derived `overall_level`, `list_aois`, `record_monitor_snapshot` 48-row/AOI cap, `list_monitor_snapshots`, `log_events`). |
 
 ## Critical Runtime Contracts

@@ -170,7 +170,7 @@ const about: typeof en = {
 
   /** Product, agency, licence and people's names as they are; the prose is §8's, OpenStreetMap's own Portuguese wording */
   credits: {
-    madeBy: { who: 'Feito por', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' no X'] },
+    madeBy: { who: 'Feito por', text: (handle: string): AboutPart[] => ['', link(handle), ' no X'] },
     support: { who: 'Apoie', text: [link('Ajude o Novus a continuar grátis :)')] as AboutPart[] },
     gibs: 'Imagens do GIBS da NASA, parte do EOSDIS. GOES via NOAA e CIRA, Himawari via JMA.',
     archives: {
@@ -199,7 +199,7 @@ const about: typeof en = {
   /** The names printed on Brazilian keyboards' caps (§4.2: *Enter*, *Espaço*, *Esc*) */
   keyNames: { enter: 'Enter', space: 'Espaço', esc: 'Esc' },
 
-  /** As the landing's credit says it (§3.7: *Feito por @armaangupt0*) */
+  /** As the landing's credit says it (§3.7: *Feito por @msrishav-28*) */
   builtBy: (handle: string): AboutPart[] => ['Feito por ', link(handle)],
   /**
    * §8's sentence with *Tudo vem de* for *Feito com*: the note sits on the same mono caps row as builtBy's *Feito

@@ -176,26 +176,26 @@ const nl: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: 'Een satelliet',
-  invite: 'Wat keek er naar jou?',
+  invite: 'Volg elke plek op aarde',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // One sentence over three lines; the accent is the stressed `jou` at its end, the full stop outside it.
-  hero: [['Iets keek'], ['deze week'], ['naar ', accent('jou'), '.']] as Rich[],
+  hero: [['Iets'], ['cirkelt boven ', accent('jou')], ['deze week.']] as Rich[],
   enterAnyPlace: 'Kies een plek op aarde',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Een echte satellietfoto van Sentinel-2 van Palm Jumeirah, Dubai, naast de regel: Iets keek deze week naar jou. Kies een plek op aarde.',
+    'Een echte satellietfoto van Sentinel-2 van Palm Jumeirah, Dubai, naast de regel: Iets cirkelt boven jou deze week. Kies een plek op aarde.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Iets keek deze week naar jou.',
+    title: 'Iets cirkelt boven jou deze week.',
     description:
       'Kies een plek op aarde. Je ziet welke satellieten er de afgelopen 7 dagen overheen vlogen, en de echte beelden die ze maakten.',
-    placeTitle: (place: string) => `Wat keek er deze week naar ${place}`,
+    placeTitle: (place: string) => `Wat cirkelt er boven ${place} deze week`,
     placeDescription: (place: string) =>
-      `Alle satellieten die de afgelopen 7 dagen over ${place} vlogen, en de echte beelden die ze maakten. Wat keek er deze week naar jou?`,
+      `Alle satellieten die de afgelopen 7 dagen over ${place} vlogen, en de echte beelden die ze maakten. Wat cirkelt er boven jou deze week?`,
     opening: [accent('Novus'), ' wordt geopend'] as Rich,
   },
   // `vloog … over [PLACE]` for all three verdicts: when, then how high, then the place, then the heading.
@@ -220,7 +220,7 @@ const nl: CardMessages = {
     lastClear: (s: SatName) => `De laatste heldere opname is van ${sat(s)}.`,
     first: (s: SatName) => `Het eerste beeld is van ${sat(s)}.`,
   },
-  question: 'Wat keek er deze week naar jou?',
+  question: 'Wat cirkelt er boven jou deze week?',
   cardAlt: {
     withPhoto: (s: SatName) => `De deelkaart, met het scherpste beeld van de week, gemaakt door ${sat(s)}.`,
     plain: 'De deelkaart.',

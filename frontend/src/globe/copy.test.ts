@@ -6,9 +6,9 @@ import { pseudoBundle } from '@/i18n/pseudo'
 describe("the globe's words (src/i18n/en/globe.ts)", () => {
   const m = enGlobe
   it('read in English as the overlay wrote them before they were messages, units now lowercase', () => {
-    expect(m.imaged('11:21:13', 'EST')).toBe('IMAGED 11:21:13 EST')
-    expect(m.imaged('16:21:13', 'UTC')).toBe('IMAGED 16:21:13 UTC')
-    expect(m.imagedAbout('11:21', 'EST')).toBe('IMAGED ≈ 11:21 EST')
+    expect(m.imaged('11:21:13', 'EST')).toBe('OBSERVED 11:21:13 EST')
+    expect(m.imaged('16:21:13', 'UTC')).toBe('OBSERVED 16:21:13 UTC')
+    expect(m.imagedAbout('11:21', 'EST')).toBe('OBSERVED ≈ 11:21 EST')
     expect(m.acquired('11:21:13', 'EST', m.resolutionM(10))).toBe('ACQUIRED 11:21:13 EST · 10 m')
     expect(m.acquiredAbout('11:21', 'UTC+9', m.resolutionKm(2))).toBe('ACQUIRED ≈ 11:21 UTC+9 · 2 km')
     expect(m.resolutionM(375)).toBe('375 m')
@@ -21,7 +21,7 @@ describe("the globe's words (src/i18n/en/globe.ts)", () => {
     const norad = num('25544')
     const alt = num('412')
     expect(plain(m.calloutMeta(norad, alt))).toBe('NORAD 25544 · 412 km')
-    expect(plain(m.calloutMetaImaged(norad, alt, m.imaged('11:21:13', 'EST')))).toBe('NORAD 25544 · 412 km · IMAGED 11:21:13 EST')
+    expect(plain(m.calloutMetaImaged(norad, alt, m.imaged('11:21:13', 'EST')))).toBe('NORAD 25544 · 412 km · OBSERVED 11:21:13 EST')
     expect(plain(m.calloutMetaCompact(alt))).toBe('· 412 km')
   })
 

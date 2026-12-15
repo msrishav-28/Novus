@@ -35,7 +35,7 @@
  *    ../units.ts). They are single lines that never wrap and are never cut: keep them about as short as the English.
  *  - The licence credits ("Contains modified Copernicus Sentinel data 2026", "Landsat: USGS / NASA") stay in English
  *    as the data policies word them: they are in cardSpec.ts, not here. Satellite, sensor and agency names, NORAD ids,
- *    the brand ("Watched.") and www.watched.earth are never translated.
+ *    the brand ("Novus.") and novus.earth are never translated.
  */
 import { fmt } from '../format.js'
 import { accent, type Rich } from '../parts.js'
@@ -88,9 +88,9 @@ const dayMonth = (ms: number, timeZone: string) => {
 
 // ── Pieces the English sentences share ──────────────────────────────────────────────────────────────────────────────
 
-/** "31 satellites watched" / "1 satellite watched" / "No satellite we track watched" (the results headline's N) */
-const watched = (n: number) =>
-  n > 0 ? en.plural(n, { one: `${en.int(n)} satellite watched`, other: `${en.int(n)} satellites watched` }) : 'No satellite we track watched'
+/** "31 satellites observed" / "1 satellite observed" / "No satellite we track observed" (the results headline's N) */
+const observed = (n: number) =>
+  n > 0 ? en.plural(n, { one: `${en.int(n)} satellite observed`, other: `${en.int(n)} satellites observed` }) : 'No satellite we track observed'
 /** The full stop after the place, unless the place was cut short ("…." reads as a typo). */
 const stop = (cut: boolean, tail = '.') => (cut ? [] : [tail])
 
@@ -132,22 +132,22 @@ const card = {
   // ── The headline (rich: text blocks in the condensed face, the accent block in the serif) ─────────────────────────
 
   /**
-   * A pass card's headline (and its share page's title) when the week's count is known: how many satellites watched
+   * A pass card's headline (and its share page's title) when the week's count is known: how many satellites observed
    * the place this week (at least 1), and the place. `cut`: the place was cut short and ends with "…" (English then
    * drops its full stop). Blocks in your order; the accent holds the place and any words that sit on its line, and
    * all of them count toward its two serif lines (the card's type size steps down to fit them), except a last part
    * that is only punctuation: keep a closing full stop as its own part, as English does. The lead must wrap to at most
    * three short lines in a 466 px column (about 24 characters at the largest size).
    */
-  headline: (satellites: number, place: string, cut: boolean): Rich => [watched(satellites), accent(place, ...stop(cut))],
+  headline: (satellites: number, place: string, cut: boolean): Rich => [observed(satellites), accent(place, ...stop(cut))],
   /**
    * The same headline for an older share that never stored the week's count: the satellite's own sentence, by what it
    * did. `sat` is its name, or undefined when the share kept none (say "a satellite" as this sentence needs it); same
    * blocks, `place` and `cut` as `headline`.
    */
   headlineBy: {
-    /** It took the picture: "Sentinel-2C watched | Waterloo." */
-    imaged: (sat: SatName, place: string, cut: boolean): Rich => [`${named(sat)} watched`, accent(place, ...stop(cut))],
+    /** It took the picture: "Sentinel-2C observed | Waterloo." */
+    imaged: (sat: SatName, place: string, cut: boolean): Rich => [`${named(sat)} observed`, accent(place, ...stop(cut))],
     /** The place was inside its camera's swath, no public picture yet */
     likely: (sat: SatName, place: string, cut: boolean): Rich => [`${named(sat)} swept over`, accent(place, ...stop(cut))],
     /** A commercial satellite that could have pointed its camera here */
@@ -156,11 +156,11 @@ const card = {
     overhead: (sat: SatName, place: string, cut: boolean): Rich => [`${named(sat)} passed over`, accent(place, ...stop(cut))],
   },
   /**
-   * The week's card (the summary share): how many satellites watched the place this week (0 or more), and the place,
+   * The week's card (the summary share): how many satellites observed the place this week (0 or more), and the place,
    * then "this week". Also the summary's page title and its post's first sentence (there with `cut` false). The words
    * on the place's line count toward its two lines.
    */
-  headlineWeek: (satellites: number, place: string, cut: boolean): Rich => [watched(satellites), accent(place, ...stop(cut, ' this week.'))],
+  headlineWeek: (satellites: number, place: string, cut: boolean): Rich => [observed(satellites), accent(place, ...stop(cut, ' this week.'))],
 
   // ── The line under the headline ───────────────────────────────────────────────────────────────────────────────────
 
@@ -292,38 +292,37 @@ const card = {
    * satellite · 10 m") and the plan plate's callout beside its dot. Sentences never insert it (they say it themselves)
    */
   aSatellite: A_SATELLITE,
-  /** The footer's invitation back to the site (mono caps, beside www.watched.earth in a 466 px row) */
-  invite: 'See what watched you',
+  /** The footer's invitation back to the site (mono caps, beside novus.earth in a 466 px row) */
+  invite: 'Track any place on Earth',
 
   // ── The default card (the root link's unfurl) ────────────────────────────────────────────────────────────────────
 
   /**
    * The hero, in explicit lines (the card never re-wraps them): each part is set as its own word, and parts with a
    * space at their boundary get a word gap (so put spaces where words meet; parts that touch stay together). The
-   * accent ("you") is the serif in signal orange. The widest line is ~445 of the 466 px column at 88 px.
+   * accent ("live") is the serif in signal orange. Keep the longest line compact for the 466 px column at 88 px.
    */
-  hero: [['Something'], ['watched ', accent('you')], ['this week.']] as Rich[],
-  /** The default card's footer (mono caps, beside www.watched.earth) */
-  enterAnyPlace: 'Enter any place on Earth',
+  hero: [['Earth,'], ['observed ', accent('live')], ['from orbit.']] as Rich[],
+  /** The default card's footer (mono caps, beside novus.earth) */
+  enterAnyPlace: 'Track any place on Earth',
   /** The default card's picture, named in its chip: Palm Jumeirah, the artificial island in Dubai (use your exonym) */
   defaultPlace: 'Palm Jumeirah',
   /** The default card's image description (og:image:alt; index.html carries the same words) */
-  defaultAlt:
-    'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Something watched you this week. Enter any place on Earth.',
+  defaultAlt: 'Earth, observed live from orbit.',
 
   // ── The share page (the unfurl's title and description, and the page people see for a moment) ─────────────────────
 
   page: {
     /** Title of the generic page (the root link, a missing share) */
-    title: 'Something watched you this week.',
+    title: 'Earth, observed live from orbit.',
     /** Its description */
-    description: 'Enter any place on Earth. See every satellite that passed over it in the last 7 days, and the actual pictures they took.',
+    description: 'Novus orbital observability, public satellite imagery, and live multi-hazard environmental intelligence.',
     /** Title of an address-bar link to a place (no full stop: it reads as a heading) */
-    placeTitle: (place: string) => `What watched ${place} this week`,
+    placeTitle: (place: string) => `Orbital brief · ${place}`,
     /** Its description */
     placeDescription: (place: string) =>
-      `Every satellite that passed over ${place} in the last 7 days, and the actual pictures they took. What watched you this week?`,
-    /** The line people see while the page hands them to the app: the accent is the link, around the brand "Watched" (never translated) */
+      `Public satellite imagery and orbital observations for ${place}, with live multi-hazard environmental intelligence.`,
+    /** The line people see while the page hands them to the app: the accent is the link, around the brand "Novus" (never translated) */
     opening: ['Opening ', accent('Novus')] as Rich,
   },
   /**
@@ -356,7 +355,7 @@ const card = {
     first: (sat: SatName) => `The first image is from ${named(sat)}.`,
   },
   /** Every description ends on this question, which brings the reader in */
-  question: 'What watched you this week?',
+  question: 'What is orbiting overhead?',
   /** The week's card, described for its image alt (og:image:alt) after its title */
   cardAlt: {
     /** The card has a picture: from its satellite (`sat` undefined: it has no name, say "a satellite" here) */

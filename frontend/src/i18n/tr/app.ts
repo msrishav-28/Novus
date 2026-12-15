@@ -3,7 +3,7 @@
  * progress lines the controller writes, and the browser tab's title.
  *
  * Why these forms: the tab title is the brand, a middle dot, then the hero sentence without its full stop (§3.1), in
- * the hero's own order, so a tab cut after ~25 characters still reads *Watched · Bu hafta bir şey…*. The notice's
+ * the hero's own order, so a tab cut after ~25 characters still reads *Novus · Bu hafta bir şey…*. The notice's
  * label is `Arıza`, an instrument's word for a failure, never *Hata!* (§4). Its messages say what failed in the past or
  * the passive, then the one action as a sen imperative, with no *lütfen* and no apology (§1.1); the fallback is *Bir
  * sorun oluştu.*, never *Bir şeyler ters gitti*, which is chatty and echoes the hero's *bir şey* (§2.3). Buttons are
@@ -15,7 +15,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · Bu hafta bir şey seni izledi',
+  documentTitle: 'Novus · Bu hafta bir şey seni izledi',
 
   notice: {
     label: 'Arıza',

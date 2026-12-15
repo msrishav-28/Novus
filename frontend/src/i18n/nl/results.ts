@@ -320,7 +320,7 @@ const results: typeof en = {
     sub: 'Deze plek, jaar na jaar',
   },
   colophon: {
-    ask: 'Help Watched gratis te houden :)',
+    ask: 'Help Novus gratis te houden :)',
     via: 'Een kleine fooi, via Buy Me a Coffee',
   },
 }

@@ -7,8 +7,8 @@ import { timelapseLink } from './link'
 
 describe('the time-lapse link', () => {
   it('is the place link plus tl, with the place rounded like every share', () => {
-    const url = new URL(timelapseLink('https://www.watched.earth', { label: 'Groom Lake, Nevada', lat: 37.23512, lon: -115.81117 }))
-    expect(url.origin + url.pathname).toBe('https://www.watched.earth/')
+    const url = new URL(timelapseLink('https://www.novus.earth', { label: 'Groom Lake, Nevada', lat: 37.23512, lon: -115.81117 }))
+    expect(url.origin + url.pathname).toBe('https://www.novus.earth/')
     expect(Object.fromEntries(url.searchParams)).toEqual({ q: '37.24,-115.81', n: 'Groom Lake, Nevada', tl: '1' })
     expect(timelapseParam(url.search)).toBe(true)
   })

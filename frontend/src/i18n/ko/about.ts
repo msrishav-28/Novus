@@ -6,12 +6,12 @@
  * -ㄹ까? (내가 보일까?, 이게 위성 전부일까?) and the answers open short (안 보인다. · 꼭 그렇지는 않다. · 전부는
  * 아니다.). The lines are the guide's reference lines word for word. The title is 이렇게 / *돌아간다*. (the accent on
  * 돌아간다 alone, the full stop outside it, the glyphs the embedded accent subset already holds). "We" is never 우리 or
- * 저희: where who acts is the point (the lede, the CelesTrak fetch, what is kept), the actor is named, Watched가 /
- * Watched는 (vowel-final, 워치드), and elsewhere the subject drops. 당신 appears once, in the one sanctioned answer
+ * 저희: where who acts is the point (the lede, the CelesTrak fetch, what is kept), the actor is named, Novus가 /
+ * Novus는 (vowel-final, 워치드), and elsewhere the subject drops. 당신 appears once, in the one sanctioned answer
  * (당신은 그보다 작다.). A verdict is quoted by its exact title in ‘ ’, and the particle after the quote follows the
  * title's last syllable (‘여기를 볼 수도 있었다’로). Particles after the fixed names follow how Korean readers say them
  * (CelesTrak이, Landsat은, Sentinel-2와, Nominatim으로, Blue Marble과). Privacy says exactly what the English says and
- * names who keeps what (Watched는 … 남기지 않는다), with no 익명 or 안심. NASA's Korean name goes once, in the GIBS
+ * names who keeps what (Novus는 … 남기지 않는다), with no 익명 or 안심. NASA's Korean name goes once, in the GIBS
  * credit, with NOAA's and JMA's; every other agency stays a Latin acronym, and OpenStreetMap's attribution stays
  * English. A number and its counter touch (물체 16,893개, 6시간마다, 30~45도); a number and an SI unit keep one
  * no-break space (10 m); prose ranges take ~ with no spaces. `loaded` follows the CelesTrak paragraph after a space, and
@@ -32,8 +32,8 @@ const about: typeof en = {
   sectionsLabel: '목차',
   /** Two display lines; the accent is 돌아간다 alone ("works", and "goes round"), the full stop outside it, touching. */
   title: [['이렇게'], [accent('돌아간다'), '.']] as Rich[],
-  /** A conditional, not a command (고르면 …), with the actor named (Watched가) */
-  lede: '지구 위 한 지점을 고르면, Watched가 지난 일주일 동안 어떤 위성이 그 상공을 지나갔는지 계산하고, 그 위성들이 찍은 이미지를 찾아온다. 모든 과정은 브라우저에서, 공개 데이터로 돌아간다.',
+  /** A conditional, not a command (고르면 …), with the actor named (Novus가) */
+  lede: '지구 위 한 지점을 고르면, Novus가 지난 일주일 동안 어떤 위성이 그 상공을 지나갔는지 계산하고, 그 위성들이 찍은 이미지를 찾아온다. 모든 과정은 브라우저에서, 공개 데이터로 돌아간다.',
 
   sections: {
     short: '짧게 말하면',
@@ -61,7 +61,7 @@ const about: typeof en = {
     orbits: [
       '궤도에 있는 모든 물체에는 그 경로를 나타내는 공개된 숫자 묶음이 있다. ',
       link('CelesTrak'),
-      '이 미국 우주군의 추적 자료로 이를 공개하고, Watched는 6시간마다 새로 받아 온다.',
+      '이 미국 우주군의 추적 자료로 이를 공개하고, Novus는 6시간마다 새로 받아 온다.',
     ] as AboutPart[],
     /** After the paragraph above, past a space: the count in mono with 개 right after it, the stamp as it comes. */
     loaded: (count: number, stamp: string): AboutPart[] =>
@@ -130,16 +130,16 @@ const about: typeof en = {
     delays: { term: '지연', text: '사진이 올라오기까지 하루이틀 걸릴 수 있다.' },
   },
 
-  /** Exactly what the English says, with the keeper named (Watched는); never 익명, 안심, 철저히 보호 */
+  /** Exactly what the English says, with the keeper named (Novus는); never 익명, 안심, 철저히 보호 */
   privacy: {
     where: { term: '계산되는 곳', text: '궤도 계산은 브라우저 안에서 이뤄진다.' },
     kept: {
       term: '남기는 것',
-      text: 'Watched는 검색을 도시와 약 10 km 크기의 구역 단위로만 세고, 정확한 지점은 남기지 않는다. 무엇이 열리고 공유됐는지도 집계한다. IP 주소도, 자체 쿠키도, 한 방문과 다음 방문을 잇는 정보도 남기지 않는다.',
+      text: 'Novus는 검색을 도시와 약 10 km 크기의 구역 단위로만 세고, 정확한 지점은 남기지 않는다. 무엇이 열리고 공유됐는지도 집계한다. IP 주소도, 자체 쿠키도, 한 방문과 다음 방문을 잇는 정보도 남기지 않는다.',
     },
     others: {
       term: '다른 곳이 보는 것',
-      text: '대부분의 장소 이름은 사이트에 내장된 목록에서 나온다. 그 밖의 검색은 Open-Meteo, Photon 또는 Nominatim으로 간다. 이미지는 아카이브에서 바로 불러온다. 호스팅 업체는 쿠키 없이 페이지 조회 수와 속도를 집계하고, 사람과 봇을 구분하려고 보안 쿠키 하나를 둘 수 있다. Watched는 그 쿠키를 읽지 않는다.',
+      text: '대부분의 장소 이름은 사이트에 내장된 목록에서 나온다. 그 밖의 검색은 Open-Meteo, Photon 또는 Nominatim으로 간다. 이미지는 아카이브에서 바로 불러온다. 호스팅 업체는 쿠키 없이 페이지 조회 수와 속도를 집계하고, 사람과 봇을 구분하려고 보안 쿠키 하나를 둘 수 있다. Novus는 그 쿠키를 읽지 않는다.',
     },
     links: {
       term: '공유 링크',
@@ -148,8 +148,8 @@ const about: typeof en = {
   },
 
   credits: {
-    /** "Armaan, X @armaangupt0": the handle is the link */
-    madeBy: { who: '만든 사람', text: (handle: string): AboutPart[] => ['Armaan, X ', link(handle)] },
+    /** "msrishav-28, X @msrishav-28": the handle is the link */
+    madeBy: { who: '만든 사람', text: (handle: string): AboutPart[] => ['X ', link(handle)] },
     support: { who: '후원', text: [link('Novus가 계속 무료일 수 있게 도와주세요 :)')] as AboutPart[] },
     /** The one place NASA, NOAA and JMA carry their Korean names; the particle follows the acronym (NOAA(…)와) */
     gibs: '이미지: NASA(미국 항공우주국)의 GIBS(EOSDIS의 일부). GOES는 NOAA(미국 해양대기청)와 CIRA, Himawari는 JMA(일본 기상청) 제공.',

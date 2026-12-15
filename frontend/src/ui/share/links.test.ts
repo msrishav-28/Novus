@@ -12,12 +12,12 @@ describe('share links', () => {
     expect(roundedPlace(43.4777, -80.5451)).toEqual({ lat: 43.48, lon: -80.55 })
   })
   it('builds the fallback deep link with rounded coordinates', () => {
-    const url = deepLink('https://overflight.app', 'Waterloo', 43.4723, -80.5449, '60989-29892501')
-    expect(url).toBe('https://overflight.app/?q=43.47%2C-80.54&n=Waterloo&p=60989-29892501')
+    const url = deepLink('https://novus.earth', 'Waterloo', 43.4723, -80.5449, '60989-29892501')
+    expect(url).toBe('https://novus.earth/?q=43.47%2C-80.54&n=Waterloo&p=60989-29892501')
     expect(url).not.toContain('43.4723')
   })
   it('carries the pass itself in the fallback link, rounded (R2SH2)', () => {
-    const url = deepLink('https://overflight.app', 'Waterloo', 43.4723, -80.5449, '60989-29892501', {
+    const url = deepLink('https://novus.earth', 'Waterloo', 43.4723, -80.5449, '60989-29892501', {
       norad: 60989,
       satName: 'Sentinel-2C',
       satellites: 256.4,
@@ -52,17 +52,17 @@ describe('share links', () => {
     expect([...bare.keys()]).toEqual(['q', 'n', 'p', 'sat', 'norad', 'verdict', 't'])
   })
   it('builds the short share link', () => {
-    expect(shareLink('https://overflight.app', 'abc123')).toBe('https://overflight.app/s/abc123')
+    expect(shareLink('https://novus.earth', 'abc123')).toBe('https://novus.earth/s/abc123')
   })
   it('writes precise post text with an invitation, and fits with a link', () => {
     const base = { satName: 'Sentinel-2C', placeLabel: 'Waterloo', altitudeKm: 795.4, tClosest: SUN_1_NOV_1121, timeZone: TORONTO }
     const t = postText({ ...base, verdict: 'imaged', pixelM: 10 })
     expect(t).toBe(
-      'Sentinel-2C watched Waterloo from 795 km up on Sun 1 Nov at 11:21 local. 10 m per pixel; this is the actual image.\n\nSomething watched you this week too.\nvia @armaangupt0',
+      'Sentinel-2C observed Waterloo from 795 km up on Sun 1 Nov at 11:21 local. 10 m per pixel; this is the actual image.\n\nTrack orbital observability for your location.\nvia @msrishav-28',
     )
     const c = postText({ ...base, verdict: 'could', satName: 'WorldView Legion 4', altitudeKm: 520, tClosest: Date.UTC(2026, 9, 31, 14, 52), timeZone: TORONTO })
     expect(c).toBe(
-      "WorldView Legion 4 passed within view of Waterloo on Sat 31 Oct at 10:52 local. It could have pointed here. Its operator doesn't say whether it did.\n\nWhat passed over you this week?\nvia @armaangupt0",
+      "WorldView Legion 4 passed within view of Waterloo on Sat 31 Oct at 10:52 local. It could have pointed here. Its operator doesn't say whether it did.\n\nWhat passed over you this week?\nvia @msrishav-28",
     )
     expect(postText({ ...base, verdict: 'likely', satName: 'MetOp-B' })).toContain('MetOp-B swept over Waterloo')
     // Clouded words match the picture (R2SH3).
@@ -92,7 +92,7 @@ describe('share links', () => {
         posts.push(postText({ ...base, verdict, placeLabel, cloud: { pct: 93 } }))
       }
       // A short post keeps its invitation paragraph, then the credit on the very next line.
-      expect(postText({ ...base, verdict })).toMatch(/\n\n(Something watched you this week too\.|What passed over you this week\?)\nvia @armaangupt0$/)
+      expect(postText({ ...base, verdict })).toMatch(/\n\n(Track orbital observability for your location\.|What passed over you this week\?)\nvia @msrishav-28$/)
     }
     for (const n of [0, 1, 7, 256, 12_345]) {
       for (const placeLabel of places) {
@@ -116,34 +116,34 @@ describe('share links', () => {
 
   it('writes the summary post in the results headline’s words (R3-13)', () => {
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 256, photos: 31 })).toBe(
-      '256 satellites watched Waterloo this week. 31 images were made public.\n\nSomething watched you this week too.\nvia @armaangupt0',
+      '256 satellites observed Waterloo this week. 31 images were made public.\n\nTrack orbital observability for your location.\nvia @msrishav-28',
     )
-    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 1, photos: 1 })).toMatch(/^1 satellite watched Waterloo this week\. 1 image was made public\.\n/)
-    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 0 })).toMatch(/^12 satellites watched Waterloo this week\. No images were made public\.\n/)
-    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 4, partial: true })).toMatch(/^12 satellites watched Waterloo this week\. At least 4 images were made public\.\n/)
+    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 1, photos: 1 })).toMatch(/^1 satellite observed Waterloo this week\. 1 image was made public\.\n/)
+    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 0 })).toMatch(/^12 satellites observed Waterloo this week\. No images were made public\.\n/)
+    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 4, partial: true })).toMatch(/^12 satellites observed Waterloo this week\. At least 4 images were made public\.\n/)
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 0, archiveDown: true })).toMatch(
-      /^12 satellites watched Waterloo this week\. The image archives didn’t answer, so we can’t count the public images right now\.\n/,
+      /^12 satellites observed Waterloo this week\. The image archives didn’t answer, so we can’t count the public images right now\.\n/,
     )
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 0, photos: 0 })).toBe(
-      'No satellite we track watched Waterloo this week. No images were made public.\n\nWhat passed over you this week?\nvia @armaangupt0',
+      'No satellite we track observed Waterloo this week. No images were made public.\n\nWhat passed over you this week?\nvia @msrishav-28',
     )
-    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 1234, photos: 5678 })).toMatch(/^1,234 satellites watched Waterloo this week\. 5,678 images were made public\./)
+    expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 1234, photos: 5678 })).toMatch(/^1,234 satellites observed Waterloo this week\. 5,678 images were made public\./)
   })
 
   it('carries N, K and the photo state in the summary link', () => {
     const base = { label: 'Waterloo', lat: 43.4723, lon: -80.5449, satellites: 256, counts: { imaged: 31, likely: 220, could: 1544, overhead: 66 }, windowEnd: 1793678400000 }
-    const q = new URL(summaryLink('https://www.watched.earth', base)).searchParams
+    const q = new URL(summaryLink('https://www.novus.earth', base)).searchParams
     expect(Object.fromEntries(q)).toEqual({ q: '43.47,-80.54', n: 'Waterloo', sv: '256', sc: '31,220,1544,66', sw: '1793678400000' })
-    expect(new URL(summaryLink('https://www.watched.earth', { ...base, archiveDown: true, partial: true })).searchParams.get('sa')).toBe('1')
-    expect(new URL(summaryLink('https://www.watched.earth', { ...base, archiveDown: true, partial: true })).searchParams.get('sp')).toBeNull()
-    expect(new URL(summaryLink('https://www.watched.earth', { ...base, partial: true })).searchParams.get('sp')).toBe('1')
+    expect(new URL(summaryLink('https://www.novus.earth', { ...base, archiveDown: true, partial: true })).searchParams.get('sa')).toBe('1')
+    expect(new URL(summaryLink('https://www.novus.earth', { ...base, archiveDown: true, partial: true })).searchParams.get('sp')).toBeNull()
+    expect(new URL(summaryLink('https://www.novus.earth', { ...base, partial: true })).searchParams.get('sp')).toBe('1')
   })
 
   it('puts the link on its own line after the credit in the X intent (R3-14)', () => {
     expect(xIntentUrl('a b', 'https://x.y/s/1')).toBe('https://x.com/intent/tweet?text=a%20b%0Ahttps%3A%2F%2Fx.y%2Fs%2F1')
     const text = postText({ verdict: 'imaged', satName: 'Sentinel-2C', placeLabel: 'Waterloo', altitudeKm: 795, tClosest: SUN_1_NOV_1121, timeZone: TORONTO, pixelM: 10 })
-    const intent = new URL(xIntentUrl(text, 'https://www.watched.earth/s/ab3d5f7h'))
+    const intent = new URL(xIntentUrl(text, 'https://www.novus.earth/s/ab3d5f7h'))
     expect(intent.searchParams.get('url')).toBeNull()
-    expect(intent.searchParams.get('text')!.endsWith('\nSomething watched you this week too.\nvia @armaangupt0\nhttps://www.watched.earth/s/ab3d5f7h')).toBe(true)
+    expect(intent.searchParams.get('text')!.endsWith('\nTrack orbital observability for your location.\nvia @msrishav-28\nhttps://www.novus.earth/s/ab3d5f7h')).toBe(true)
   })
 })

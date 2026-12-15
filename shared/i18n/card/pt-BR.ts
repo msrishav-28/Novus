@@ -190,23 +190,23 @@ const ptBR: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: 'Um satélite',
-  invite: 'Algo observou você também',
+  invite: 'Acompanhe qualquer lugar da Terra',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
-  hero: [['Algo'], ['observou ', accent('você')], ['esta semana.']] as Rich[],
+  hero: [['Algo'], ['orbita sobre ', accent('você')], ['esta semana.']] as Rich[],
   enterAnyPlace: 'Busque um lugar da Terra',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Foto real do satélite Sentinel-2: Palm Jumeirah, Dubai, ao lado da frase: Algo observou você esta semana. Busque um lugar da Terra.',
+    'Foto real do satélite Sentinel-2: Palm Jumeirah, Dubai, ao lado da frase: Algo orbita sobre você esta semana. Busque um lugar da Terra.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
   page: {
-    title: 'Algo observou você esta semana.',
+    title: 'Algo orbita sobre você esta semana.',
     description:
       'Busque qualquer lugar da Terra. Veja todos os satélites que passaram sobre ele nos últimos 7 dias, e as imagens reais que captaram.',
-    placeTitle: (place: string) => `Quais satélites observaram ${place} esta semana`,
+    placeTitle: (place: string) => `O que orbita sobre ${place} esta semana`,
     placeDescription: (place: string) =>
-      `Todos os satélites que passaram sobre ${place} nos últimos 7 dias, e as imagens reais que captaram. Quais satélites observaram você esta semana?`,
+      `Todos os satélites que passaram sobre ${place} nos últimos 7 dias, e as imagens reais que captaram. O que orbita sobre você esta semana?`,
     opening: ['Abrindo o ', accent('Novus')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -222,7 +222,7 @@ const ptBR: CardMessages = {
     lastClear: (sat: SatName) => `A última vista limpa é ${ofSat(sat)}.`,
     first: (sat: SatName) => `A primeira imagem é ${ofSat(sat)}.`,
   },
-  question: 'Quais satélites observaram você esta semana?',
+  question: 'O que orbita sobre você esta semana?',
   cardAlt: {
     withPhoto: (sat: SatName) => `A imagem de compartilhamento, com a vista mais próxima da semana, ${ofSat(sat)}.`,
     plain: 'A imagem de compartilhamento.',

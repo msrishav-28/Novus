@@ -10,7 +10,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · Цього тижня щось дивилося на тебе',
+  documentTitle: 'Novus · Цього тижня щось дивилося на тебе',
 
   notice: {
     label: 'Збій',

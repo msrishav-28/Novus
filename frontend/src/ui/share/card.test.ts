@@ -132,7 +132,7 @@ describe('clouded words match the picture (R2SH3)', () => {
     timeZone: 'America/Toronto',
     pass: { altitudeKm: 795, offNadirDeg: 8.9 },
     capture: { collection: 'sentinel-2-l2a', itemId: 'S2B_MSIL2A_20261030T162419_R040_T17TNJ_20261030T200303', cloudCoverPct, spot },
-    host: 'overflight.app',
+    host: 'novus.earth',
   })
   const post = (pct: number, spot?: string) =>
     postText({ verdict: 'imaged', satName: 'Sentinel-2B', placeLabel: 'Waterloo', altitudeKm: 795, tClosest: Date.UTC(2026, 9, 30, 16, 24), timeZone: 'America/Toronto', pixelM: 10, cloud: { pct, spot } })
@@ -150,7 +150,7 @@ describe('clouded words match the picture (R2SH3)', () => {
       expect(spec.sub).toBe(c.sub)
       expect(spec.plate.kind === 'image' && spec.plate.clouded?.segs[0].text).toBe(c.chip)
       const share = shareFromRpc({ ...ROW, capture: { collection: 'sentinel-2-l2a', itemId: 'S2B_MSIL2A_20261030T162419_R040_T17TNJ_20261030T200303', cloudCoverPct: c.pct, spot: c.spot } })
-      expect(description(share)).toContain(` ${c.desc} What watched you this week?`)
+      expect(description(share)).toContain(` ${c.desc} What is orbiting overhead?`)
       expect(post(c.pct, c.spot)).toContain(`from 795 km up on Fri 30 Oct at 12:24 local. ${c.post}\n\n`)
       expect(cloudWords(c.pct, c.spot)).toEqual({ sub: c.sub, chip: c.chip, post: c.post, desc: c.desc })
     }
@@ -204,15 +204,15 @@ describe('summary copy matches the results headline: N watched, K made public (R
     const photos = photosLine(f.counts.imaged)
     // The post, the card, the og:title and the og:description all say it.
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: f.satellites, photos: f.counts.imaged })).toBe(
-      `${lead} ${photos}\n\nSomething watched you this week too.\nvia @armaangupt0`,
+      `${lead} ${photos}\n\nTrack orbital observability for your location.\nvia @msrishav-28`,
     )
-    const spec = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
+    const spec = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth')
     expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe(lead)
     expect(spec.sub).toBe(photos)
     expect(spec.readouts[0]).toEqual({ label: 'Image', value: String(f.counts.imaged) })
-    const link = summaryFromParams(new URL(summaryLink('https://www.watched.earth', f)).searchParams)
+    const link = summaryFromParams(new URL(summaryLink('https://www.novus.earth', f)).searchParams)
     expect(summaryTitle(link as { satellites: number; placeLabel: string })).toBe(lead)
-    expect(summaryDescription(link)).toMatch(new RegExp(`^${photos.replace(/\./g, '\\.')} The closest look is from \\S.+\\. What watched you this week\\?$`))
+    expect(summaryDescription(link)).toMatch(new RegExp(`^${photos.replace(/\./g, '\\.')} The closest look is from \\S.+\\. What is orbiting overhead\\?$`))
     // Never the old words.
     expect(JSON.stringify([spec, summaryTitle(link as { satellites: number; placeLabel: string }), summaryDescription(link)])).not.toMatch(/photographed|in detail|best look/i)
   })
@@ -222,7 +222,7 @@ describe('summary copy matches the results headline: N watched, K made public (R
     const base = { placeLabel: 'Waterloo', lat: 43.47, lon: -80.54, host: '' }
     const counts = (imaged: number) => ({ imaged, likely: 3, could: 40, overhead: 9 })
     const one = buildSummarySpec({ ...base, satellites: 1, counts: counts(1) })
-    expect(`${one.lead} ${one.place}${one.tail}`).toBe('1 satellite watched Waterloo this week.')
+    expect(`${one.lead} ${one.place}${one.tail}`).toBe('1 satellite observed Waterloo this week.')
     expect(one.sub).toBe(photosLine(1))
     expect(one.sub).toBe('1 image was made public.')
     expect(buildSummarySpec({ ...base, satellites: 31, counts: counts(4), partial: true }).sub).toBe(photosLine(4, { partial: true }))
@@ -231,11 +231,11 @@ describe('summary copy matches the results headline: N watched, K made public (R
     expect(photosLine(0)).toBe('No images were made public this week.')
     // Nothing flew over: the results' zero headline.
     const none = buildSummarySpec({ ...base, satellites: 0, counts: { imaged: 0, likely: 0, could: 0, overhead: 0 } })
-    expect(`${none.lead} ${none.place}${none.tail}`).toBe('No satellite we track watched Waterloo this week.')
-    expect(summaryTitle({ satellites: 0, placeLabel: 'Waterloo' })).toBe('No satellite we track watched Waterloo this week.')
+    expect(`${none.lead} ${none.place}${none.tail}`).toBe('No satellite we track observed Waterloo this week.')
+    expect(summaryTitle({ satellites: 0, placeLabel: 'Waterloo' })).toBe('No satellite we track observed Waterloo this week.')
     // The archives didn't answer: no count, the results' outage line (short on the card).
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 31, photos: 0, archiveDown: true })).toContain(` ${ARCHIVE_DOWN_LINE}\n`)
-    expect(summaryDescription({ placeLabel: 'Waterloo', counts: counts(0), archiveDown: true })).toBe(`${ARCHIVE_DOWN_LINE} What watched you this week?`)
+    expect(summaryDescription({ placeLabel: 'Waterloo', counts: counts(0), archiveDown: true })).toBe(`${ARCHIVE_DOWN_LINE} What is orbiting overhead?`)
     expect(buildSummarySpec({ ...base, satellites: 31, counts: counts(0), archiveDown: true }).sub).toBe('The image archives didn’t answer.')
   })
 
@@ -278,16 +278,16 @@ describe('the week’s card shows the gallery’s first image, labelled as the g
     const clearCover: Capture = { ...ls, id: LS9, itemId: LS9, collection: 'landsat-c2-l2', platform: 'landsat-9', norad: 49260, gsdM: 30, datetime: T_CLEAR, spot: 'clear', cloudCoverPct: 2 }
     const f = summaryFacts({ ...cloudy, clearCover }, 'Waterloo', meta)
     expect(f.best).toMatchObject({ itemId: LS9, satName: 'Landsat 9', tClosest: T_CLEAR, look: 'lastClear' })
-    const spec = summaryCardSpec({ ...cloudy, clearCover }, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
+    const spec = summaryCardSpec({ ...cloudy, clearCover }, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth')
     // The chip must end before the scale chip: the bar takes 1 km instead of 2, and the pixel size goes (the full
     // "… · 30 m" ran 72 px under the scale chip).
     expect(spec.plate.kind === 'image' && chipText(spec.plate.chip)).toBe('Last clear look · 3 Nov · Landsat 9')
     expect(spec.plate.kind === 'image' && spec.plate.scale.label).toBe('1 km')
-    const link = new URL(summaryLink('https://www.watched.earth', f))
+    const link = new URL(summaryLink('https://www.novus.earth', f))
     expect(link.searchParams.get('bw')).toBe('lc')
     const back = summaryFromParams(link.searchParams) as Parameters<typeof buildSummarySpec>[0]
     expect(back.best?.look).toBe('lastClear')
-    const fromLink = buildSummarySpec({ ...back, timeZone: 'America/Toronto', host: 'www.watched.earth' }).plate
+    const fromLink = buildSummarySpec({ ...back, timeZone: 'America/Toronto', host: 'www.novus.earth' }).plate
     expect(fromLink.kind === 'image' && chipText(fromLink.chip)).toBe('Last clear look · 3 Nov · Landsat 9')
     expect(summaryDescription(back)).toContain('The last clear look is from Landsat 9.')
   })
@@ -296,8 +296,8 @@ describe('the week’s card shows the gallery’s first image, labelled as the g
     const report = await waterlooReport({ withTracks: false })
     const f = summaryFacts(report, 'Waterloo', meta)
     expect(f.best?.look).toBe('closest')
-    expect(new URL(summaryLink('https://www.watched.earth', f)).searchParams.get('bw')).toBeNull()
-    const spec = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
+    expect(new URL(summaryLink('https://www.novus.earth', f)).searchParams.get('bw')).toBeNull()
+    const spec = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth')
     expect(spec.plate.kind === 'image' && chipText(spec.plate.chip)).toMatch(/^Closest look · /)
   })
 })

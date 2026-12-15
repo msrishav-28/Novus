@@ -88,7 +88,7 @@ const pass: typeof en = {
     infrared: 'ここは夜だったので、これは赤外画像。雲頂を温度で表し、冷たいほど明るい。',
   },
 
-  // ── a pass with a picture ("Watched") ────────────────────────────────────────────────────
+  // ── a pass with a picture ("Novus") ────────────────────────────────────────────────────
   /** "Sentinel-2Cは16:14:21 ESTに、この場所の西61 km、高度786 kmを通り、7.46 km/sで南へ向かっていた。" */
   crossed: (o: { sat: string; altKm: number; offset?: Offset; time: string; zone: string; heading: Compass8; speedKmS: number }): Rich => [
     `${o.sat}は`,

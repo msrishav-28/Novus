@@ -15,16 +15,16 @@
  * language's order (each top-level part a block: text in the condensed face, the accent, the place, in the serif).
  *
  *   ┌──────────── 630 ────────────┬──────────────── 570 ───────────────┐
- *   │ SENTINEL-2C · MSI · 10 m  ├1 km┤│ Watched.      SUN 1 NOV 2026 · 11:21 EST│
+ *   │ SENTINEL-2C · MSI · 10 m  ├1 km┤│ Novus.        SUN 1 NOV 2026 · 11:21 EST│
  *   │                             │ ─────────────────────────────────── │
  *   │                             │                                     │
  *   │            ⊕                │ 7 satellites                        │
- *   │   real crop (or geometry)   │ watched                             │
+ *   │   real crop (or geometry)   │ observed                            │
  *   │                             │ Waterloo.                           │
  *   │                             │ ─────────────────────────────────── │
  *   │                             │ ALTITUDE    OFF-NADIR     PIXEL      │
  *   │ CONTAINS MODIFIED COPERNICUS│ 795 km      5.3°          10 m       │
- *   │                             │ SEE WHAT WATCHED YOU  www.watched.earth│
+ *   │                             │ TRACK ANY PLACE ON EARTH  novus.earth│
  *   └─────────────────────────────┴─────────────────────────────────────┘
  *
  * Text is stored in sentence case; mono rows are uppercased by the renderers, in the card's language (as CSS does),
@@ -312,12 +312,12 @@ export interface CardSpec {
    * The headline as rich parts, in the language's order; every renderer lays the top-level parts out as blocks, one
    * after the other: a text part in the condensed display face (S, up to three lines), the accent (the place and the
    * words on its line) in the serif (S × 1.06), with P × HEAD.placeGap between blocks. English:
-   * ["7 satellites watched", accent("Waterloo", ".")] (owner: every card leads with the week's N; the satellite's own
+   * ["7 satellites observed", accent("Waterloo", ".")] (owner: every card leads with the week's N; the satellite's own
    * sentence when N is unknown).
    */
   head: Rich
   /**
-   * Plain-text views of `head`, for tests and logs (no renderer reads them): the text blocks ("7 satellites watched"),
+   * Plain-text views of `head`, for tests and logs (no renderer reads them): the text blocks ("7 satellites observed"),
    * the accent's first part (the place as inserted: "Waterloo") and the rest of the accent ("." / " this week." / "").
    */
   lead: string
@@ -336,7 +336,7 @@ export interface CardSpec {
   readoutSize?: number
   /** Footer left: the invitation back */
   footLeft: string
-  /** Footer right: "www.watched.earth" ("" hides it) */
+  /** Footer right: "novus.earth" ("" hides it) */
   host: string
   plate: Plate
 }
@@ -362,8 +362,8 @@ export interface CardInput {
   satName?: string
   placeLabel: string
   /**
-   * N: the satellites that watched the place that week (the results headline's number). The card then reads
-   * "7 satellites watched Waterloo." (owner); a share stored before N was kept falls back to "Sentinel-2C watched Waterloo."
+   * N: the satellites that observed the place that week (the results headline's number). The card then reads
+   * "7 satellites observed Waterloo." (owner); a share stored before N was kept falls back to "Sentinel-2C observed Waterloo."
    */
   satellites?: number
   /** The rounded share point (2 decimals) */
@@ -391,13 +391,13 @@ export interface CardInput {
 
 /**
  * The one verdict vocabulary in English (docs/DESIGN.md §7; mirrors src/ui/results/lib/meta.ts, kept equal by a test).
- * Owner override (latest): user-facing copy says "watched", never "photographed". Nothing prints these words: the card
+ * Owner override (latest): user-facing copy says "observed", never "photographed". Nothing prints these words: the card
  * and the share page say whole sentences from the card catalog (headlineBy, crossed, withinView), which spec.test.ts
  * holds to this vocabulary.
  */
 export const VERDICT_WORDS: Record<Verdict, { title: string; verb: string }> = {
-  imaged: { title: 'Watched', verb: 'watched' },
-  likely: { title: 'Likely watched', verb: 'swept over' },
+  imaged: { title: 'Observed', verb: 'observed' },
+  likely: { title: 'Likely observed', verb: 'swept over' },
   could: { title: 'Could have pointed here', verb: 'passed within view of' },
   overhead: { title: 'Passed overhead', verb: 'passed over' },
 }
@@ -450,8 +450,8 @@ export function cardPlace(placeLabel: string): string {
 const isCut = (place: string) => place.endsWith('…')
 
 /**
- * A pass's headline (owner): the week's N, "7 satellites watched | Waterloo.", the same words as the results headline;
- * the satellite's own sentence ("Sentinel-2C watched | Waterloo.") only when N isn't known (older shares). `place` as
+ * A pass's headline (owner): the week's N, "7 satellites observed | Waterloo.", the same words as the results headline;
+ * the satellite's own sentence ("Sentinel-2C observed | Waterloo.") only when N isn't known (older shares). `place` as
  * it is printed: cardPlace(label) on the card, the whole label in the share page's title.
  */
 export function passHeadline(m: CardMessages, verdict: Verdict, satName: string | undefined, place: string, satellites?: number): Rich {
@@ -1176,7 +1176,7 @@ export interface SummaryInput {
   lat: number
   lon: number
   /**
-   * N: distinct satellites that watched the place this week, i.e. with any pass (imaged, likely, could, overhead),
+   * N: distinct satellites that observed the place this week, i.e. with any pass (imaged, likely, could, overhead),
    * geostationary watchers excluded (they don't fly over). The results headline's number (headline().flewOver).
    */
   satellites: number
@@ -1264,18 +1264,18 @@ export function photosSentence(k: number, opts: { archiveDown?: boolean; partial
   return m.photos(Math.max(0, Math.round(k)), !!opts.partial)
 }
 
-/** "31 satellites watched Waterloo this week." (R3-13: the summary share's first sentence, everywhere it is printed) */
+/** "31 satellites observed Waterloo this week." (R3-13: the summary share's first sentence, everywhere it is printed) */
 export function summaryHeadline(i: Pick<SummaryInput, 'satellites' | 'placeLabel'>, locale: Locale = DEFAULT_LOCALE): string {
   return headText(cardMessages(locale).headlineWeek(Math.max(0, Math.round(i.satellites)), i.placeLabel, false), locale)
 }
 
-/** "31 satellites watched Waterloo this week. 12 images were made public." (R3-13, owner F) */
+/** "31 satellites observed Waterloo this week. 12 images were made public." (R3-13, owner F) */
 export function summarySentences(i: Pick<SummaryInput, 'satellites' | 'placeLabel' | 'counts' | 'archiveDown' | 'partial'>, locale: Locale = DEFAULT_LOCALE): string {
   return [summaryHeadline(i, locale), photosSentence(i.counts.imaged, i, locale)].join(LOCALE_INFO[locale].sentenceGap)
 }
 
 /**
- * "31 satellites watched *Waterloo this week.*" + "12 images were made public." over the gallery's first image, with
+ * "31 satellites observed *Waterloo this week.*" + "12 images were made public." over the gallery's first image, with
  * the four verdict counts, in `locale` (as buildCardSpec).
  */
 export function buildSummarySpec(i: SummaryInput, locale: Locale = DEFAULT_LOCALE): CardSpec {

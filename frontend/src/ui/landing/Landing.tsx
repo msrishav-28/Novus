@@ -83,8 +83,8 @@ const TEXT_CLEAR = INSET_CLEAR
  */
 const FADE_REACH = 64
 /** The maker's credit under the example chips. */
-const CREDIT_HANDLE = '@armaangupt0'
-const CREDIT_URL = 'https://x.com/armaangupt0'
+const CREDIT_HANDLE = '@msrishav-28'
+const CREDIT_URL = 'https://github.com/msrishav-28'
 
 interface LandingProps {
   onSubmit: (place: Place) => void
@@ -421,7 +421,7 @@ function LandingImpl({ onSubmit: onSubmitProp, enterDelay = 0 }: LandingProps) {
 /**
  * Under the chips: the maker's credit, then the maker's Buy Me a Coffee link, on one mono caps line, for every visitor
  * on wide screens (owner, 2026-11-23; the link to the code is in the top-left readout now, src/ui/hud/Hud.tsx). The
- * credit always shows (owner). The link is the results' ask, word for word ("Help keep Watched free :)"; owner). The line
+ * credit always shows (owner). The link is the results' ask, word for word (see the landing copy); owner. The line
  * is never wrapped (a second one would push the column into the bottom readouts), so it is measured: where the whole ask
  * does not fit beside the credit (a long language, a narrow window), its short form does ("Help keep this free :)"),
  * and where that does not either, the link is left out. Phones never show it here: their ink panel has no room for it

@@ -21,9 +21,9 @@ export const PLACE_PREFIX = '/place'
 export const PLACE_PAGE_ID = 'place-page'
 
 /** The <title> of the landing, and of every address that is not a place's. index.html says the same (src/seo/pages.test.ts). */
-export const HOME_TITLE = 'Novus · See every satellite that passed over you this week'
+export const HOME_TITLE = 'Novus · Orbital observability, satellite imagery and hazard intelligence'
 export const HOME_DESCRIPTION =
-  'Enter any place on Earth. See every satellite that passed over it in the last 7 days, real environmental telemetry, and the actual pictures they took. Free, no sign-up.'
+  'Enter any place on Earth. Track active satellites overhead, inspect public satellite imagery, and run real-time multi-hazard environmental telemetry. Free, no sign-up.'
 
 /** A place's <title>: the name first (a tab, a search result), then what the page holds. */
 export const pageTitle = (label: string) => `${label}: this week’s satellite images and passes · Novus`

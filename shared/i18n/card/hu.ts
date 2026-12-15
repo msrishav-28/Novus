@@ -12,7 +12,7 @@
  *    opened: «*Waterloo fölött* 7 műhold figyelt.» The page's title is the same blocks joined by a space.
  *  - The full stop closes the lead, never the place: a place cut short («Llanfairpwll… fölött») needs no change, so
  *    `cut` is unused.
- *  - "Watched" is *figyelt*, intransitive with *fölött* (§0); never *megfigyelt*. The four pass frames keep one
+ *  - "Novus" is *figyelt*, intransitive with *fölött* (§0); never *megfigyelt*. The four pass frames keep one
  *    vocabulary with the verdicts: *figyelt* · *pásztázott* · *látóterébe került* (there the place is the bare subject,
  *    with no postposition) · *haladt el*.
  *  - A satellite in a sentence takes its article from az() (./huNames.ts): *a Sentinel-2C*, *az ISS*. No article is

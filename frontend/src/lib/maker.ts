@@ -8,14 +8,14 @@
  * The memory is here, not with the results, because the landing reads it too (a first-screen chunk that must not
  * pull in the results): how many results this browser has seen, whether the results' bar is done (closed, or its own
  * link pressed; a press of the link anywhere else does not end it), and whether the landing's welcome banner is (the
- * same). localStorage `watched.colophon`; where storage throws (a private window), this tab's memory only. The rules
+ * same). localStorage `novus.colophon`; where storage throws (a private window), this tab's memory only. The rules
  * that read it are in src/ui/results/Colophon.tsx (the bar), here (the welcome) and src/ui/landing/Landing.tsx.
  *
  * The welcome (owner, 2026-12-05): a browser that has seen a result before is greeted on the landing it opens on with
- * the ask. Someone who closed an ask, the bar or the welcome, has said no: either × ends both, for good. Pressing the
+ * the ask. Someone who closed an ask, the bar or the welcome, has said no: closing either ends both, for good. Pressing the
  * welcome's link ends only the welcome, as a press elsewhere leaves the bar to come.
  */
-export const SUPPORT_URL = 'https://buymeacoffee.com/armaangupt0'
+export const SUPPORT_URL = 'https://buymeacoffee.com/msrishav28'
 
 const STORE_KEY = 'novus.colophon'
 

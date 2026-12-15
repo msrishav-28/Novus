@@ -130,7 +130,7 @@ const about: typeof en = {
   },
 
   credits: {
-    madeBy: { who: 'Thực hiện', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' trên X'] },
+    madeBy: { who: 'Thực hiện', text: (handle: string): AboutPart[] => ['', link(handle), ' trên X'] },
     support: { who: 'Ủng hộ', text: [link('Hãy giúp Novus luôn miễn phí :)')] as AboutPart[] },
     gibs: 'Ảnh từ GIBS của NASA, thuộc EOSDIS. GOES qua NOAA và CIRA, Himawari qua JMA.',
     archives: {

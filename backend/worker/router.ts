@@ -1,5 +1,5 @@
 /**
- * The Worker's routes: which request goes where on www.watched.earth.
+ * The Worker's routes: which request goes where on www.novus.earth.
  *
  * wrangler.jsonc runs this for `/`, `/s/*`, `/api/*` and the place pages, and for any request no static file
  * matches; every other file is served by Cloudflare without running it. In order:

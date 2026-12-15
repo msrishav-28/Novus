@@ -139,25 +139,25 @@ const card: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
-  invite: 'Lihat apa yang mengawasimu',
+  invite: 'Pantau setiap tempat di Bumi',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines: "mengawasi kamu" (538 px at 88 px) does not fit the 466 px column on one line (id.md §3.1).
-  hero: [['Sesuatu'], ['mengawasi'], [accent('kamu')], ['minggu ini.']] as Rich[],
+  hero: [['Sesuatu'], ['beredar di atas ', accent('kamu')], ['minggu ini.']] as Rich[],
   enterAnyPlace: 'Pilih tempat di Bumi',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Foto satelit Sentinel-2 asli dari Palm Jumeirah, Dubai, di samping kalimat: Sesuatu mengawasi kamu minggu ini. Pilih tempat di Bumi.',
+    'Foto satelit Sentinel-2 asli dari Palm Jumeirah, Dubai, di samping kalimat: Sesuatu beredar di atas kamu minggu ini. Pilih tempat di Bumi.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Sesuatu mengawasi kamu minggu ini.',
+    title: 'Sesuatu beredar di atas kamu minggu ini.',
     description: 'Pilih tempat mana pun di Bumi. Lihat setiap satelit yang melintas di atasnya dalam 7 hari terakhir, beserta citra aslinya.',
-    placeTitle: (place: string) => `Apa yang mengawasi ${place} minggu ini`,
+    placeTitle: (place: string) => `Apa yang beredar di atas ${place} minggu ini`,
     placeDescription: (place: string) =>
-      `Setiap satelit yang melintas di atas ${place} dalam 7 hari terakhir, beserta citra aslinya. Apa yang mengawasimu minggu ini?`,
+      `Setiap satelit yang melintas di atas ${place} dalam 7 hari terakhir, beserta citra aslinya. Apa yang beredar di atas kamu minggu ini?`,
     opening: ['Membuka ', accent('Novus')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -173,10 +173,10 @@ const card: CardMessages = {
     lastClear: (sat: SatName) => `Citra cerah terakhir berasal dari ${namedObject(sat)}.`,
     first: (sat: SatName) => `Citra pertama berasal dari ${namedObject(sat)}.`,
   },
-  question: 'Apa yang mengawasimu minggu ini?',
+  question: 'Apa yang beredar di atas kamu minggu ini?',
   cardAlt: {
-    withPhoto: (sat: SatName) => `Kartu Watched, dengan citra paling rinci minggu ini, dari ${namedObject(sat)}.`,
-    plain: 'Kartu Watched.',
+    withPhoto: (sat: SatName) => `Kartu Novus, dengan citra paling rinci minggu ini, dari ${namedObject(sat)}.`,
+    plain: 'Kartu Novus.',
   },
 }
 

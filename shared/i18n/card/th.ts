@@ -16,7 +16,7 @@
  *  - Names are inserted bare, a plain space on each side, never a class noun before a slot (§5.1, §5.2): the label
  *    may be a station or an ocean. A nameless satellite is ดาวเทียมดวงหนึ่ง in a sentence or headline and
  *    ดาวเทียมไม่ทราบชื่อ as a label on its own.
- *  - "Watched" is เฝ้ามอง and nothing else; the four pass frames keep one vocabulary with the verdicts (§3.6):
+ *  - "Novus" is เฝ้ามอง and nothing else; the four pass frames keep one vocabulary with the verdicts (§3.6):
  *    เฝ้ามอง · กวาดภาพผ่าน · อาจหันมามอง · โคจรผ่านเหนือ. What a picture shows is เห็น (เห็นแต่เมฆ); what a camera may
  *    have done stays มอง with อาจ.
  *  - Outside the headline a line of the card wraps only at its spaces, so each is short enough for its line or is
@@ -211,33 +211,33 @@ const th: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «ดาวเทียมดวงหนึ่ง» themselves.
   aSatellite: 'ดาวเทียมไม่ทราบชื่อ',
   // §7: beside the host in the 466 px row.
-  invite: 'ดูว่าอะไรเฝ้ามองคุณ',
+  invite: 'ติดตามทุกสถานที่บนโลก',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // The landing hero, line for line (§3.1): «คุณ» touches its verb, as Thai writes a verb and its object, and no full
   // stop closes it.
-  hero: [['มีบางสิ่ง'], ['เฝ้ามอง', accent('คุณ')], ['สัปดาห์นี้']] as Rich[],
+  hero: [['มีบางสิ่ง'], ['หมุนเวียน ', accent('เหนือคุณ')], ['สัปดาห์นี้']] as Rich[],
   // «เลือก» covers every way in (typing, a chip, a pin), as the sub line has it (§3.2).
   enterAnyPlace: 'เลือกสถานที่ใดก็ได้บนโลก',
   // Thai has no settled name for it: it keeps its Latin letters (§4.4).
   defaultPlace: 'Palm Jumeirah',
   // «ภาพถ่าย»: a Sentinel-2 optical picture (§0). The alt quotes the card's own two lines.
   defaultAlt:
-    'ภาพถ่ายจริงจากดาวเทียม Sentinel-2 ของ Palm Jumeirah ในดูไบ ข้างข้อความ: มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้ เลือกสถานที่ใดก็ได้บนโลก',
+    'ภาพถ่ายจริงจากดาวเทียม Sentinel-2 ของ Palm Jumeirah ในดูไบ ข้างข้อความ: มีบางสิ่งหมุนเวียนเหนือคุณสัปดาห์นี้ เลือกสถานที่ใดก็ได้บนโลก',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
     // The hero in one line (§3.1).
-    title: 'มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+    title: 'มีบางสิ่งหมุนเวียนเหนือคุณสัปดาห์นี้',
     // The landing's sub line, word for word (§3.2).
     description:
       'เลือกสถานที่ใดก็ได้บนโลก แล้วดูดาวเทียมทุกดวงที่โคจรผ่านเหนือที่นั่นใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้',
     // A heading, so a noun phrase and no question mark: "what watched <place> this week".
-    placeTitle: (place: string) => `สิ่งที่เฝ้ามอง ${place} สัปดาห์นี้`,
+    placeTitle: (place: string) => `สิ่งที่หมุนเวียนเหนือ ${place} สัปดาห์นี้`,
     placeDescription: (place: string) =>
-      `ดาวเทียมทุกดวงที่โคจรผ่านเหนือ ${place} ใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้ สัปดาห์นี้มีอะไรเฝ้ามองคุณบ้าง?`,
+      `ดาวเทียมทุกดวงที่โคจรผ่านเหนือ ${place} ใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้ สัปดาห์นี้มีอะไรหมุนเวียนเหนือคุณบ้าง?`,
     opening: ['กำลังเปิด ', accent('Novus')] as Rich,
   },
   // «อาทิตย์ 1 พ.ย. 2026 11:21 EST Sentinel-2C โคจรผ่านเหนือ Waterloo ที่ความสูง 795 km มุ่งหน้าไปทางทิศใต้» (§3.5)
@@ -263,7 +263,7 @@ const th: CardMessages = {
     lastClear: (sat: SatName) => `ภาพไร้เมฆล่าสุดมาจาก${from(sat)}`,
     first: (sat: SatName) => `ภาพแรกมาจาก${from(sat)}`,
   },
-  question: 'สัปดาห์นี้มีอะไรเฝ้ามองคุณบ้าง?',
+  question: 'สัปดาห์นี้มีอะไรหมุนเวียนเหนือคุณบ้าง?',
   cardAlt: {
     withPhoto: (sat: SatName) => `การ์ดแชร์ พร้อมภาพใกล้ที่สุดของสัปดาห์ จาก${from(sat)}`,
     plain: 'การ์ดแชร์',

@@ -14,14 +14,12 @@ import { ns } from '../ns'
 
 export default ns('app', {
   /**
-   * The landing's title in the browser tab (also history, bookmarks and, in English, the search result): the brand, a
-   * middle dot, then one line. Tabs cut it after ~25–30 characters, so the brand comes first. "Watched" is the brand:
-   * never translated. The English line says what the site does, in the words people search with ("satellite"): it is
-   * index.html's own title, word for word (crawlers and link previews read that; src/lib/placePage.ts HOME_TITLE).
+   * The landing's title in the browser tab (also history, bookmarks and, in English, the search result): Novus and its
+   * orbital observability, public satellite imagery and environmental intelligence.
    * Every other language keeps the landing's hero line without its full stop. src/app/head.ts sets it, and a place's
    * title while one is on screen.
    */
-  documentTitle: 'Novus · See every satellite that passed over you this week',
+  documentTitle: 'Novus · Orbital observability, satellite imagery and hazard intelligence',
 
   /**
    * The fault notice (a search or the orbit catalog failed): a card over the globe, bottom left (420 px wide; full

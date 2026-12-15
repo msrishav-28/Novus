@@ -12,7 +12,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · 무언가 당신을 지켜봤다',
+  documentTitle: 'Novus · 무언가 당신을 지켜봤다',
 
   notice: {
     label: '오류',

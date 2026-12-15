@@ -391,7 +391,7 @@ const results: typeof en = {
   },
   colophon: {
     // The landing's ask, word for word (§3.7); the brand keeps its Latin letters and takes no class noun.
-    ask: 'ช่วยให้ Watched ฟรีต่อไป :)',
+    ask: 'ช่วยให้ Novus ฟรีต่อไป :)',
     // «ผ่าน» is "via" here, far from any satellite (§9.1).
     via: 'ทิปเล็กน้อยผ่าน Buy Me a Coffee',
   },

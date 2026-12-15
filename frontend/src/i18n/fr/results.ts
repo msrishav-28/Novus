@@ -396,7 +396,7 @@ const results: typeof en = {
     sub: 'Ce lieu, année après année',
   },
   colophon: {
-    ask: 'Aidez Watched à rester gratuit :)',
+    ask: 'Aidez Novus à rester gratuit :)',
     via: 'Un petit pourboire, sur Buy Me a Coffee',
   },
 }

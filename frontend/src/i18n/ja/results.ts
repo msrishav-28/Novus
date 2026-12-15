@@ -327,7 +327,7 @@ const results: typeof en = {
     sub: 'この場所の年ごとの変化',
   },
   colophon: {
-    ask: 'Watchedの無料運営を応援する :)',
+    ask: 'Novusの無料運営を応援する :)',
     via: 'Buy Me a Coffeeでちょっとしたチップを',
   },
 }

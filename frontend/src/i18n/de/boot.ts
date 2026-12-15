@@ -2,9 +2,9 @@
  * The three German strings on screen before the app's script runs (src/i18n/bootText.ts inlines them next to the
  * loading screen; see docs/i18n/de.md §3.1 and §3.9).
  *
- * Why these forms: the loading screen's name is *Watched wird geladen …*, the plain German status words with the brand
+ * Why these forms: the loading screen's name is *Novus wird geladen …*, the plain German status words with the brand
  * as their subject (the wordmark is hidden from screen readers, so this name is the only place they hear it, as in
- * English's "Loading Watched" and card.page.opening's *Watched wird geöffnet …*), and a no-break space before the
+ * English's "Loading Novus" and card.page.opening's *Novus wird geöffnet …*), and a no-break space before the
  * ellipsis (§6.1). The slow line is one short centred mono line
  * under the wordmark, uppercased by CSS: a noun phrase, then the state with no subject, *Langsame Verbindung, lädt
  * noch*, no full stop, like the English. The tab title is the hero in plain text, exactly as the app's own
@@ -17,8 +17,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Watched wird geladen\u00a0…'
+const loading = 'Novus wird geladen\u00a0…'
 const slow = 'Langsame Verbindung, lädt noch'
-const title = 'Watched · Etwas hat dich diese Woche beobachtet'
+const title = 'Novus · Etwas hat dich diese Woche beobachtet'
 
 export default { loading, slow, title } satisfies BootText

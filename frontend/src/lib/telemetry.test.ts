@@ -26,7 +26,7 @@ import { EXAMPLE_PLACES, SURPRISE_PLACES } from '@/ui/landing/places'
 import type { Pass, Place } from '@/types'
 
 describe('opt-outs', () => {
-  const live = { hostname: 'www.watched.earth', search: '' }
+  const live = { hostname: 'www.novus.earth', search: '' }
   it('sends from the live site', () => expect(telemetryAllowed(live)).toBe(true))
   it('never under automation (navigator.webdriver)', () => expect(telemetryAllowed({ ...live, webdriver: true })).toBe(false))
   it('never from a crawler that runs the app, by the name it gives itself', () => {
@@ -51,8 +51,8 @@ describe('opt-outs', () => {
   })
   it('never on dev builds', () => expect(telemetryAllowed({ ...live, dev: true })).toBe(false))
   it('only on the production hosts: never local builds or previews', () => {
-    expect(telemetryAllowed({ ...live, hostname: 'watched.earth' })).toBe(true)
-    for (const hostname of ['localhost', '127.0.0.1', '[::1]', 'mac.local', 'abc12345-watched.example.workers.dev', 'next.watched.earth', 'evil.watched.earth.example'])
+    expect(telemetryAllowed({ ...live, hostname: 'novus.earth' })).toBe(true)
+    for (const hostname of ['localhost', '127.0.0.1', '[::1]', 'mac.local', 'abc12345-watched.example.workers.dev', 'next.novus.earth', 'evil.novus.earth.example'])
       expect(telemetryAllowed({ ...live, hostname })).toBe(false)
   })
   it('a tab opened with ?noanalytics=1 stays out after the URL changes', () => expect(telemetryAllowed({ ...live, search: '?q=1,2&n=x', optedOut: true })).toBe(false))
@@ -117,9 +117,9 @@ describe('coarsening', () => {
     expect(deviceClass(1440, 900, false)).toBe('desktop')
   })
   it('referrer host only, never our own', () => {
-    expect(referrerHost('https://t.co/AbC123?x=1', 'www.watched.earth')).toBe('t.co')
-    expect(referrerHost('https://www.reddit.com/r/space/comments/1', 'www.watched.earth')).toBe('reddit.com')
-    expect(referrerHost('https://www.watched.earth/?q=43.47,-80.54', 'www.watched.earth')).toBeUndefined()
+    expect(referrerHost('https://t.co/AbC123?x=1', 'www.novus.earth')).toBe('t.co')
+    expect(referrerHost('https://www.reddit.com/r/space/comments/1', 'www.novus.earth')).toBe('reddit.com')
+    expect(referrerHost('https://www.novus.earth/?q=43.47,-80.54', 'www.novus.earth')).toBeUndefined()
     expect(referrerHost('', 'x')).toBeUndefined()
     expect(referrerHost('not a url', 'x')).toBeUndefined()
   })
@@ -344,7 +344,7 @@ describe('the boot-time arrival record (src/app/telemetryDeps.ts)', () => {
     }
   }
   const boot = async (pathname: string, search: string, ss: ReturnType<typeof store>, referrer = '') => {
-    vi.stubGlobal('location', { pathname, search, hostname: 'www.watched.earth' })
+    vi.stubGlobal('location', { pathname, search, hostname: 'www.novus.earth' })
     vi.stubGlobal('document', { referrer })
     vi.stubGlobal('sessionStorage', ss)
     vi.doMock('@/state/store', () => ({ useApp: {} }))
@@ -381,7 +381,7 @@ describe('a fault notice in the stats (src/app/telemetry.ts)', () => {
     expect(phaseErrorMsg({}, englishOf)).toBe('error')
   })
   it('masks a URL in the cause, like every other message', () => {
-    expect(phaseErrorMsg({ error: COMPUTE_FAULT, errorCause: 'TypeError: Failed to fetch dynamically imported module: https://www.watched.earth/assets/engine-abc.js' }, englishOf)).toBe(
+    expect(phaseErrorMsg({ error: COMPUTE_FAULT, errorCause: 'TypeError: Failed to fetch dynamically imported module: https://www.novus.earth/assets/engine-abc.js' }, englishOf)).toBe(
       'Something went wrong computing passes for this place. Try again in a moment. (TypeError: Failed to fetch dynamically imported module: [url])',
     )
   })

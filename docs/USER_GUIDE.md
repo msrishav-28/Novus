@@ -38,10 +38,10 @@ Every pass in the 7-day window is classified by archive and geometric certainty 
 
 | Mark | Verdict | Meaning |
 | :--- | :--- | :--- |
-| ◆ | **Watched (Imaged)** | A real public scene matches the pass (`10 m` Sentinel-2, `15 m` pan-sharpened Landsat 8/9, `20 m` Sentinel-1 SAR radar, daily VIIRS/MODIS mosaics, or geostationary scans). |
-| ◇ | **Likely Watched** | A fixed nadir camera's swath crossed the area in daylight, with no public scene published yet. |
+| ◆ | **Observed** | A real public scene matches the pass (`10 m` Sentinel-2, `15 m` pan-sharpened Landsat 8/9, `20 m` Sentinel-1 SAR radar, daily VIIRS/MODIS mosaics, or geostationary scans). |
+| ◇ | **Likely observed** | A fixed nadir camera's swath crossed the area in daylight, with no public scene published yet. |
 | □ | **Could Have Pointed Here** | A steerable commercial sensor or unmatched radar platform passed in view; operators do not disclose private tasking. |
-| ✛ | **Passed Overhead** | Crewed stations (ISS, Tiangong) or unscheduled passes overhead. |
+| + | **Passed Overhead** | Crewed stations (ISS, Tiangong) or unscheduled passes overhead. |
 
 ### Imagery Controls
 

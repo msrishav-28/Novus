@@ -8,27 +8,60 @@
 ![Supabase](https://img.shields.io/badge/Database-Supabase_RLS-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![MIT License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
 
-Real-time orbital imagery discovery, multi-sensor Earth observation, and physically grounded multi-hazard environmental intelligence for any location on Earth.
+**Earth, observed live from orbit.** Novus brings real-time orbital imagery discovery, multi-sensor Earth observation, and physically grounded multi-hazard environmental intelligence to any location on Earth.
+
+Built by [@msrishav-28](https://github.com/msrishav-28). Source: <https://github.com/msrishav-28/Novus> · Support: <https://buymeacoffee.com/msrishav28> · <https://novus.earth>
 
 ## System Overview
 
 ```mermaid
 flowchart LR
-  Client["Browser App (React 19 + Three.js + WebGL)"] -->|Place Search| Geo["Offline Gazetteer & Geocoders"]
-  Client -->|Imagery & Cloud Masks| Archives["Planetary Computer / Earth Search / NASA GIBS / EUMETSAT"]
-  Client -->|Telemetry & Briefs| Runtime["Vercel Functions (api/*.ts) / Cloudflare Worker (backend/worker/router.ts)"]
-  Runtime -->|/api/analyze & /api/firms| Feeds["Open-Meteo (Weather, AQI, GloFAS) + FIRMS + Earth Search STAC"]
-  Runtime -->|/api/insights| Brief["Server-Verified Evidence [E1..E7] + Optional Gemini 2.5 Flash"]
-  Runtime -->|/s/:id & /api/og| Share["Dynamic satori/resvg (Vercel Hobby / Workers Option A) or Static /og-default.png"]
-  Client -->|Shares, Watchlist, Telemetry| DB["Supabase PostgreSQL (database/migrations/0001..0036)"]
+  subgraph Browser["Browser (React 19 + Three.js + WebGL)"]
+    Client["Search, globe, imagery, monitoring, share UI"]
+    Bmc["Static Buy Me a Coffee assets<br/>frontend/public/brand/bmc/"]
+    Client --> Bmc
+  end
+  subgraph Runtime["Vercel Functions or Cloudflare Worker"]
+    Analyze["/api/analyze"]
+    Health["/api/health"]
+    Gee["/api/gee-tiles"]
+    Planetary["/api/planetary"]
+    Firms["/api/firms"]
+    Insights["/api/insights"]
+    Pan["/api/pan"]
+    Geo["/api/geo<br/>/api/geo-frames"]
+    Share["/api/s<br/>/api/og"]
+    Events["/api/e"]
+  end
+  Client -->|Search and reports| Analyze
+  Client --> Health
+  Client --> Gee
+  Client --> Planetary
+  Client --> Firms
+  Client --> Insights
+  Client --> Pan
+  Client --> Geo
+  Client --> Share
+  Client --> Events
+  Client -->|Direct imagery and place lookup| Public["Planetary Computer, Earth Search, NASA GIBS, EUMETSAT, geocoders"]
+  Analyze -->|Weather, AQI, GloFAS, STAC| Feeds["Open-Meteo, Earth Search"]
+  Firms --> FIRMS["NASA FIRMS"]
+  Planetary --> Hazards["USGS + NASA EONET"]
+  Insights --> Brief["Server-verified [E1..E7] evidence + optional Gemini"]
+  Gee --> EarthEngine["Optional Google Earth Engine"]
+  Pan --> CDSE["Copernicus Data Space Ecosystem"]
+  Geo --> EUMETSAT["EUMETSAT Meteosat"]
+  Share --> DB["Supabase PostgreSQL (optional)"]
+  Events --> DB
 ```
 
 Novus runs natively on **Vercel Hobby (`$0/mo`, Node 24 Fluid Compute with static dist + Web-standard `api/*.ts` handlers)** and **Cloudflare Workers + Static Assets** (`$0/mo` default via **Option B**: `OG_MODE="static"`, `GEO_CRON="0"`, or **Option A** `$5/mo` Workers Paid: `OG_MODE="dynamic"`, `GEO_CRON="1"`), paired with optional **Supabase Free**.
 
 ```text
-api/          Vercel Node.js 24 Web-standard serverless endpoints wrapping backend/api/* (/api/health, /api/planetary, /api/gee-tiles, /api/analyze, etc.)
-frontend/     React 19 + Three.js 3D Earth UI, WebGL globe shaders, planetary hazard blips, WCAG 2.2 AA AOI search, Watchlist alerts
-backend/      Shared edge/serverless handlers (/api/analyze, /api/firms, /api/insights, /api/planetary, /api/health, /api/gee-tiles, /api/og, /api/s, /api/e, /api/pan, /api/geo) & Worker router
+api/          Vercel Node.js 24 wrappers for /api/analyze, /api/health, /api/gee-tiles, /api/planetary, /api/firms, /api/insights, /api/pan, /api/geo, /api/geo-frames, /api/s, /api/og, and /api/e
+frontend/     React 19 + Three.js Earth UI, WebGL globe shaders, planetary hazard markers, WCAG 2.2 AA AOI search, Watchlist alerts
+frontend/public/brand/bmc/ Buy Me a Coffee logo and button assets used by the app
+backend/      Shared API handlers and Cloudflare Worker router for the same endpoint set
 shared/       Pure TypeScript domain core: hazard models, planetary feeds & noticing engine, GloFAS river discharge, Rothfusz Heat Index, IPCC Tier-1 impacts, [E1..E7] verifier, i18n
 database/     PostgreSQL / Supabase SQL migrations (0001_init..0036_novus_monitor) + SQL verification tests
 scripts/      Build-time static SEO generator (2,000+ place pages), favicon/PNG builder, font subsetters, HarfBuzz WASM tools

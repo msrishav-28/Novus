@@ -1,11 +1,11 @@
 /**
  * English copy for the results panel (src/ui/results): the headline and its second line, the sentences that say why
  * no image was made public, the summary's readouts and footnotes, the computing readout, the panel's headers and
- * footer, the timeline, the replay controls, the plan view, the "watched continuously" list, the photo captions'
+ * footer, the timeline, the replay controls, the plan view, the "observed continuously" list, the photo captions'
  * product lines and the time-lapse row. One pass's paragraph is in ./pass.ts; the verdict names in ./verdicts.ts.
  *
  * Why these are whole sentences with raw slots: the headline is the product's finding ("In the last 7 days, 256
- * satellites watched Waterloo."), and other languages put its count, its verb and the place in their own order. Where
+ * satellites observed Waterloo."), and other languages put its count, its verb and the place in their own order. Where
  * a sentence mixes styles, the message returns rich parts (api/_lib/i18n/parts.ts) and the component maps each kind
  * to its look: num() a number set in the mono face (its unit smaller), strong() emphasis or, where a comment says so,
  * an optional piece that is hidden on some layouts, accent() the serif place name. Code never glues fragments.
@@ -72,8 +72,8 @@ export interface PlaceWhen {
 const checkedEn = (passes: number, sats: number) =>
   `${count(passes, 'pass', 'passes')} from ${en.int(sats)} imaging and crewed ${satellites(sats)} checked.`
 
-/** "256 satellites watched": the headline's emphasis (and the share card's checks, through lib/copy watchedPhrase). */
-export const watchedPhraseEn = (n: number) => `${en.int(n)} ${satellites(n)} watched`
+/** "256 satellites observed": the headline's emphasis (and the share card's checks, through lib/copy watchedPhrase). */
+export const watchedPhraseEn = (n: number) => `${en.int(n)} ${satellites(n)} observed`
 
 /** What a pass's mark stands for in the timeline's tooltip, by the satellite's category: its kind and the mark's shape */
 const MARK_KIND: Partial<Record<SatCategory, string>> = {
@@ -88,20 +88,20 @@ export default ns('results', {
   // ── the headline (01 / SUMMARY, and the phone sheet's header) ─────────────────────────────────
   headline: {
     /**
-     * The finding, in the display face: "In the last 7 days, **256 satellites watched** *Waterloo*." The strong part is
+     * The finding, in the display face: "In the last 7 days, **256 satellites observed** *Waterloo*." The strong part is
      * the count phrase (its number set in the display face's figures), the accent the place (serif). Put both where
      * your sentence needs them; keep exactly one strong part, with the num() inside it, and one accent. `n` counts
      * distinct satellites, 1 or more.
      */
     watched: (n: number, place: string, when: WindowWhen): Rich => [
       `${'lastDays' in when ? `In the last ${count(when.lastDays, 'day', 'days')}` : `Between ${dayMonth(when.fromMs, when.timeZone)} and ${dayMonth(when.toMs, when.timeZone)}`}, `,
-      strong(num(en.int(n)), ` ${satellites(n)} watched`),
+      strong(num(en.int(n)), ` ${satellites(n)} observed`),
       ' ',
       ...placeAccent(place),
       '.',
     ],
     /** Nothing we track crossed the place (rare). `past`: an older week ("that week"), else this one. One accent: the place */
-    none: (place: string, past: boolean): Rich => ['No satellite we track watched ', ...placeAccent(place), past ? ' that week.' : ' this week.'],
+    none: (place: string, past: boolean): Rich => ['No satellite we track observed ', ...placeAccent(place), past ? ' that week.' : ' this week.'],
   },
 
   // ── the second line: how many images were made public ─────────────────────────────────────────
@@ -199,12 +199,12 @@ export default ns('results', {
   /** …while computing (also what screen readers hear first in the computing readout) */
   computingPasses: 'Computing passes',
   /** The section rules ("01 / Summary": mono caps) and the sections' accessible names */
-  sections: { summary: 'Summary', passes: 'Passes', watchedContinuously: 'Watched continuously' },
+  sections: { summary: 'Summary', passes: 'Passes', watchedContinuously: 'Observed continuously' },
   /** Where the pass list will be, while the archives are still being checked (a status line, with a blinking caret after it) */
   checkingArchives: 'Checking the archives',
   /** Someone opened a shared link: a bar over the summary invites them to search their own place */
   invite: {
-    text: 'Something watched you this week too.',
+    text: 'Track any place on Earth',
     /** Its button (also the pass footer's accessible name for the same action) */
     checkPlace: 'Check your place',
     /** Closes the bar (accessible name of an × button) */
@@ -277,8 +277,8 @@ export default ns('results', {
     nextTitle: 'Next (→)',
     /** The back button's tooltip (Esc is the key) */
     allPassesTitle: 'All passes (Esc)',
-    /** A share recipient's tag over the pass (mono caps, one line, after a dot): who watched what */
-    shared: (sat: string, place: string) => `Shared with you · ${sat} watched ${place}`,
+    /** A share recipient's tag over the pass (mono caps, one line, after a dot): what the satellite observed */
+    shared: (sat: string, place: string) => `Shared with you · ${sat} observed ${place}`,
     /**
      * When the pass was, at the place: "Sun 1 Nov · 16:14:21 EST" (mono, under the satellite's name). The day is the
      * instant's (`ms` at the zone `timeZone`; `p` its local fields there, as the 'time' namespace's messages get
@@ -341,11 +341,11 @@ export default ns('results', {
      */
     sharedCaption: (sat: string | undefined, place: string, when?: PlaceWhen): Rich => [
       strong('Shared with you'),
-      ` · ${sat ?? 'A satellite'} watched ${place}${when ? ` · ${day(when.ms, when.timeZone)}, ${when.time}` : ''}`,
+      ` · ${sat ?? 'A satellite'} observed ${place}${when ? ` · ${day(when.ms, when.timeZone)}, ${when.time}` : ''}`,
     ],
   },
 
-  // ── 03 / WATCHED CONTINUOUSLY: geostationary weather satellites ───────────────────────────────
+  // ── 03 / OBSERVED CONTINUOUSLY: geostationary weather satellites ──────────────────────────────
   geo: {
     /** No such satellite sees the place (high latitudes) */
     none: 'No operational geostationary weather imager sees this place above 5° elevation.',
@@ -402,7 +402,7 @@ export default ns('results', {
      * The strip's accessible summary (screen readers): the window's length and the passes in each verdict, in the
      * verdicts' order (imaged, likely, could, overhead). `titles` are the verdicts' names as your 'verdicts' namespace
      * writes them (verdicts.<id>.title, in the active language), so the timeline can name the verdicts as every other
-     * screen does: English puts each after its count, lowercased for running text ("12 watched, 3 likely watched").
+     * screen does: English puts each after its count, lowercased for running text ("12 observed, 3 likely observed").
      * Use them the same way, in the case your running text needs; only where your grammar cannot put a name after a
      * bare count, word the counts so they stay recognisably those four verdicts (a colon before the name, or the lanes'
      * `short` words), never with new names
@@ -522,13 +522,13 @@ export default ns('results', {
 
   /**
    * The maker's thanks (src/ui/results/Colophon.tsx): the row that closes the overview and the line at the foot of the
-   * share sheet. Two short phrases, nothing more (owner); keep the brand "Watched" as it is
+   * share sheet. Two short phrases, nothing more (owner); keep the brand "Novus" as it is
    */
   colophon: {
     /**
      * The ask, and the link itself, to the maker's Buy Me a Coffee page (owner, 2026-11-23: the ask is the link; no
      * "buy me a coffee"): the results' bar, the share sheet, the time-lapse, About, the landing. Keep the brand
-     * "Watched" as it is
+     * "Novus" as it is
      */
     ask: 'Help keep Novus free :)',
     /** Under it in the row that closes the results (mono caps title above): where the link goes, so it is no surprise */

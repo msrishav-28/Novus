@@ -167,7 +167,7 @@ const card: CardMessages = {
   },
   aSatellite: '이름 미상 위성',
   /** First person: the share sheet's post preview already carries 당신도 */
-  invite: '무엇이 나를 지켜봤을까',
+  invite: '지구상 모든 장소를 추적하라',
 
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -175,22 +175,22 @@ const card: CardMessages = {
    * The poster without its time (§3.1): 지난 일주일, would overflow the 466 px column at 88 px, and the card's stamp
    * already says 최근 7일. 당신 and 을 touch (no space at the boundary).
    */
-  hero: [['무언가'], [accent('당신'), '을'], ['지켜봤다.']] as Rich[],
+  hero: [['무언가'], ['당신의 머리 위를 ', accent('공전하는')], ['다.']] as Rich[],
   enterAnyPlace: '지구 어디든 입력',
   defaultPlace: '팜 주메이라',
   /** It quotes the card's hero: keep the two in step */
-  defaultAlt: 'Sentinel-2 위성이 실제로 찍은 두바이 팜 주메이라 사진. 옆에 ‘무언가 당신을 지켜봤다. 지구 어디든 입력’이라는 문구가 있다.',
+  defaultAlt: 'Sentinel-2 위성이 실제로 찍은 두바이 팜 주메이라 사진. 옆에 ‘무언가 당신의 머리 위를 공전했다. 지구 어디든 입력’이라는 문구가 있다.',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '지난 일주일, 무언가 당신을 지켜봤다.',
+    title: '지난 일주일, 무언가 당신의 머리 위를 공전했다.',
     /** The landing's sub line (§3.2): a conditional, never a command */
     description: '지구 어디든 입력하면, 최근 7일 동안 그 상공을 지나간 모든 위성과 실제로 찍힌 이미지가 보인다.',
     /** The news-headline question in -나, natural without a question mark (the English wants none) */
-    placeTitle: (place: string) => `지난 일주일, 무엇이 ${place} 일대를 지켜봤나`,
+    placeTitle: (place: string) => `지난 일주일, 무엇이 ${place} 머리 위를 공전했나`,
     placeDescription: (place: string) =>
-      `최근 7일 동안 ${place} 일대 상공을 지나간 모든 위성과 실제로 찍힌 이미지. 지난 일주일, 무엇이 당신을 지켜봤을까?`,
+      `최근 7일 동안 ${place} 일대 상공을 지나간 모든 위성과 실제로 찍힌 이미지. 지난 일주일, 무엇이 당신의 머리 위를 공전했을까?`,
     opening: [accent('Novus'), ' 여는 중'] as Rich,
   },
   /**
@@ -214,7 +214,7 @@ const card: CardMessages = {
     lastClear: (sat: SatName) => `마지막 맑은 모습은 ${satIs(sat)} 찍었다.`,
     first: (sat: SatName) => `첫 이미지는 ${satIs(sat)} 찍었다.`,
   },
-  question: '지난 일주일, 무엇이 당신을 지켜봤을까?',
+  question: '지난 일주일, 무엇이 당신의 머리 위를 공전했을까?',
   cardAlt: {
     /** 이미지, not 사진: the week's lead may be a radar image or a composite */
     withPhoto: (sat: SatName) => `공유 카드. 지난 일주일의 가장 자세한 이미지는 ${satIs(sat)} 찍었다.`,

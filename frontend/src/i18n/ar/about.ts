@@ -17,7 +17,7 @@
  *    («جسمًا واحدًا، جُلب»، «جسمين، جُلبا»، «16,893 جسمًا، جُلبت»); zero says no object was loaded and dates the copy.
  *  - The maker's handle and the fetch stamp are isolated (LRI…PDI, DOM-only text, §6.2.7). The page's number span has
  *    no `data-num`, so nothing else isolates them. In a right-to-left line the handle's «@» would otherwise be drawn
- *    after the name («armaangupt0@»), and «Armaan، @armaangupt0» would run together as one left-to-right run. After an
+ *    after the name («msrishav-28@»), and «msrishav-28، @msrishav-28» would run together as one left-to-right run. After an
  *    Arabic word the stamp's digits become Arabic numbers that its hyphens split: «03:34Z 08-11-2026».
  *  - Marks are only those §6.6 allows: the passive damma and the guide's shaddas («تُنعّم»، «تُحمّل»), no fatha.
  *  - Credits keep every product, agency, licence and person's name in Latin letters, quote OpenStreetMap's
@@ -175,7 +175,7 @@ const about: typeof en = {
 
   /** Every product, agency, licence and person's name as it is; the attribution quoted as given (§8) */
   credits: {
-    madeBy: { who: 'من صنع', text: (handle: string): AboutPart[] => ['Armaan، ', handleLink(handle), ' على X'] },
+    madeBy: { who: 'من صنع', text: (handle: string): AboutPart[] => ['msrishav-28، ', handleLink(handle), ' على X'] },
     support: { who: 'الدعم', text: [link('ساعد في إبقاء Novus مجانيًا :)')] as AboutPart[] },
     gibs: 'الصور من خدمة GIBS التابعة لناسا، ضمن EOSDIS. صور GOES عبر NOAA وCIRA، وHimawari عبر JMA.',
     archives: {

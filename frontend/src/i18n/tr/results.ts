@@ -330,7 +330,7 @@ const results: typeof en = {
     sub: 'Bu yer, yıl yıl',
   },
   colophon: {
-    ask: 'Watched’ın ücretsiz kalmasına destek ol :)',
+    ask: 'Novus’ın ücretsiz kalmasına destek ol :)',
     via: 'Buy Me a Coffee’de küçük bir bahşiş',
   },
 }

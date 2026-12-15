@@ -166,7 +166,7 @@ const about: typeof en = {
   },
 
   credits: {
-    madeBy: { who: 'สร้างโดย', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' บน X'] },
+    madeBy: { who: 'สร้างโดย', text: (handle: string): AboutPart[] => ['', link(handle), ' บน X'] },
     support: { who: 'สนับสนุน', text: [link('ช่วยให้ Novus ฟรีต่อไป :)')] as AboutPart[] },
     gibs: 'ภาพจาก GIBS ของ NASA (ส่วนหนึ่งของ EOSDIS) ภาพ GOES จาก NOAA และ CIRA ภาพ Himawari จาก JMA',
     archives: {

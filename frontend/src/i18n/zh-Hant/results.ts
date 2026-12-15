@@ -377,7 +377,7 @@ const results: typeof en = {
     sub: '這個地點，逐年變化',
   },
   colophon: {
-    ask: '幫 Watched 保持免費 :)',
+    ask: '幫 Novus 保持免費 :)',
     via: '在 Buy Me a Coffee 上小額打賞',
   },
 }

@@ -3,7 +3,7 @@
  * loading screen; see docs/i18n/vi.md §3.1 and §3.8).
  *
  * Why these forms: the loading screen's name is a live state, so it takes *đang* with the brand as its object (*Đang
- * tải Watched*; the brand is never translated). The slow line is one short centred mono line under the wordmark: two
+ * tải Novus*; the brand is never translated). The slow line is one short centred mono line under the wordmark: two
  * plain clauses joined by a comma, no apology, no *vui lòng* (*Kết nối chậm, vẫn đang tải*, 26 characters), and CSS
  * uppercases it with every mark kept. The tab title is the hero as one sentence, exactly as the app's own
  * `app.documentTitle` sets it once it runs, so the tab never changes words: the brand first, a middle dot, then *Tuần
@@ -14,8 +14,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Đang tải Watched'
+const loading = 'Đang tải Novus'
 const slow = 'Kết nối chậm, vẫn đang tải'
-const title = 'Watched · Tuần này, có thứ gì đó quan sát bạn'
+const title = 'Novus · Tuần này, có thứ gì đó quan sát bạn'
 
 export default { loading, slow, title } satisfies BootText

@@ -2,7 +2,7 @@
  * The three Italian strings the loading screen shows before the app's script runs (see src/i18n/bootText.ts,
  * docs/i18n/it.md §3.1 and §3.7 "App and boot").
  *
- * Why these words: the accessible name is a status noun, `Caricamento di Watched`, never a first-person verb (the
+ * Why these words: the accessible name is a status noun, `Caricamento di Novus`, never a first-person verb (the
  * product is *noi*, never *io*) and never an article before the brand. The slow line is one short centred mono line
  * under the wordmark, a plain statement with no `in corso` padding: `Rete lenta, ancora in caricamento`. The tab title
  * is the running form of the hero with the clitic *ti*, so the verb lands inside the ~30 characters a tab keeps
@@ -15,9 +15,9 @@
 import type { BootText } from '../bootText.ts'
 
 const boot: BootText = {
-  loading: 'Caricamento di Watched',
+  loading: 'Caricamento di Novus',
   slow: 'Rete lenta, ancora in caricamento',
-  title: 'Watched · Qualcosa ti ha osservato questa settimana',
+  title: 'Novus · Qualcosa ti ha osservato questa settimana',
 }
 
 export default boot

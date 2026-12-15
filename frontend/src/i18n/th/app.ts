@@ -16,7 +16,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+  documentTitle: 'Novus · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
 
   notice: {
     label: 'ข้อผิดพลาด',

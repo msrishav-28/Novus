@@ -2,7 +2,7 @@
  * The three Indonesian strings on screen before the app's script runs (src/i18n/bootText.ts inlines them next to the
  * loading screen; see docs/i18n/id.md §3.1 and §3.8, and the decisions log, item 39).
  *
- * Why these forms: the loading screen's name is a live state with the brand as its object (*Memuat Watched*; the brand
+ * Why these forms: the loading screen's name is a live state with the brand as its object (*Memuat Novus*; the brand
  * is never translated and takes nothing attached). The slow line is one short centred mono line under the wordmark, so
  * it is two plain clauses joined by a comma, with no particle and no apology (*Koneksi lambat, masih memuat*), and CSS
  * uppercases it. The tab title is the hero as one sentence, exactly as the app's own `app.documentTitle` sets it once it
@@ -14,8 +14,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Memuat Watched'
+const loading = 'Memuat Novus'
 const slow = 'Koneksi lambat, masih memuat'
-const title = 'Watched · Sesuatu mengawasi kamu minggu ini'
+const title = 'Novus · Sesuatu mengawasi kamu minggu ini'
 
 export default { loading, slow, title } satisfies BootText

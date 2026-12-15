@@ -4,14 +4,14 @@
  * sheet). Code reads it through src/ui/results/lib/meta.ts (verdictWords, VERDICT_META) or useMsgs(enVerdicts); no
  * other file spells a verdict name.
  *
- * Why one table: the four verdicts are the product's promise about what is known ("Watched": a public picture of the
- * place exists; "Likely watched": a camera that is always on crossed it, no picture published; "Could have pointed
+ * Why one table: the four verdicts are the product's promise about what is known ("Observed": a public picture of the
+ * place exists; "Likely observed": a camera that is always on crossed it, no picture published; "Could have pointed
  * here": a steerable or private camera was in range; "Passed overhead": it crossed the sky). If two screens named a
  * verdict differently, a reader would think they were two things. The engine's footnotes (engine.note.*) and About's
  * longer text quote these words: keep them in step.
  *
- * The verdict ids ('imaged', 'likely', 'could', 'overhead') are the keys, never words. Owner: user-facing copy says
- * "watched", never "photographed". Titles, short words and units are stored in sentence case; mono labels uppercase
+ * The verdict ids ('imaged', 'likely', 'could', 'overhead') are the keys, never words. User-facing copy says
+ * "observed", never "photographed". Titles, short words and units are stored in sentence case; mono labels uppercase
  * them with CSS.
  */
 import { fmt } from '@shared/i18n/format'
@@ -40,7 +40,7 @@ export interface VerdictWords {
   /** One sentence that says what the verdict means: tooltips (title=), screen readers, About's terms */
   definition: string
   /**
-   * The verb in a row's spoken summary ("Sentinel-2C, watched, Friday 6 November 16:14 EST": a comma-separated
+   * The verb in a row's spoken summary ("Sentinel-2C, observed, Friday 6 November 16:14 EST": a comma-separated
    * list read by screen readers, so it stands alone after the satellite's name)
    */
   verb: string
@@ -52,16 +52,16 @@ const passes = (n: number) => en.plural(n, { one: 'pass', other: 'passes' })
 const verdicts: Record<Pass['verdict'], VerdictWords> = {
   /** A real image of the place is public (a photo, a weather mosaic, a radar image) */
   imaged: {
-    title: 'Watched',
+    title: 'Observed',
     /** The lane's word: "Image", not "Photo", since radar images and daily mosaics share the lane (owner, 2026-11-19) */
     short: 'Image',
     unit: passes,
     definition: 'A real image of this place exists in a public archive.',
-    verb: 'watched',
+    verb: 'observed',
   },
   /** A camera that records everything under it (Sentinel-2, Landsat, weather imagers) crossed the place, no picture published */
   likely: {
-    title: 'Likely watched',
+    title: 'Likely observed',
     short: 'Likely',
     unit: passes,
     /** "Swath": the strip of ground a fixed camera records as the satellite flies */

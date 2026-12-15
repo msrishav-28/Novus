@@ -192,27 +192,27 @@ const ru: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «неизвестный спутник» themselves.
   aSatellite: 'Спутник',
   // English invites ("See what watched you"), it doesn't ask: the indirect question as a label, no question mark.
-  invite: 'Что смотрело на тебя',
+  invite: 'Следи за любым местом на Земле',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Five lines at the card's 88 px, one word each (237 / 229 / 205 / 307 px): the accent still ends the sentence.
-  hero: [['На этой'], ['неделе'], ['что-то'], ['смотрело'], ['на ', accent('тебя'), '.']] as Rich[],
+  hero: [['Что-то'], ['крутится ', accent('над тобой')], ['на этой неделе.']] as Rich[],
   // The landing's and the share page's verb («Введи любое место на Земле»), in the footer's 20 characters.
   enterAnyPlace: 'Введи место на Земле',
   defaultPlace: 'Пальма Джумейра',
   defaultAlt:
-    'Настоящий снимок Пальмы Джумейра (Дубай) со спутника Sentinel-2, а рядом строка «На этой неделе что-то смотрело на тебя. Введи место на Земле».',
+    'Настоящий снимок Пальмы Джумейра (Дубай) со спутника Sentinel-2, а рядом строка «Что-то крутится над тобой на этой неделе. Введи место на Земле».',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'На этой неделе что-то смотрело на тебя.',
+    title: 'Что-то крутится над тобой на этой неделе.',
     description:
       'Введи любое место на Земле. Увидишь все спутники, пролетавшие над ним за последние 7\u00a0дней, и настоящие снимки, которые они сделали.',
-    placeTitle: (place: string) => `${place}: что смотрело сюда на этой неделе`,
+    placeTitle: (place: string) => `${place}: что крутится над ним на этой неделе`,
     placeDescription: (place: string) =>
-      `${place}: все спутники, пролетавшие здесь за последние 7\u00a0дней, и настоящие снимки, которые они сделали. Что смотрело на тебя на этой неделе?`,
+      `${place}: все спутники, пролетавшие здесь за последние 7\u00a0дней, и настоящие снимки, которые они сделали. Что крутится над тобой на этой неделе?`,
     opening: ['Открываем ', accent('Novus')] as Rich,
   },
   crossed: (p: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
@@ -238,7 +238,7 @@ const ru: CardMessages = {
     lastClear: (s: SatName) => `Последний ясный кадр сделал ${sat(s)}.`,
     first: (s: SatName) => `Первый снимок сделал ${sat(s)}.`,
   },
-  question: 'Что смотрело на тебя на этой неделе?',
+  question: 'Что крутится над тобой на этой неделе?',
   cardAlt: {
     withPhoto: (s: SatName) => `Карточка для публикации с самым близким кадром недели. Его сделал ${sat(s)}.`,
     plain: 'Карточка для публикации.',

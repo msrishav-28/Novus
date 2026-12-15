@@ -10,7 +10,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'กำลังโหลด Watched',
+  loading: 'กำลังโหลด Novus',
   slow: 'การเชื่อมต่อช้า ยังโหลดอยู่',
-  title: 'Watched · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+  title: 'Novus · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
 } satisfies BootText

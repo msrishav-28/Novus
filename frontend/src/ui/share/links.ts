@@ -116,7 +116,7 @@ export interface PostTextInput {
 }
 
 /** The X handle every post credits (never translated). */
-const CREDIT_HANDLE = '@armaangupt0'
+const CREDIT_HANDLE = '@msrishav-28'
 /** The credit every post ends with, on its own line just before the link (R3-14), as English says it. */
 export const POST_CREDIT = enShare.credit(CREDIT_HANDLE)
 
@@ -165,7 +165,7 @@ function withCredit(lead: string, hook: string): string {
 
 /**
  * Prefilled post: precise, no hype, no hashtags, a paragraph that invites the reader to look up their own
- * place, and the credit on the last line ("via @armaangupt0", R3-14). The invitation is dropped only if a
+ * place, and the credit on the last line ("via @msrishav-28", R3-14). The invitation is dropped only if a
  * very long place name would push the post past POST_MAX.
  */
 export function postText(i: PostTextInput): string {

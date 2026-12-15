@@ -54,7 +54,7 @@ const TOP_GAP = 8
 const MIN_ROW_GAP = 14
 
 /** The project's code on GitHub (the top-left row's last link, wide screens). */
-const SOURCE_URL = 'https://github.com/dev-Armaan/satellites'
+const SOURCE_URL = 'https://github.com/msrishav-28/Novus'
 
 /**
  * Least clear space between the language's name and a panel's edge before the language steps down (useLanguageRoom).

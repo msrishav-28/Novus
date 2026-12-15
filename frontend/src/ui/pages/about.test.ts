@@ -18,8 +18,8 @@ describe('About copy', () => {
   })
 
   it('credits the maker with his handle as the link', () => {
-    expect(flat(en.credits.madeBy.text('@armaangupt0'))).toBe('Armaan, [@armaangupt0] on X')
-    expect(flat(en.builtBy('@armaangupt0'))).toBe('Built by [@armaangupt0]')
+    expect(flat(en.credits.madeBy.text('@msrishav-28'))).toBe('[@msrishav-28] on GitHub')
+    expect(flat(en.builtBy('@msrishav-28'))).toBe('Built by [@msrishav-28]')
   })
 
   it('has a heading for every section, and says more after three of the four verdicts', () => {

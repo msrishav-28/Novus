@@ -1,8 +1,8 @@
 /**
- * The maker's thanks: "Help keep Watched free :)", itself the link to the maker's Buy Me a Coffee page (src/lib/maker.ts,
- * a new tab; owner, 2026-11-23: the ask is the link, no "buy me a coffee"). The row that closes the results has room to
- * say where it goes ("A small tip, on Buy Me a Coffee"), so the page is no surprise. Every press is counted by where it was (`support_click`, its `from`; migration 0029), so the owner can see
- * which place brings people to it.
+ * The maker's thanks: the support ask links to the maker's Buy Me a Coffee page (src/lib/maker.ts), opened in a new
+ * tab. The row that closes the results has room to say where it goes ("A small tip, on Buy Me a Coffee"), so the page
+ * is no surprise. Every press is counted by where it was (support_click, its rom; migration 0029), so the owner
+ * can see which place brings people to it.
  *
  * Where it is, and where it is not (owner, 2026-11-23):
  *  - Kept off the screens people screenshot and record to post (the headline, the photos, the globe, the time-lapse
@@ -16,9 +16,8 @@
  *    credits, and the landing's foot on wide screens, have the same link.
  *
  * How it looks: the instrument's own parts (a 1px mark, mono caps, a hairline, the external arrow), quieter than the
- * rows around it, save its cup, which is in signal (owner, 2026-12-05); the arrow takes the signal colour only on hover
- * (DESIGN §1). The class names say nothing about
- * donating or sponsors, which generic cosmetic filters in blocker lists hide.
+ * rows around it. The official Buy Me a Coffee mark is shown as a small local image (no third-party request) with an
+ * accessible label; the arrow takes the signal colour only on hover (DESIGN ?1).
  */
 import { useState } from 'react'
 import enResults from '@/i18n/en/results'
@@ -43,7 +42,7 @@ export function Colophon() {
   const m = useMsgs(enResults).colophon
   return (
     <a className={s.row} href={SUPPORT_URL} target="_blank" rel="noopener" onClick={() => pressedSupport('results')}>
-      <Glyph name="cup" size={16} className={s.mark} />
+      <img src="/brand/bmc/bmc-logo.svg" alt="" aria-hidden="true" className={s.mark} width={18} height={18} />
       <span className={s.text}>
         <span className={s.title}>{m.ask}</span>
         <span className={s.sub}>{m.via}</span>
@@ -59,6 +58,7 @@ export function ColophonText({ from }: { from: SupportFrom }) {
   return (
     <span>
       <a className={s.lineLink} href={SUPPORT_URL} target="_blank" rel="noopener" onClick={() => pressedSupport(from)}>
+        <img className={s.mark} src="/brand/bmc/bmc-logo.svg" alt="" aria-hidden="true" width={16} height={16} />
         {m.ask}
         <Glyph name="arrow-up-right" size={10} className={s.lineArrow} />
       </a>
@@ -70,7 +70,7 @@ export function ColophonText({ from }: { from: SupportFrom }) {
 export function ColophonLine({ from, className }: { from: SupportFrom; className?: string }) {
   return (
     <p className={cx(s.line, className)}>
-      <Glyph name="cup" size={14} className={s.mark} />
+      <img src="/brand/bmc/bmc-logo.svg" alt="" aria-hidden="true" className={s.mark} width={14} height={14} />
       <ColophonText from={from} />
     </p>
   )
@@ -132,7 +132,7 @@ export function ColophonBar({ show }: { show: BarShow }) {
   if (closed || !show) return null
   return (
     <div className={s.bar}>
-      <Glyph name="cup" size={16} className={s.mark} />
+      <img src="/brand/bmc/bmc-logo.svg" alt="" aria-hidden="true" className={s.mark} width={16} height={16} />
       <p className={s.barText}>
         <a className={s.barLink} href={SUPPORT_URL} target="_blank" rel="noopener" onClick={() => pressedSupport(show === 'early' ? 'bar_early' : 'bar')}>
           {m.ask}

@@ -193,27 +193,27 @@ const tr: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: 'Bir uydu',
-  // QA at 466 px beside WWW.WATCHED.EARTH; the tested fallback is `Seni ne izledi, gör`.
-  invite: 'Seni neyin izlediğini gör',
+  // QA at 466 px beside WWW.NOVUS-SAO-PAULO; the tested fallback is `Seni ne izledi, gör`.
+  invite: 'Yeryüzündeki her yeri takip et',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Unmarked order (time, subject, object, verb): the accent `seni` sits in the focus slot before the verb (§3.1).
-  hero: [['Bu hafta'], ['bir şey'], [accent('seni'), ' izledi.']] as Rich[],
+  hero: [['Bir şey'], ['başının üstünde ', accent('dolaşıyor')], ['bu hafta.']] as Rich[],
   enterAnyPlace: 'Yeryüzünde bir yer seç',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Dubai’deki Palm Jumeirah’nın gerçek bir Sentinel-2 uydu fotoğrafı; yanında şu satır: Bu hafta bir şey seni izledi. Yeryüzünde bir yer seç.',
+    'Dubai’deki Palm Jumeirah’nın gerçek bir Sentinel-2 uydu fotoğrafı; yanında şu satır: Bir şey başının üstünde dolaşıyor bu hafta. Yeryüzünde bir yer seç.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Bu hafta bir şey seni izledi.',
+    title: 'Bir şey başının üstünde dolaşıyor bu hafta.',
     description:
       'Yeryüzünde herhangi bir yer seç. Son 7 günde üzerinden geçen bütün uyduları ve çektikleri gerçek görüntüleri gör.',
-    placeTitle: (place: string) => `${place} bu hafta neler tarafından izlendi`,
+    placeTitle: (place: string) => `${place} bu hafta başının üzerinde ne dolaşıyor`,
     placeDescription: (place: string) =>
-      `Son 7 günde ${place} üzerinden geçen bütün uydular ve çektikleri gerçek görüntüler. Bu hafta seni ne izledi?`,
+      `Son 7 günde ${place} üzerinden geçen bütün uydular ve çektikleri gerçek görüntüler. Bu hafta başının üzerinde ne dolaşıyor?`,
     // The brand stays a bare subject (§6.1).
     opening: [accent('Novus'), ' açılıyor'] as Rich,
   },
@@ -241,7 +241,7 @@ const tr: CardMessages = {
     lastClear: (s: SatName) => `Son bulutsuz görüntüyü ${sat(s)} çekti.`,
     first: (s: SatName) => `İlk görüntüyü ${sat(s)} çekti.`,
   },
-  question: 'Bu hafta seni ne izledi?',
+  question: 'Bu hafta başının üzerinde ne dolaşıyor?',
   cardAlt: {
     withPhoto: (s: SatName) => `Paylaşım kartı. Haftanın en net görüntüsünü ${sat(s)} çekti.`,
     plain: 'Paylaşım kartı.',

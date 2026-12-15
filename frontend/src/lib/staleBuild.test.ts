@@ -50,7 +50,7 @@ describe('reloadForNewBuild', () => {
   it('treats a clock that went backwards as a fresh start, but still records the attempt', () => {
     const storage = memoryStorage()
     let reloads = 0
-    storage.setItem('watched-stale-build-reload', String(5_000_000))
+    storage.setItem('novus-stale-build-reload', String(5_000_000))
     expect(reloadForNewBuild({ storage, reload: () => void reloads++, now: () => 1_000 })).toBe(true)
     expect(reloadForNewBuild({ storage, reload: () => void reloads++, now: () => 2_000 })).toBe(false)
     expect(reloads).toBe(1)
@@ -59,7 +59,7 @@ describe('reloadForNewBuild', () => {
 
 describe('isQuietFailure', () => {
   const chromium =
-    'TypeError: Failed to fetch dynamically imported module: https://www.watched.earth/assets/cardMeasure-SbtlgQhk.js'
+    'TypeError: Failed to fetch dynamically imported module: https://www.novus.earth/assets/cardMeasure-SbtlgQhk.js'
   it('lets a running prefetch fail without a reload, and only it', () => {
     expect(isQuietFailure(chromium, new Set(['cardMeasure-']))).toBe(true)
     expect(isQuietFailure(chromium.replace('cardMeasure', 'timelapse'), new Set(['cardMeasure-']))).toBe(false)
@@ -74,7 +74,7 @@ describe('isQuietFailure', () => {
 
 describe('isOptionalChunk', () => {
   it('knows the place-name chunks, which never reload the page, and nothing else', () => {
-    const failed = (file: string) => new TypeError(`Failed to fetch dynamically imported module: https://www.watched.earth/assets/${file}`)
+    const failed = (file: string) => new TypeError(`Failed to fetch dynamically imported module: https://www.novus.earth/assets/${file}`)
     expect(isOptionalChunk(failed('exonyms.gen-BCl2KBzC.js'))).toBe(true)
     expect(isOptionalChunk(failed('exonymSearch-B06h-WWY.js'))).toBe(true)
     expect(isOptionalChunk(failed('index-C3klrI0X.js'))).toBe(false)

@@ -11,7 +11,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · ثمّة شيء رصدك أنت هذا الأسبوع',
+  documentTitle: 'Novus · ثمّة شيء رصدك أنت هذا الأسبوع',
 
   notice: {
     label: 'عطل',

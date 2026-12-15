@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GEE_LAYERS, handleGeeTiles } from './gee-tiles.js'
 import { HEALTH_VERSION, handleHealth, type HealthEnv, type HealthReport } from './health.js'
 
-const HEALTH_URL = 'https://www.watched.earth/api/health'
-const GEE_URL = 'https://www.watched.earth/api/gee-tiles'
+const HEALTH_URL = 'https://www.novus.earth/api/health'
+const GEE_URL = 'https://www.novus.earth/api/gee-tiles'
 
 /** A credential of each shape the report checks, and none of them may appear in the answer. */
 const GEMINI_KEY = 'AIzaSy-DO-NOT-LEAK-THIS-GEMINI-KEY'

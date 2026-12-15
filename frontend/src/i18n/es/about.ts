@@ -127,7 +127,7 @@ const about: typeof en = {
       term: 'Posiciones exactas',
       text: 'Los datos orbitales públicos tienen un margen de error de alrededor de un kilómetro, que crece un poco cada día. Las horas pueden desviarse unos segundos.',
     },
-    secret: { term: 'Satélites secretos', text: 'Algunas de las mejores cámaras en órbita son militares. No aparecen en Watched.' },
+    secret: { term: 'Satélites secretos', text: 'Algunas de las mejores cámaras en órbita son militares. No aparecen en Novus.' },
     clouds: {
       term: 'Nubes',
       text: 'Muchas imágenes son solo nubes. Cuando el archivo lo indica, revisamos el píxel del punto exacto y te lo decimos.',
@@ -154,7 +154,7 @@ const about: typeof en = {
 
   /** Product, agency, licence and people's names as they are; the prose is es.md §8's, OpenStreetMap's own Spanish wording */
   credits: {
-    madeBy: { who: 'Hecho por', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' en X'] },
+    madeBy: { who: 'Hecho por', text: (handle: string): AboutPart[] => ['', link(handle), ' en GitHub'] },
     support: { who: 'Apoyo', text: [link('Ayuda a que Novus siga siendo gratis :)')] as AboutPart[] },
     gibs: 'Imágenes de GIBS de la NASA, parte de EOSDIS. GOES a través de la NOAA y CIRA; Himawari, de la JMA.',
     archives: {

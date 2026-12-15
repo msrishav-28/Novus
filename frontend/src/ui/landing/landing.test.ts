@@ -179,7 +179,7 @@ describe('landing copy', () => {
   it('counts in English as the page always has', () => {
     expect(enLanding.lastDays(7)).toBe('Last 7 days')
     expect(enLanding.lastDays(1)).toBe('Last 1 day')
-    expect(plain(enLanding.sub(7))).toBe('Enter any place on Earth. See every satellite that passed over it in the last 7\u00a0days, and the actual pictures they took.')
+    expect(plain(enLanding.sub(7))).toBe('Novus orbital observability, public satellite imagery, and live multi-hazard environmental intelligence.')
     expect(enLanding.matches(1)).toBe('1 match')
     expect(enLanding.matches(6)).toBe('6 matches')
     expect(enLanding.elapsed(4.4)).toBe('04 S')

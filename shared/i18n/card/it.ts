@@ -188,28 +188,28 @@ const card: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
   // *ti* can only be the object here; *Guarda cosa…* would read "look what you did" (§3.1)
-  invite: 'Vedi cosa ti ha osservato',
+  invite: 'Segui ogni luogo sulla Terra',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Five lines at 88 px: *questa settimana* alone is wider than the 466 px column; the widest line is *ha osservato*
   // (about 365 px), and *te.* alone, in the serif, ends the card (§3.1).
-  hero: [['Qualcosa'], ['questa'], ['settimana'], ['ha osservato'], [accent('te'), '.']] as Rich[],
+  hero: [['Qualcosa'], ['è in orbita sopra ', accent('di te')], ['questa settimana.']] as Rich[],
   enterAnyPlace: 'Scegli un luogo sulla Terra',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Una vera foto di Palm Jumeirah, a Dubai, ripresa da Sentinel-2, accanto alla frase: Qualcosa, questa settimana, ha osservato te. Scegli un luogo sulla Terra.',
+    'Una vera foto di Palm Jumeirah, a Dubai, ripresa da Sentinel-2, accanto alla frase: Qualcosa è in orbita sopra di te questa settimana. Scegli un luogo sulla Terra.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Qualcosa, questa settimana, ha osservato te.',
+    title: 'Qualcosa è in orbita sopra di te questa settimana.',
     description:
       'Scegli un luogo qualsiasi sulla Terra. Vedi tutti i satelliti che l’hanno sorvolato negli ultimi 7 giorni, e le immagini vere che hanno ripreso.',
     // The plural verb fixes the place as the object: *Cosa ha osservato Waterloo* reads "what did Waterloo observe" (§5.1)
-    placeTitle: (place: string) => `I satelliti che hanno osservato ${place} questa settimana`,
+    placeTitle: (place: string) => `Cosa è in orbita sopra ${place} questa settimana`,
     placeDescription: (place: string) =>
-      `Tutti i satelliti che hanno sorvolato ${place} negli ultimi 7 giorni, e le immagini vere che hanno ripreso. Cosa ti ha osservato questa settimana?`,
+      `Tutti i satelliti che hanno sorvolato ${place} negli ultimi 7 giorni, e le immagini vere che hanno ripreso. Cosa è in orbita sopra di te questa settimana?`,
     opening: ['Apertura di ', accent('Novus')] as Rich,
   },
   // *ha sorvolato* for all three kinds: Italian has no gender-free "crossed above [PLACE]" without a preposition before
@@ -228,7 +228,7 @@ const card: CardMessages = {
     lastClear: (sat: SatName) => `L’ultima ripresa limpida è di ${ofNamed(sat)}.`,
     first: (sat: SatName) => `La prima immagine è di ${ofNamed(sat)}.`,
   },
-  question: 'Cosa ti ha osservato questa settimana?',
+  question: 'Cosa è in orbita sopra di te questa settimana?',
   cardAlt: {
     withPhoto: (sat: SatName) => `L’anteprima, con la foto più vicina della settimana, di ${ofNamed(sat)}.`,
     plain: 'L’anteprima.',

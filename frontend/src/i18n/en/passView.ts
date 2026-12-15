@@ -28,7 +28,7 @@ export default ns('passView', {
   // ── the list ─────────────────────────────────────────────────────────────────────────────
   /** The list when no satellite passed at all (a rare footnote) */
   empty: 'No satellite we track crossed this place in the window. That is rare; the notes above say if a data source was down.',
-  /** After the "Watched" group's title, when it lists photographs (mono caps): their order */
+  /** After the "Observed" group's title, when it lists photographs (mono caps): their order */
   imagedOrder: 'closest look, then newest',
   /**
    * A group header's pass count with its unit ("1 pass", "31 passes"; mono caps). `verdict` is the group ('imaged',
@@ -61,7 +61,7 @@ export default ns('passView', {
     cloudedAtSpot: 'Clouded · at spot',
   },
   /**
-   * A pass row's accessible name, its facts in order: the satellite, the verdict's verb ("watched", "swept over"), the
+   * A pass row's accessible name, its facts in order: the satellite, the verdict's verb ("observed", "swept over"), the
    * day ("Friday 6 November"), time and zone at the place, how long ago ("41 hours ago"), the scene's cloud cover when
    * known, and "clouded over" when the picture is.
    */

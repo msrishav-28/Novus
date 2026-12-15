@@ -38,22 +38,15 @@ export default ns('landing', {
     return `${start} → ${end} UTC`
   },
   /**
-   * The headline, one sentence set as display lines (each wipes in on its own, 60 ms apart): "Something / watched you /
-   * this week." Split it into 2–4 short lines that read naturally in your language; the accent (the serif, in signal
-   * orange) goes on the word that means "you", and nothing else. Keep the full stop. The share post ends with the same
-   * sentence ("…this week too."), so keep them in step.
+   * The headline, one sentence set as display lines (each wipes in on its own, 60 ms apart): "Earth, / observed live /
+   * from orbit." Keep the accent (the serif, in signal orange) on "live" and keep the lines compact for the share card.
    */
-  hero: [['Something'], ['watched ', accent('you')], ['this week.']] as Rich[],
+  hero: [['Earth,'], ['observed ', accent('live')], ['from orbit.']] as Rich[],
   /**
-   * Under the headline, 2–3 lines. `days` is the window (7); keep the number and its unit together (no-break space).
-   * Plain text in pieces (English keeps the page's text nodes as they were); a translation can return one piece.
+   * Under the headline: the site's orbital observability, public imagery and environmental intelligence.
    */
-  sub: (days: number): Rich => [
-    'Enter any place on Earth. See every satellite that passed over it in the last ',
-    String(days),
-    `\u00a0${en.plural(days, { one: 'day', other: 'days' })}, and the actual pictures they took.`,
-  ],
-  /** The maker's credit under the chips; `handle` is "@armaangupt0" (a link) */
+  sub: (_days: number): Rich => ['Novus orbital observability, public satellite imagery, and live multi-hazard environmental intelligence.'],
+  /** The maker's credit under the chips; `handle` is "@msrishav-28" on GitHub (a link) */
   builtBy: (handle: string) => `Built by ${handle}`,
   /**
    * After the credit, on the same mono caps line (wide screens only), for every visitor: the link to the maker's Buy Me
@@ -62,8 +55,8 @@ export default ns('landing', {
    * that either, the link is left out (Landing.tsx measures it)
    */
   support: 'Help keep Novus free :)',
-  /** The same, shorter, where the line cannot hold the credit and the whole ask ("this" is Watched) */
-  supportShort: 'Help keep this free :)',
+  /** The same, shorter, where the line cannot hold the credit and the whole ask */
+  supportShort: 'Help keep Novus free :)',
   /**
    * The greeting that opens the banner for a browser that has been here before (Landing.tsx Welcome; owner,
    * 2026-12-05), followed by the ask (`support`, word for word). On a phone it is a line of its own above the ask; on a

@@ -54,7 +54,7 @@ describe('engine notes', () => {
     for (const n of COUNTS.filter(Boolean)) {
       const total = n + 34
       expect(text(ref('note.gibsUnconfirmed', { n }))).toBe(
-        `NASA GIBS was slow to confirm ${n === 1 ? 'one VIIRS image' : `${nf.format(n)} VIIRS images`}; VIIRS images the whole globe every day, so ${n === 1 ? 'that pass counts' : 'those passes count'} as watched.`,
+        `NASA GIBS was slow to confirm ${n === 1 ? 'one VIIRS image' : `${nf.format(n)} VIIRS images`}; VIIRS images the whole globe every day, so ${n === 1 ? 'that pass counts' : 'those passes count'} as observed.`,
       )
       expect(text(ref('note.gibsSlowSome', { missing: n, total }))).toBe(`NASA GIBS did not return ${nf.format(n)} of ${nf.format(total)} weather-satellite images in time; those passes are shown as likely.`)
       expect(text(ref('note.gibsDownSome', { missing: n, total }))).toBe(`NASA GIBS failed to return ${nf.format(n)} of ${nf.format(total)} weather-satellite images; those passes are shown as likely.`)

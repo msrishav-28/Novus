@@ -3,7 +3,7 @@
  * §3.7 "`app` and `bootText`", decision M3). They are read before any bundle loads, so they live apart from it.
  *
  * Why these words: the loading screen's name is a status, so it is «جارٍ» + masdar with the brand untranslated after
- * it («جارٍ تحميل Watched»), the way every busy label in the product is worded; a masdar addresses no one, where an
+ * it («جارٍ تحميل Novus»), the way every busy label in the product is worded; a masdar addresses no one, where an
  * imperative or a second-person verb would pick the reader's gender (ar.md §1.2). The slow line states two facts
  * flatly, with no apology and no «يُرجى»: «الاتصال بطيء، والتحميل مستمر», one short centred line under the wordmark.
  * The tab title is the brand first (tabs cut after 25–30 characters), then the hero's sentence without its full stop,
@@ -14,7 +14,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'جارٍ تحميل Watched',
+  loading: 'جارٍ تحميل Novus',
   slow: 'الاتصال بطيء، والتحميل مستمر',
-  title: 'Watched · ثمّة شيء رصدك أنت هذا الأسبوع',
+  title: 'Novus · ثمّة شيء رصدك أنت هذا الأسبوع',
 } satisfies BootText

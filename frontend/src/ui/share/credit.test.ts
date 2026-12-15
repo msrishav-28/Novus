@@ -21,8 +21,8 @@ async function specs(locale: Locale) {
   const report = await waterlooReport({ withTracks: false })
   const s2 = report.passes.find((p) => p.captureId?.startsWith('S2C_MSIL2A_20261101'))!
   return [
-    cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.watched.earth', { locale }),
-    summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth', locale),
+    cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.novus.earth', { locale }),
+    summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth', locale),
   ]
 }
 

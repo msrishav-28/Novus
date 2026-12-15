@@ -53,30 +53,70 @@ export interface FirmsConditions {
 }
 
 export interface EnvironmentalConditions {
+  report?: MonitoringReport
   weather?: WeatherSnapshot
   air?: AirQualitySnapshot
   flood?: FloodSnapshot
   firms?: FirmsConditions
 }
 
+export interface AnalyzeEdgeReport { report: MonitoringReport }
+export type GeeLayer = 'temperature' | 'fire' | 'vegetation' | 'warming' | 'ozone'
+export interface GeeTileOverlay { layer: GeeLayer; configured: boolean; tileUrlTemplate: string | null }
+
+export async function fetchAnalyzeEdge(lat: number, lon: number, signal?: AbortSignal): Promise<AnalyzeEdgeReport | null> {
+  try {
+    const response = await fetch(`/api/analyze?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&radius_km=25`, { signal })
+    if (!response.ok || !response.headers.get('content-type')?.toLowerCase().includes('application/json')) return null
+    const body: unknown = await response.json()
+    if (!body || typeof body !== 'object' || !('report' in body) || !body.report || typeof body.report !== 'object') return null
+    return body as AnalyzeEdgeReport
+  } catch { return null }
+}
+
+export async function fetchGeeTileOverlay(layer: GeeLayer, signal?: AbortSignal): Promise<GeeTileOverlay | null> {
+  try {
+    const response = await fetch(`/api/gee-tiles?layer=${encodeURIComponent(layer)}`, { signal })
+    if (!response.ok || !response.headers.get('content-type')?.toLowerCase().includes('application/json')) return null
+    const body: unknown = await response.json()
+    if (!body || typeof body !== 'object') return null
+    const value = body as Partial<GeeTileOverlay>
+    if (value.layer !== layer || typeof value.configured !== 'boolean') return null
+    return { layer, configured: value.configured, tileUrlTemplate: typeof value.tileUrlTemplate === 'string' ? value.tileUrlTemplate : null }
+  } catch { return null }
+}
+
 export async function fetchEnvironmentalConditions(lat: number, lon: number, signal?: AbortSignal): Promise<EnvironmentalConditions> {
   const firmsUrl = `/api/firms?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&radius_km=25&days=2`
+  const edge = await fetchAnalyzeEdge(lat, lon, signal)
+  const report = edge?.report
+  const needsWeather = !report?.weather
+  const needsAir = !report?.air
+  const needsFlood = !report?.flood
+  const needsFirms = typeof report?.firmsCount !== 'number'
   const [wRes, aRes, flRes, fRes] = await Promise.allSettled([
-    fetchJson<OpenMeteoForecastResponse>(weatherQueryUrl(lat, lon), { signal, timeoutMs: 4500 }),
-    fetchJson<OpenMeteoAqiResponse>(aqiQueryUrl(lat, lon), { signal, timeoutMs: 4500 }),
-    fetchJson<OpenMeteoFloodResponse>(floodQueryUrl(lat, lon), { signal, timeoutMs: 4500 }),
-    fetchJson<FirmsConditions>(firmsUrl, { signal, timeoutMs: 3000 }),
+    needsWeather ? fetchJson<OpenMeteoForecastResponse>(weatherQueryUrl(lat, lon), { signal, timeoutMs: 4500 }) : Promise.resolve(undefined),
+    needsAir ? fetchJson<OpenMeteoAqiResponse>(aqiQueryUrl(lat, lon), { signal, timeoutMs: 4500 }) : Promise.resolve(undefined),
+    needsFlood ? fetchJson<OpenMeteoFloodResponse>(floodQueryUrl(lat, lon), { signal, timeoutMs: 4500 }) : Promise.resolve(undefined),
+    needsFirms ? fetchJson<FirmsConditions>(firmsUrl, { signal, timeoutMs: 3000 }) : Promise.resolve(undefined),
   ])
 
-  const firms =
+  const fallbackFirms =
     fRes.status === 'fulfilled' && fRes.value && typeof fRes.value.count === 'number'
       ? fRes.value
       : undefined
+  const firms = report && typeof report.firmsCount === 'number'
+    ? { configured: true, count: report.firmsCount, hotspots: [] }
+    : fallbackFirms
+  const weather = report?.weather ?? (wRes.status === 'fulfilled' && wRes.value ? parseWeatherResponse(wRes.value) : undefined)
+  const air = report?.air ?? (aRes.status === 'fulfilled' && aRes.value ? parseAqiResponse(aRes.value) : undefined)
+  const flood = report?.flood ?? (flRes.status === 'fulfilled' && flRes.value ? parseFloodResponse(flRes.value) : undefined)
 
   return {
-    weather: wRes.status === 'fulfilled' ? parseWeatherResponse(wRes.value) : undefined,
-    air: aRes.status === 'fulfilled' ? parseAqiResponse(aRes.value) : undefined,
-    flood: flRes.status === 'fulfilled' ? parseFloodResponse(flRes.value) : undefined,
+    report,
+    weather,
+    air,
+    flood,
     firms,
   }
 }

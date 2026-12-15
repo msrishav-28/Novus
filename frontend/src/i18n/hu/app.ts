@@ -15,7 +15,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · Valami figyelt téged a héten',
+  documentTitle: 'Novus · Valami figyelt téged a héten',
 
   notice: {
     label: 'Hiba',

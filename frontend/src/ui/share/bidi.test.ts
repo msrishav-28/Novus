@@ -15,7 +15,7 @@ describe('the card’s Arabic islands', () => {
   it('leaves numbers with Arabic units and every text without Arabic alone', () => {
     expect(isolateIslands('رصد 7 أقمار صناعية')).toBe('رصد 7 أقمار صناعية')
     expect(isolateIslands('500 م')).toBe('500 م')
-    for (const s of ['SENTINEL-2C · SUN 1 NOV · 11:21 EST', 'CLOUD 25%', 'Waterloo', 'www.watched.earth', 'https://x/y.png?a=1']) expect(isolateIslands(s)).toBe(s)
+    for (const s of ['SENTINEL-2C · SUN 1 NOV · 11:21 EST', 'CLOUD 25%', 'Waterloo', 'www.novus.earth', 'https://x/y.png?a=1']) expect(isolateIslands(s)).toBe(s)
   })
 
   it('reads a paragraph’s direction from outside its isolates', () => {

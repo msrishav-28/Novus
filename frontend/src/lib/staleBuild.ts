@@ -20,7 +20,7 @@
  * set on globalThis, not an import: either module importing the other would move it into another chunk.
  */
 
-const KEY = 'watched-stale-build-reload'
+const KEY = 'novus-stale-build-reload'
 export const RELOAD_GUARD_MS = 5 * 60_000
 
 export interface StaleBuildDeps {
@@ -30,7 +30,7 @@ export interface StaleBuildDeps {
 }
 
 /** Chunk names ('cardMeasure-') of the prefetches running now, whose failure must not reload (see above). */
-export const QUIET_CHUNKS = Symbol.for('watched.quietChunks')
+export const QUIET_CHUNKS = Symbol.for('novus.quietChunks')
 
 /** A failed import that may be a running prefetch's own: no reload for it. */
 export function isQuietFailure(payload: unknown, quiet: ReadonlySet<string> | undefined): boolean {

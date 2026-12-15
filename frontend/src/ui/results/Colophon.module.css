@@ -41,7 +41,22 @@
    link stays a quiet row. */
 .mark {
   flex: none;
-  color: var(--signal);
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.line .mark {
+  width: 14px;
+  height: 14px;
+}
+.markLogo {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
+  vertical-align: middle;
 }
 .text {
   flex: 1;

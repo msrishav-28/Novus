@@ -4,7 +4,7 @@
  *
  * Paragraphs with a link or a mono number are rich parts, so a translation orders the whole sentence itself:
  *   'text'               plain text
- *   { link: [...] }      the paragraph's one link (the page knows where it goes: CelesTrak, or the maker on X)
+ *   { link: [...] }      the paragraph's one link (the page knows where it goes: CelesTrak or the maker on GitHub)
  *   num('16,893')        a number set in the mono face
  * Nothing else in a paragraph is styled. The verdict names and their one-line definitions are the results'
  * vocabulary (the 'verdicts' namespace, ./verdicts.ts), shown here as they are there; verdictMore adds the About page's
@@ -173,9 +173,9 @@ export default ns('about', {
 
   /** 05 · Credits: a label (mono caps) and a line. Keep every product, agency, licence and person's name as it is */
   credits: {
-    /** `handle` is the maker's X handle ("@armaangupt0", the link); "Armaan" is his name */
-    madeBy: { who: 'Made by', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' on X'] },
-    /** The row under it: the results' ask, which is the link to the maker's Buy Me a Coffee page. Keep the brand "Watched" */
+    /** `handle` is the maker's GitHub handle ("@msrishav-28", the link) */
+    madeBy: { who: 'Made by', text: (handle: string): AboutPart[] => [link(handle), ' on GitHub'] },
+    /** The row under it: the results' ask, which is the link to the maker's Buy Me a Coffee page. Keep the brand "Novus" */
     support: { who: 'Support', text: [link('Help keep Novus free :)')] as AboutPart[] },
     gibs: 'Imagery from NASA’s GIBS, part of EOSDIS. GOES via NOAA and CIRA, Himawari via JMA.',
     archives: {
@@ -206,7 +206,7 @@ export default ns('about', {
   /** Key caps with names (mono caps in a small box): use the name printed on keyboards in your language */
   keyNames: { enter: 'Enter', space: 'Space', esc: 'Esc' },
 
-  /** The page's foot: "Built by @armaangupt0" (the handle is the link) */
+  /** The page's foot: "Built by @msrishav-28" (the handle is the link) */
   builtBy: (handle: string): AboutPart[] => ['Built by ', link(handle)],
   footerNote: 'Made from public data. We didn’t take any of these photos.',
 })

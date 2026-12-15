@@ -7,7 +7,7 @@ import type en from '../en/app'
 
 const app: typeof en = {
   /** The brand first, then the hero as one sentence without its full stop (§3.1) */
-  documentTitle: 'Watched · Sesuatu mengawasi kamu minggu ini',
+  documentTitle: 'Novus · Sesuatu mengawasi kamu minggu ini',
 
   notice: {
     label: 'Gangguan',

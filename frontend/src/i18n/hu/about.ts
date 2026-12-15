@@ -163,7 +163,7 @@ const about: typeof en = {
   },
 
   credits: {
-    madeBy: { who: 'Készítette', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' az X-en'] },
+    madeBy: { who: 'Készítette', text: (handle: string): AboutPart[] => ['', link(handle), ' az X-en'] },
     support: { who: 'Támogatás', text: [link('Segíts, hogy a Novus ingyenes maradjon :)')] as AboutPart[] },
     gibs: 'A felvételek a NASA GIBS szolgáltatásából származnak, amely az EOSDIS része. GOES a NOAA és a CIRA, Himawari a JMA révén.',
     archives: {

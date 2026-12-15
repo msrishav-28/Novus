@@ -40,11 +40,10 @@ Novus runs statelessly at `$0/mo` with zero Supabase configuration (watchlist pi
 
 [`vercel.json`](../vercel.json) builds `npm run build` into `frontend/dist`, maps Web-standard Node 24 functions under `api/*.ts` (`/api/health`, `/api/planetary`, `/api/gee-tiles`, `/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`), preserves clean URLs (`/admin`, `/place`, `/s/:id`, and link-unfurler `?q` bot rewrites to `/api/s`), and enforces security/cache headers.
 
-1. Link and build/deploy with Vercel CLI:
+1. Link this repository to the fresh Vercel project named `novus`, then deploy the production archive:
    ```bash
-   npx vercel link
-   npx vercel build --prod --yes
-   npx vercel deploy --prod --yes
+   npx vercel link --project novus
+   npx vercel deploy --prod --yes --archive=tgz
    ```
 2. Optional Vercel Environment Variables (Production & Preview):
    - `GEMINI_API_KEY`: enables Gemini 2.5 Flash executive briefs at `/api/insights` (degrades cleanly to deterministic telemetry synthesis when omitted).

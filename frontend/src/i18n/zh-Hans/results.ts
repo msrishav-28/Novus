@@ -324,7 +324,7 @@ const results: typeof en = {
     sub: '这个地方，一年一帧',
   },
   colophon: {
-    ask: '帮 Watched 保持免费 :)',
+    ask: '帮 Novus 保持免费 :)',
     via: '在 Buy Me a Coffee 上小额打赏',
   },
 }

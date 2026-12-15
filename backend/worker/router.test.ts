@@ -35,7 +35,7 @@ function routes(): Routes {
   }
 }
 
-async function at(path: string, ua = PERSON, init: RequestInit = {}, host = 'https://www.watched.earth') {
+async function at(path: string, ua = PERSON, init: RequestInit = {}, host = 'https://www.novus.earth') {
   const res = await route(new Request(`${host}${path}`, { ...init, headers: { 'user-agent': ua } }), routes())
   return { res, body: await res.text() }
 }
@@ -91,8 +91,8 @@ describe('worker routes', () => {
       },
       waitUntil: (work) => void work,
     }
-    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth')
-    const get = (path: string, host = 'https://www.watched.earth') => route(new Request(`${host}${path}`), r)
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.novus.earth')
+    const get = (path: string, host = 'https://www.novus.earth') => route(new Request(`${host}${path}`), r)
 
     for (const path of ['/api/health', '/api/gee-tiles']) {
       const first = await get(path)
@@ -112,8 +112,8 @@ describe('worker routes', () => {
 
     // The optional endpoints are hooks: a router with no handler keeps them a 404 instead of guessing.
     const unwired: Routes = { ...r, health: undefined, geeTiles: undefined }
-    expect((await route(new Request('https://www.watched.earth/api/health'), unwired)).status).toBe(404)
-    expect((await route(new Request('https://www.watched.earth/api/gee-tiles'), unwired)).status).toBe(404)
+    expect((await route(new Request('https://www.novus.earth/api/health'), unwired)).status).toBe(404)
+    expect((await route(new Request('https://www.novus.earth/api/gee-tiles'), unwired)).status).toBe(404)
   })
 
   it('falls back to the app for app paths only', async () => {
@@ -135,8 +135,8 @@ describe('worker routes', () => {
         },
       },
     }
-    const get = (path: string, host = 'https://www.watched.earth') => route(new Request(`${host}${path}`), r)
-    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth')
+    const get = (path: string, host = 'https://www.novus.earth') => route(new Request(`${host}${path}`), r)
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.novus.earth')
     expect(await (await get('/place/paris')).text()).toBe('page /place/paris')
     expect(await (await get('/place')).text()).toBe('page /place')
     expect((await get('/place/paris')).headers.get('x-robots-tag')).toBeNull()
@@ -175,8 +175,8 @@ describe('worker routes', () => {
       },
     }
     const GOOGLEBOT = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-    const get = (path: string, ua: string, headers: Record<string, string> = {}, method = 'GET') => route(new Request(`https://www.watched.earth${path}`, { method, headers: { 'user-agent': ua, ...headers } }), r)
-    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth')
+    const get = (path: string, ua: string, headers: Record<string, string> = {}, method = 'GET') => route(new Request(`https://www.novus.earth${path}`, { method, headers: { 'user-agent': ua, ...headers } }), r)
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.novus.earth')
 
     for (const [path, title] of [['/place/paris', 'Paris'], ['/', 'Watched'], ['/?q=48.85,2.35&n=Paris', 'Watched'], ['/about', 'Watched']] as const) {
       const res = await get(path, GOOGLEBOT)
@@ -210,12 +210,12 @@ describe('worker routes', () => {
   })
 
   it('adds the security headers, and marks hosts outside PRODUCTION_HOSTS noindex', async () => {
-    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth,watched.earth')
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.novus.earth,novus.earth')
     const live = (await at('/')).res.headers
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) expect(live.get(name)).toBe(value)
     expect(live.get('cache-control')).toBe('public, max-age=0, must-revalidate') // the static file's own header
     expect(live.get('x-robots-tag')).toBeNull()
-    expect((await at('/', PERSON, {}, 'https://next.watched.earth')).res.headers.get('x-robots-tag')).toBe('noindex')
+    expect((await at('/', PERSON, {}, 'https://next.novus.earth')).res.headers.get('x-robots-tag')).toBe('noindex')
   })
 })
 
@@ -226,14 +226,14 @@ describe('cache-control as browsers get it', () => {
       og: async () => new Response('x', { headers: { 'cache-control': 'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800' } }),
       events: async () => new Response(null, { status: 405 }),
     }
-    const get = (path: string) => route(new Request(`https://www.watched.earth${path}`), r)
+    const get = (path: string) => route(new Request(`https://www.novus.earth${path}`), r)
     expect((await get('/api/og')).headers.get('cache-control')).toBe('public, max-age=86400')
     expect((await get('/api/e')).headers.get('cache-control')).toBe('public, max-age=0, must-revalidate')
     expect((await get('/api/nope')).headers.get('cache-control')).toBe('public, max-age=0, must-revalidate')
   })
 
   it('remembers a missing file in a versioned directory', async () => {
-    const get = async (path: string) => (await route(new Request(`https://www.watched.earth${path}`), routes())).headers.get('cache-control')
+    const get = async (path: string) => (await route(new Request(`https://www.novus.earth${path}`), routes())).headers.get('cache-control')
     expect(await get('/places/20261112/s/zz.txt')).toBe('public, max-age=31536000, immutable')
     expect(await get('/assets/gone-abc123.js')).toBe('public, max-age=31536000, immutable')
     expect(await get('/missing.png')).toBe('public, max-age=0, must-revalidate')
@@ -242,7 +242,7 @@ describe('cache-control as browsers get it', () => {
   it('leaves a static file\'s header as public/_headers set it', async () => {
     const cc = 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400'
     const r: Routes = { ...routes(), assets: { fetch: async () => new Response('{}', { headers: { 'cache-control': cc } }) } }
-    expect((await route(new Request('https://www.watched.earth/about'), r)).headers.get('cache-control')).toBe(cc)
+    expect((await route(new Request('https://www.novus.earth/about'), r)).headers.get('cache-control')).toBe(cc)
   })
 })
 
@@ -276,7 +276,7 @@ describe('edge cache', () => {
     let method = 'GET'
     const get = async (path: string, ua = PERSON, as = 'GET') => {
       method = as
-      const res = await route(new Request(`https://www.watched.earth${path}`, { method: as, headers: { 'user-agent': ua } }), r)
+      const res = await route(new Request(`https://www.novus.earth${path}`, { method: as, headers: { 'user-agent': ua } }), r)
       await Promise.all(stored)
       return res
     }
@@ -302,7 +302,7 @@ describe('edge cache', () => {
     await get('/api/og?id=x')
     await get('/api/pan?bbox=1')
     await get('/s/missing1')
-    expect([...store.keys()]).toEqual(['https://www.watched.earth/api/s?id=missing1'])
+    expect([...store.keys()]).toEqual(['https://www.novus.earth/api/s?id=missing1'])
   })
 
   it('keeps one entry for a card or a pan crop however its address is spelled', async () => {
@@ -331,7 +331,7 @@ describe('edge cache', () => {
     await get(`/api/pan?${crop}`)
     await get(`/api/pan?x=1&t=${T}&crs=32640&bbox=304845,2771175,319845,2786175`)
     expect(calls.length).toBe(1)
-    expect([...store.keys()].filter((k) => k.includes('/api/pan'))).toEqual([`https://www.watched.earth/api/pan?${crop}`])
+    expect([...store.keys()].filter((k) => k.includes('/api/pan'))).toEqual([`https://www.novus.earth/api/pan?${crop}`])
   })
 
   it('answers a HEAD from the same entry as a GET, and the handler as a GET when there is none', async () => {
@@ -349,7 +349,7 @@ describe('edge cache', () => {
     await get('/api/og?id=ab3d5f7h', PERSON, 'HEAD')
     expect(calls).toEqual(['og /api/og?id=ab3d5f7h GET'])
     expect(seen.length).toBe(1)
-    expect([...store.keys()]).toEqual(['https://www.watched.earth/api/og?id=ab3d5f7h'])
+    expect([...store.keys()]).toEqual(['https://www.novus.earth/api/og?id=ab3d5f7h'])
   })
 
   it('keys a rewritten request by the URL its handler sees', async () => {
@@ -358,7 +358,7 @@ describe('edge cache', () => {
     await get('/?q=43.47,-80.54&n=Waterloo', BOT)
     await get('/?q=43.47,-80.54&n=Waterloo') // a person: the app, never the cached share page
     expect(calls).toEqual(['share /api/s?q=43.47,-80.54&n=Waterloo'])
-    expect([...store.keys()]).toEqual(['https://www.watched.earth/api/s?q=43.47,-80.54&n=Waterloo'])
+    expect([...store.keys()]).toEqual(['https://www.novus.earth/api/s?q=43.47,-80.54&n=Waterloo'])
   })
 
   it('normalizes analyzeCacheQuery and firmsCacheQuery to prevent float-noise, place, geo, and junk-param cache amplification', async () => {

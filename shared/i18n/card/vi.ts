@@ -225,8 +225,8 @@ const card: CardMessages = {
   },
   question: 'Tuần này, thứ gì đã quan sát bạn?',
   cardAlt: {
-    withPhoto: (sat: SatName) => `Thẻ chia sẻ của Watched, với ảnh chi tiết nhất trong tuần, do ${namedObject(sat)} ghi lại.`,
-    plain: 'Thẻ chia sẻ của Watched.',
+    withPhoto: (sat: SatName) => `Thẻ chia sẻ của Novus, với ảnh chi tiết nhất trong tuần, do ${namedObject(sat)} ghi lại.`,
+    plain: 'Thẻ chia sẻ của Novus.',
   },
 }
 

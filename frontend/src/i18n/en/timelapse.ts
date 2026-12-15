@@ -156,7 +156,7 @@ export default ns('timelapse', {
   /** The save button's tooltip when the browser could only make VP9/AV1: the file will not play on Apple devices.
    * Codec and browser names stay */
   noH264: 'This browser has no H.264 encoder: the file plays in Chrome and Firefox',
-  /** The video file's name uses the place's name in Latin letters ("watched-sao-paulo-2015-2026.mp4"); a name with
+  /** The video file's name uses the place's name in Latin letters ("novus-sao-paulo-2015-2026.mp4"); a name with
    * none (東京, Київ) uses this word instead. Lowercase a–z, digits and hyphens only (anything else is dropped) */
   fileNamePlace: 'place',
 })

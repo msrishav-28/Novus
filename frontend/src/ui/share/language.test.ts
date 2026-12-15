@@ -71,13 +71,13 @@ describe('links carry the card’s language', () => {
     const { linkLocale, summaryFromParams, shareTimeZone } = await server()
     const report = await waterlooReport({ withTracks: false })
     for (const locale of ['de', 'ja', 'ar'] as const) {
-      const client = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth', locale)
+      const client = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth', locale)
       expect(client.locale).toBe(locale)
-      const q = new URL(summaryLink('https://www.watched.earth', summaryFacts(report, 'Waterloo', meta), locale)).searchParams
+      const q = new URL(summaryLink('https://www.novus.earth', summaryFacts(report, 'Waterloo', meta), locale)).searchParams
       expect(linkLocale(q)).toBe(locale)
       const { place: _place, ...input } = summaryFromParams(q)!
       void _place
-      const srv = buildSummarySpec({ ...input, timeZone: shareTimeZone(input), host: 'www.watched.earth' }, linkLocale(q) as typeof locale)
+      const srv = buildSummarySpec({ ...input, timeZone: shareTimeZone(input), host: 'www.novus.earth' }, linkLocale(q) as typeof locale)
       expect(strip(srv)).toEqual(strip(client))
     }
     // A language we don't speak, or none, reads English.
@@ -101,26 +101,26 @@ describe('the share page speaks the link’s language', () => {
 
   it('sets <html lang dir> and carries l= into the card and canonical URLs, never into the hand-off', async () => {
     const handle = await sharePage()
-    const de = await (await handle(new Request(`https://www.watched.earth/api/s?${Q}&l=de`, UA))).text()
+    const de = await (await handle(new Request(`https://www.novus.earth/api/s?${Q}&l=de`, UA))).text()
     expect(de).toContain('<html lang="de">')
-    expect(de).toMatch(/<meta property="og:image" content="https:\/\/www\.watched\.earth\/api\/og\?kind=summary&#38;[^"]*&#38;l=de">/)
+    expect(de).toMatch(/<meta property="og:image" content="https:\/\/www\.novus\.earth\/api\/og\?kind=summary&#38;[^"]*&#38;l=de">/)
     expect(de).toMatch(/<link rel="canonical" href="[^"]*&#38;l=de">/)
     expect(de).not.toMatch(/url=\/\?[^"]*l=de/)
-    const ar = await (await handle(new Request(`https://www.watched.earth/api/s?${Q}&l=ar`, UA))).text()
+    const ar = await (await handle(new Request(`https://www.novus.earth/api/s?${Q}&l=ar`, UA))).text()
     expect(ar).toContain('<html lang="ar" dir="rtl">')
     // English, and a language we don't speak: the page as it always was.
-    const en = await (await handle(new Request(`https://www.watched.earth/api/s?${Q}`, UA))).text()
-    expect(await (await handle(new Request(`https://www.watched.earth/api/s?${Q}&l=xx`, UA))).text()).toBe(en)
+    const en = await (await handle(new Request(`https://www.novus.earth/api/s?${Q}`, UA))).text()
+    expect(await (await handle(new Request(`https://www.novus.earth/api/s?${Q}&l=xx`, UA))).text()).toBe(en)
     expect(en).toContain('<html lang="en">')
     expect(en).not.toMatch(/(\?|&#38;)l=/)
   })
 
   it('renders the default card for a language without a baked one, and keeps the baked PNG for English', async () => {
     const handle = await sharePage()
-    const de = await (await handle(new Request('https://www.watched.earth/api/s?id=bad!&l=de', UA))).text()
-    expect(de).toMatch(/<meta property="og:image" content="https:\/\/www\.watched\.earth\/api\/og\?v=\d+&#38;l=de">/)
-    const en = await (await handle(new Request('https://www.watched.earth/api/s?id=bad!', UA))).text()
-    expect(en).toContain('<meta property="og:image" content="https://www.watched.earth/og-default.png">')
+    const de = await (await handle(new Request('https://www.novus.earth/api/s?id=bad!&l=de', UA))).text()
+    expect(de).toMatch(/<meta property="og:image" content="https:\/\/www\.novus\.earth\/api\/og\?v=\d+&#38;l=de">/)
+    const en = await (await handle(new Request('https://www.novus.earth/api/s?id=bad!', UA))).text()
+    expect(en).toContain('<meta property="og:image" content="https://www.novus.earth/og-default.png">')
     expect(en).toContain('<p>Opening <a href="/">Novus</a></p>')
   })
 })
@@ -229,8 +229,8 @@ describe('a satellite with no name', () => {
 
   it('is said by each English sentence exactly as before', async () => {
     const s = await copy()
-    expect(s.headline(nameless)).toBe('A satellite watched Waterloo.')
-    expect(s.description(nameless)).toBe('A satellite crossed 786 km above Waterloo, moving south. What watched you this week?')
+    expect(s.headline(nameless)).toBe('A satellite observed Waterloo.')
+    expect(s.description(nameless)).toBe('A satellite crossed 786 km above Waterloo, moving south. What is orbiting overhead?')
     expect(s.description({ ...nameless, verdict: 'could' })).toMatch(/^A satellite passed within view of Waterloo, moving south\. /)
     // A week whose picture has no satellite name reads as a link that carried "A satellite" did.
     const week = { placeLabel: 'Waterloo', satellites: 7, counts: { imaged: 1, likely: 0, could: 0, overhead: 0 } }
@@ -238,9 +238,9 @@ describe('a satellite with no name', () => {
     for (const look of ['closest', 'lastClear', 'radar'] as const) {
       expect(s.summaryDescription({ ...week, best: { ...best, look } })).toBe(s.summaryDescription({ ...week, best: { ...best, look, satName: 'A satellite' } }))
     }
-    expect(s.summaryDescription({ ...week, best })).toBe('1 image was made public. The closest look is from A satellite. What watched you this week?')
-    expect(s.summaryAlt({ ...week, best })).toBe('7 satellites watched Waterloo this week. The share card, with the week’s closest photo, from A satellite.')
-    expect(s.summaryAlt(week)).toBe('7 satellites watched Waterloo this week. The share card.')
+    expect(s.summaryDescription({ ...week, best })).toBe('1 image was made public. The closest look is from A satellite. What is orbiting overhead?')
+    expect(s.summaryAlt({ ...week, best })).toBe('7 satellites observed Waterloo this week. The share card, with the week’s closest photo, from A satellite.')
+    expect(s.summaryAlt(week)).toBe('7 satellites observed Waterloo this week. The share card.')
   })
 
   it('reaches the card with no name: the headline says it in its words, the callout prints the label', async () => {
@@ -248,7 +248,7 @@ describe('a satellite with no name', () => {
     const input = s.cardInputFromShare(nameless, '')
     expect(input.satName).toBeUndefined()
     const spec = buildCardSpec(input)
-    expect(spec.lead).toBe('A satellite watched')
+    expect(spec.lead).toBe('A satellite observed')
     expect(spec.plate.kind === 'plan' && spec.plate.chips.some((c) => c.segs[0].text === enCard.aSatellite)).toBe(true)
   })
 })

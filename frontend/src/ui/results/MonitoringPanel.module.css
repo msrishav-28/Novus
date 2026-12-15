@@ -452,6 +452,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.edgeProbe { display: inline-flex; align-items: center; gap: 5px; }
+.edgeProbe select { appearance: none; border: 1px solid var(--line-strong); border-radius: 0; background: var(--ink-1); color: var(--bone-2); padding: 2px 4px; font: inherit; text-transform: uppercase; }
+.edgeReady { color: var(--signal); }
+
 .impactLimit {
   margin: 0;
   font-size: var(--fs-label);

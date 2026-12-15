@@ -4,7 +4,7 @@
  *
  * Why it reads like an instrument: the callouts and readouts are mono labels on the scene, set in capitals by CSS
  * (DESIGN §3), so a translation can be written in its own case. The English keeps the capitals the page has always had
- * in its DOM ("IMAGED"), which look the same. Units are the exception: written lowercase ("km", "m") and kept so in the
+ * in its DOM ("OBSERVED"), which look the same. Units are the exception: written lowercase ("km", "m") and kept so in the
  * capitals (api/_lib/i18n/units.ts), in every language. Readouts that are written every frame (the countdown's value,
  * the altitude) read these messages at write time, so a language switch repaints them on the next frame.
  *
@@ -35,12 +35,12 @@ export default ns('globe', {
   calloutMetaCompact: (altitude: Part): Rich => ['· ', altitude, ' km'],
   /**
    * When the picture was taken, at the place. `clock` is the 24 h time there ("11:21:13"), `zone` its abbreviation
-   * ("EST", "CET", "UTC+9", or "UTC" before the zone is known): both international, insert them as they are. "IMAGED"
-   * is the instrument's verb (the prose elsewhere says "watched").
+   * ("EST", "CET", "UTC+9", or "UTC" before the zone is known): both international, insert them as they are. "OBSERVED"
+   * is the instrument's verb (the prose elsewhere says "observed").
    */
-  imaged: (clock: string, zone: string) => `IMAGED ${clock} ${zone}`,
+  imaged: (clock: string, zone: string) => `OBSERVED ${clock} ${zone}`,
   /** The same for a geostationary scan, whose time is known to about a minute: "≈" means "about"; `clock` has no seconds ("11:21"). */
-  imagedAbout: (clock: string, zone: string) => `IMAGED ≈ ${clock} ${zone}`,
+  imagedAbout: (clock: string, zone: string) => `OBSERVED ≈ ${clock} ${zone}`,
 
   // ── The capture line under the place's coordinates, at the moment of the picture (signal colour, one nowrap line) ──
 

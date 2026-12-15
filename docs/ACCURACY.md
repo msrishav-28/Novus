@@ -14,7 +14,7 @@ flowchart TD
   Pass["Satellite Capture or Scan Discovered"] --> HasArchive{"Public Archive Match (Sentinel, Landsat, VIIRS, GOES, Himawari, Meteosat)?"}
   HasArchive -->|Yes| Imaged["Imaged — Real Image Verified"]
   HasArchive -->|No| IsFixed{"Fixed Swath Optical or Polar Weather?"}
-  IsFixed -->|Yes, Daylight Over Land| Likely["Likely Watched — Swath Covered AOI"]
+  IsFixed -->|Yes, Daylight Over Land| Likely["Likely observed — Swath Covered AOI"]
   IsFixed -->|No| IsSteerable{"Commercial Taskable or Radar (Unmatched)?"}
   IsSteerable -->|Yes| Could["Could Have Pointed Here"]
   IsSteerable -->|No| Overhead["Passed Overhead — Crewed or Over Ocean"]
@@ -22,10 +22,10 @@ flowchart TD
 
 | Label | Meaning & Rule |
 | :--- | :--- |
-| ◆ **Imaged (Watched)** | A verified public scene matches the window (Sentinel-2, Landsat 8/9, Sentinel-1 SAR, daily weather mosaic, or live geostationary scan). |
-| ◇ **Likely Watched** | A fixed nadir-pointing camera's swath covered the AOI in daylight, though no scene is indexed in the public archive yet. |
+| ◆ **Observed** | A verified public scene matches the window (Sentinel-2, Landsat 8/9, Sentinel-1 SAR, daily weather mosaic, or live geostationary scan). |
+| ◇ **Likely observed** | A fixed nadir-pointing camera's swath covered the AOI in daylight, though no scene is indexed in the public archive yet. |
 | □ **Could Have Pointed Here** | A taskable commercial optical sensor (daylight) or unmatched radar satellite passed within off-nadir range; operators do not disclose private tasking. |
-| ✛ **Passed Overhead** | Station crewed orbits (ISS, Tiangong) or unscheduled passes overhead. |
+| + **Passed Overhead** | Station crewed orbits (ISS, Tiangong) or unscheduled passes overhead. |
 
 ## Optical Cloud Gate, Trust Tier & SAR Priority
 

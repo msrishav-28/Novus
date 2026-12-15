@@ -199,28 +199,28 @@ const ar: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   // A lone label (chips, the plan plate's callout); sentences say «قمر صناعي» themselves.
   aSatellite: 'قمر صناعي',
-  // A question replaces the English imperative "See what watched you".
-  invite: 'ما الذي رصدك؟',
+  // An imperative replaces the English question: track any place on Earth.
+  invite: 'تتبع أي مكان على الأرض',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // "There is something / that watched *you* / this week." (ar.md §3.1): the accent is «أنت», never vocalised.
-  hero: [['ثمّة شيء'], ['رصدك ', accent('أنت')], ['هذا الأسبوع.']] as Rich[],
+  // "Something / is orbiting above you / this week." (ar.md §3.1): the accent is «فوقك», never vocalised.
+  hero: [['ثمّة شيء'], ['يدور ', accent('فوقك')], ['هذا الأسبوع.']] as Rich[],
   enterAnyPlace: 'أي مكان على الأرض',
   defaultPlace: 'نخلة جميرا',
   defaultAlt:
-    `صورة حقيقية من القمر الصناعي${nb}Sentinel-2 لنخلة جميرا في دبي، بجانب العبارة: ثمّة شيء رصدك أنت هذا الأسبوع. أي مكان على الأرض.`,
+    `صورة حقيقية من القمر الصناعي${nb}Sentinel-2 لنخلة جميرا في دبي، بجانب العبارة: ثمّة شيء يدور فوقك هذا الأسبوع. أي مكان على الأرض.`,
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'ثمّة شيء رصدك أنت هذا الأسبوع.',
+    title: 'ثمّة شيء يدور فوقك هذا الأسبوع.',
     // The sub line (ar.md §3.2): «نريك» replaces the English imperatives with the product's "we".
     description: `أي مكان على الأرض، نريك كل قمر صناعي مرّ فوقه خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها.`,
     // «الذي» is the subject and comes first, so the place can only be the object.
-    placeTitle: (place: string) => `ما الذي رصد ${place} هذا الأسبوع`,
+    placeTitle: (place: string) => `ما الذي يدور فوق ${place} هذا الأسبوع`,
     placeDescription: (place: string) =>
-      `كل قمر صناعي مرّ فوق ${place} خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها. ما الذي رصدك هذا الأسبوع؟`,
+      `كل قمر صناعي مرّ فوق ${place} خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها. ما الذي يدور فوقك هذا الأسبوع؟`,
     opening: ['جارٍ فتح ', accent('Novus')] as Rich,
   },
   // Imaged, likely and overhead all «مرّ … فوق» (never «عبر» or «حلّق», ar.md §3.4); the altitude, the moment and the
@@ -241,7 +241,7 @@ const ar: CardMessages = {
     lastClear: (sat: SatName) => `أحدث نظرة صافية من ${theSat(sat)}.`,
     first: (sat: SatName) => `أول صورة من ${theSat(sat)}.`,
   },
-  question: 'ما الذي رصدك هذا الأسبوع؟',
+  question: 'ما الذي يدور فوقك هذا الأسبوع؟',
   cardAlt: {
     withPhoto: (sat: SatName) => `بطاقة المشاركة، مع أقرب صورة هذا الأسبوع، من ${theSat(sat)}.`,
     plain: 'بطاقة المشاركة.',

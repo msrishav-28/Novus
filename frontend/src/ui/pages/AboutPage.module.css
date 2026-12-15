@@ -252,7 +252,18 @@
 }
 .supportMark {
   flex: none;
-  color: var(--bone-3-mark);
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+.supportLogo {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
 }
 
 /* ── sections ─────────────────────────────────────────────────── */

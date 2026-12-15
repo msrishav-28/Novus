@@ -57,8 +57,8 @@ export default ns('engine', {
   /**
    * Footnotes under the results' summary, about data that is missing or less exact than usual. Small mono text in a
    * dim colour, numbered, each a sentence or two that wraps. Plain and specific: say what failed and what that means
-   * for the numbers above. "Watched" and "likely" quote the results' verdict words (a pass that "counts as watched",
-   * passes "shown as likely": the "Likely watched" verdict): use the same words the results use for those verdicts.
+   * for the numbers above. "Observed" and "likely" quote the results' verdict words (a pass that "counts as observed",
+   * passes "shown as likely": the "Likely observed" verdict): use the same words the results use for those verdicts.
    * A "pass" is one satellite's overflight of the searched place; "orbital elements" are the published numbers an
    * orbit is computed from.
    */
@@ -91,12 +91,12 @@ export default ns('engine', {
      */
     gibsUnconfirmed: ({ n }: { n: number }) =>
       en.plural(n, {
-        one: 'NASA GIBS was slow to confirm one VIIRS image; VIIRS images the whole globe every day, so that pass counts as watched.',
-        other: `NASA GIBS was slow to confirm ${en.int(n)} VIIRS images; VIIRS images the whole globe every day, so those passes count as watched.`,
+        one: 'NASA GIBS was slow to confirm one VIIRS image; VIIRS images the whole globe every day, so that pass counts as observed.',
+        other: `NASA GIBS was slow to confirm ${en.int(n)} VIIRS images; VIIRS images the whole globe every day, so those passes count as observed.`,
       }),
     /** NASA GIBS did not answer in time and none of the week's weather-satellite pictures could be checked */
     gibsSlowAll: 'NASA GIBS did not answer in time, so weather-satellite images are not shown.',
-    /** …some of them (`missing` of `total`; `missing` can be 1): those passes keep the "Likely watched" verdict */
+    /** …some of them (`missing` of `total`; `missing` can be 1): those passes keep the "Likely observed" verdict */
     gibsSlowSome: ({ missing, total }: { missing: number; total: number }) =>
       `NASA GIBS did not return ${en.int(missing)} of ${en.int(total)} weather-satellite images in time; those passes are shown as likely.`,
     /** NASA GIBS could not be reached at all */

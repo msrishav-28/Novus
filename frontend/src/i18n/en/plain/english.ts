@@ -9,7 +9,7 @@
  */
 import { accent, type Part } from '@shared/i18n/parts'
 
-/** Water bodies and deserts take an article in English prose: "it could have watched the Pacific Ocean". */
+/** Water bodies and deserts take an article in English prose: "it could have observed the Pacific Ocean". */
 const NEEDS_ARTICLE = /(Ocean|Sea|Gulf|Bay|Strait|Desert)$/
 const takesArticle = (label: string) => NEEDS_ARTICLE.test(label) && !/^the\s/i.test(label)
 

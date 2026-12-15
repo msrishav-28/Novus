@@ -31,13 +31,13 @@ const count = (parts: Rich, test: (p: Rich[number]) => boolean) => parts.filter(
 describe('results copy (English baseline)', () => {
   const m = enResults
   it('writes the headline whole, with its one strong count and one serif place', () => {
-    expect(plain(m.headline.watched(1, 'Waterloo', { lastDays: 7 }))).toBe('In the last 7 days, 1 satellite watched Waterloo.')
+    expect(plain(m.headline.watched(1, 'Waterloo', { lastDays: 7 }))).toBe('In the last 7 days, 1 satellite observed Waterloo.')
     const older = { fromMs: Date.UTC(2026, 9, 29, 12), toMs: Date.UTC(2026, 10, 5, 12), timeZone: 'UTC' }
-    expect(plain(m.headline.watched(1715, 'Pacific Ocean', older))).toBe('Between 29 Oct and 5 Nov, 1,715 satellites watched the Pacific Ocean.')
+    expect(plain(m.headline.watched(1715, 'Pacific Ocean', older))).toBe('Between 29 Oct and 5 Nov, 1,715 satellites observed the Pacific Ocean.')
     // The days are written at the place's zone: 03:00 UTC on 30 Oct is still 29 Oct in Toronto.
     const toronto = { fromMs: Date.UTC(2026, 9, 30, 3), toMs: Date.UTC(2026, 10, 6, 3), timeZone: 'America/Toronto' }
-    expect(plain(m.headline.watched(2, 'Waterloo', toronto))).toBe('Between 29 Oct and 5 Nov, 2 satellites watched Waterloo.')
-    expect(plain(m.headline.none('Sahara Desert', true))).toBe('No satellite we track watched the Sahara Desert that week.')
+    expect(plain(m.headline.watched(2, 'Waterloo', toronto))).toBe('Between 29 Oct and 5 Nov, 2 satellites observed Waterloo.')
+    expect(plain(m.headline.none('Sahara Desert', true))).toBe('No satellite we track observed the Sahara Desert that week.')
     const parts = m.headline.watched(256, 'Waterloo', { lastDays: 7 })
     expect(count(parts, isStrong)).toBe(1)
     expect(parts.filter((p) => typeof p === 'object' && 'accent' in p)).toEqual([{ accent: ['Waterloo'] }])
@@ -81,10 +81,10 @@ describe('results copy (English baseline)', () => {
     const window = m.computing.window(7, { ms: Date.UTC(2026, 10, 1, 5, 47), time: '05:47' }, { ms: Date.UTC(2026, 10, 8, 5, 47), time: '05:47' })
     expect(plain(window)).toBe('7-day window · 1 Nov 05:47 → 8 Nov 05:47 UTC')
     expect(without(window)).toBe('1 Nov 05:47 → 8 Nov 05:47 UTC')
-    expect(plain(m.computing.sharedCaption(undefined, 'Waterloo'))).toBe('Shared with you · A satellite watched Waterloo')
+    expect(plain(m.computing.sharedCaption(undefined, 'Waterloo'))).toBe('Shared with you · A satellite observed Waterloo')
     // 16:14 UTC on 1 Nov is 11:14 in Toronto, the same day: the day is the place's, the clock arrives written.
     const when = { ms: Date.UTC(2026, 10, 1, 16, 14), timeZone: 'America/Toronto', time: '11:14' }
-    expect(plain(m.computing.sharedCaption('Sentinel-2C', 'Waterloo', when))).toBe('Shared with you · Sentinel-2C watched Waterloo · Sun 1 Nov, 11:14')
+    expect(plain(m.computing.sharedCaption('Sentinel-2C', 'Waterloo', when))).toBe('Shared with you · Sentinel-2C observed Waterloo · Sun 1 Nov, 11:14')
   })
 
   it("writes a pass's day from its instant, beside the clock it is given", () => {
@@ -99,8 +99,8 @@ describe('results copy (English baseline)', () => {
   it("names the verdicts in the timeline's summary with the verdicts' own words", () => {
     const counts = { imaged: 12, likely: 3, could: 1565, overhead: 40 }
     const titles = { imaged: enVerdicts.imaged.title, likely: enVerdicts.likely.title, could: enVerdicts.could.title, overhead: enVerdicts.overhead.title }
-    expect(m.timeline.summary(7, counts, titles)).toBe('Timeline, 7 days: 12 watched, 3 likely watched, 1,565 could have pointed here, 40 passed overhead.')
-    expect(m.timeline.summary(7, counts, { ...titles, imaged: 'Seen' })).toMatch(/^Timeline, 7 days: 12 seen, 3 likely watched/)
+    expect(m.timeline.summary(7, counts, titles)).toBe('Timeline, 7 days: 12 observed, 3 likely observed, 1,565 could have pointed here, 40 passed overhead.')
+    expect(m.timeline.summary(7, counts, { ...titles, imaged: 'Seen' })).toMatch(/^Timeline, 7 days: 12 seen, 3 likely observed/)
   })
 
   it('says a pass in whole sentences, the place bare in the slot', () => {
@@ -137,7 +137,7 @@ describe('a language switch rewords, and rebuilds nothing', () => {
     expect(productLabel({ collection: 'sentinel-2-l2a', provider: 'planetary-computer', gsdM: 10 })).toBe('Sentinel-2 L2A · 10 Meter')
     setBundleForTests('en', null)
     expect(model.times(p)).toEqual(english)
-    expect(VERDICT_META.imaged.title).toBe('Watched')
+    expect(VERDICT_META.imaged.title).toBe('Observed')
   })
 })
 

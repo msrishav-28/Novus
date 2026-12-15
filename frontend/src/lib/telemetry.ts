@@ -73,8 +73,8 @@ export interface TelemetryEnv {
 // ── Opt-outs ────────────────────────────────────────────────────────────────────────────────
 
 /** Only the production site counts: previews and local builds never write into the stats. */
-export const PRODUCTION_HOSTS: readonly string[] = ['www.watched.earth', 'watched.earth']
-export const OPT_OUT_KEY = 'watched.noanalytics'
+export const PRODUCTION_HOSTS: readonly string[] = ['www.novus.earth', 'novus.earth']
+export const OPT_OUT_KEY = 'novus.noanalytics'
 export const OPT_OUT_RE = /[?&]noanalytics=1(?:&|$)/
 
 /**
@@ -233,7 +233,7 @@ function clip(s: string, max: number): string {
 
 // ── Session ─────────────────────────────────────────────────────────────────────────────────
 
-const SID_KEY = 'watched.sid'
+const SID_KEY = 'novus.sid'
 let sid: string | undefined
 
 function randomId(): string {

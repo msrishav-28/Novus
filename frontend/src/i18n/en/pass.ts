@@ -113,7 +113,7 @@ export default ns('pass', {
     infrared: 'It was dark here, so this is infrared: cloud tops by temperature, colder is lighter.',
   },
 
-  // ── a pass with a picture ("Watched") ─────────────────────────────────────────────────────
+  // ── a pass with a picture ("Observed") ────────────────────────────────────────────────────
   /** What crossed, how high, where from the place, when, and how it moved (`speedKmS` its ground speed) */
   crossed: (o: { sat: string; altKm: number; offset?: Offset; time: string; zone: string; heading: Compass8; speedKmS: number }): Rich => [
     `${o.sat} crossed `,
@@ -145,7 +145,7 @@ export default ns('pass', {
   /** The archive's own cloud estimate for the whole scene (not just the place) */
   cloudCover: (pct: number): Rich => ['Cloud cover across the scene: ', num(en.int(pct), '%'), '.'],
 
-  // ── "Likely watched": a camera that is always on crossed, no picture published ─────────────
+  // ── "Likely observed": a camera that is always on crossed, no picture published ───────────
   likely: {
     /** What crossed, how high, where from the place and when; `swathKm` the width it records (absent when unknown) */
     crossed: (o: { sat: string; altKm: number; offset?: Offset; time: string; zone: string; swathKm?: number }): Rich => [
@@ -198,7 +198,7 @@ export default ns('pass', {
     /** A steerable camera. `deg`: how far off straight down it would have had to point, absent when it passed straight over */
     camera: (o: { place: string; deg?: number }): Rich => [
       ...(o.deg === undefined ? ['Looking straight down, '] : ['Pointing ', num(en.dec(o.deg, 1), '°'), ' off straight down, ']),
-      `it could have watched ${placeInProse(o.place)}. We can’t know whether it did.`,
+      `it could have observed ${placeInProse(o.place)}. We can’t know whether it did.`,
     ],
   },
 

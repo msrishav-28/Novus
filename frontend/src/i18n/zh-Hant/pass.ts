@@ -85,7 +85,7 @@ const pass: typeof en = {
     infrared: '當時這裡天黑，所以這是紅外線影像：以溫度呈現雲頂，越冷越亮。',
   },
 
-  // ── a pass with a picture ("Watched") ────────────────────────────────────────────────────
+  // ── a pass with a picture ("Novus") ────────────────────────────────────────────────────
   /** "Sentinel-2C 於 16:14:21 UTC 從正上方 786 km 高空飛過，以 7.46 km/s 向南移動。" */
   crossed: (o: { sat: string; altKm: number; offset?: Offset; time: string; zone: string; heading: Compass8; speedKmS: number }): Rich => [
     subject(o.sat, '於 '),

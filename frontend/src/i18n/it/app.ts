@@ -12,7 +12,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Watched · Qualcosa ti ha osservato questa settimana',
+  documentTitle: 'Novus · Qualcosa ti ha osservato questa settimana',
 
   notice: {
     label: 'Anomalia',

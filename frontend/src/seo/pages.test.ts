@@ -4,12 +4,12 @@ import { parsePagePlace } from '@shared/seo/placePage'
 import { HEAD_CLOSE, HEAD_OPEN, coordinates, directoryPage, headTags, homeFallback, homeMeta, homePage, placeDescription, placeMeta, placePage, robotsTxt, sitemapXml, toPagePlace, withHead, withRoot } from './pages'
 import type { SeoPlace } from './places'
 
-const ORIGIN = 'https://www.watched.earth'
+const ORIGIN = 'https://www.novus.earth'
 const PARIS: SeoPlace = { slug: 'paris', label: 'Paris', sublabel: 'Île-de-France, France', lat: 48.853, lon: 2.349, cc: 'fr', kind: 'city', p: 127 }
 const EIFFEL: SeoPlace = { slug: 'eiffel-tower', label: 'Eiffel Tower', sublabel: 'Paris, France', lat: 48.8584, lon: 2.2945, cc: 'fr', kind: 'landmark', p: 0 }
 const LONDON: SeoPlace = { slug: 'london', label: 'London', sublabel: 'England, United Kingdom', lat: 51.509, lon: -0.126, cc: 'gb', kind: 'city', p: 139 }
 const LONDON_ON: SeoPlace = { slug: 'london-ontario', label: 'London', sublabel: 'Ontario, Canada', lat: 42.983, lon: -81.233, cc: 'ca', kind: 'city', p: 113 }
-const SOCIAL = { title: 'What watched Paris this week', description: 'Every satellite…', image: `${ORIGIN}/api/og?kind=place&place=Paris&lat=48.85&lon=2.35&v=5`, imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai' }
+const SOCIAL = { title: 'Earth, observed live from orbit.', description: 'Every satellite…', image: `${ORIGIN}/api/og?kind=place&place=Paris&lat=48.85&lon=2.35&v=5`, imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai' }
 const TEMPLATE = indexHtml.replaceAll('__SITE_ORIGIN__', ORIGIN)
 
 /** What is between the head markers. */
@@ -35,7 +35,7 @@ describe('a place page', () => {
     expect(head).toContain(`<meta name="description" content="${placeDescription(PARIS)}" />`)
     expect(head).toContain(`<link rel="canonical" href="${ORIGIN}/place/paris" />`)
     expect(head).toContain(`<meta property="og:url" content="${ORIGIN}/place/paris" />`)
-    expect(head).toContain('<meta property="og:title" content="What watched Paris this week" />')
+    expect(head).toContain('<meta property="og:title" content="Earth, observed live from orbit." />')
     expect(head).toContain('<meta property="og:image:type" content="image/jpeg" />')
     // The card is the default one: its description says what it shows, not the place's name.
     expect(head).toContain('<meta property="og:image:alt" content="A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai" />')
@@ -96,7 +96,7 @@ describe('the landing', () => {
     expect(html).not.toContain('id="place-page"')
     const text = homeFallback([PARIS, EIFFEL])
     expect(html).toContain(text)
-    expect(text).toContain('<h1>Something watched you this week.</h1>')
+    expect(text).toContain('<h1>Earth, observed live from orbit.</h1>')
     expect(text).toContain('<a href="/place/paris">Paris</a>')
     expect(text).toContain('<a href="/place">Every place with a page</a>')
   })

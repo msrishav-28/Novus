@@ -95,10 +95,10 @@ export default ns('share', {
      * when known: English writes it in whole metres, or whole km from 1000 m ("10 m per pixel", "2 km per pixel").
      */
     imaged: (sat: string, place: string, altitudeKm: number, w: PostWhen, pixelM?: number) =>
-      `${sat} watched ${place} from ${km(altitudeKm)} up on ${when(w)}. ${pixelM !== undefined ? `${pixel(pixelM)} per pixel; this` : 'This'} is the actual image.`,
+      `${sat} observed ${place} from ${km(altitudeKm)} up on ${when(w)}. ${pixelM !== undefined ? `${pixel(pixelM)} per pixel; this` : 'This'} is the actual image.`,
     /** It took the picture, but clouds hid the place: `cloud` is the card's own sentence for it ("It saw only cloud.") */
     clouded: (sat: string, place: string, altitudeKm: number, w: PostWhen, cloud: string) =>
-      `${sat} watched ${place} from ${km(altitudeKm)} up on ${when(w)}. ${cloud}`,
+      `${sat} observed ${place} from ${km(altitudeKm)} up on ${when(w)}. ${cloud}`,
     /** The place was inside its camera's swath (no public picture yet) */
     likely: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${sat} swept over ${place} from ${km(altitudeKm)} up on ${when(w)}. Its camera's swath covered the spot.`,
@@ -108,9 +108,9 @@ export default ns('share', {
     /** It passed over (no camera pointed here) */
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} passed ${km(altitudeKm)} over ${place} on ${when(w)}.`,
   },
-  /** The invitation after a satellite took a picture (or a week a satellite watched): its own paragraph, dropped first when the post runs long */
-  hookWatched: 'Something watched you this week too.',
-  /** …after any other pass (or a week nothing watched) */
+  /** The invitation after a satellite took a picture (or a week a satellite observed): its own paragraph, dropped first when the post runs long */
+  hookWatched: 'Track orbital observability for your location.',
+  /** …after any other pass (or a week with no observations) */
   hookPassed: 'What passed over you this week?',
   /** The post's last line, the creator's credit: `handle` is an X handle (never translated). Usually kept as is */
   credit: (handle: string) => `via ${handle}`,

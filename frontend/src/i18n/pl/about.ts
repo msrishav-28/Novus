@@ -147,7 +147,7 @@ const about: typeof en = {
   },
 
   credits: {
-    madeBy: { who: 'Autor', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' na X'] },
+    madeBy: { who: 'Autor', text: (handle: string): AboutPart[] => ['', link(handle), ' na X'] },
     support: { who: 'Wsparcie', text: [link('Pomóż utrzymać Novus za darmo :)')] as AboutPart[] },
     gibs: 'Obrazy z\u00a0usługi NASA GIBS, części systemu EOSDIS. GOES via NOAA i\u00a0CIRA, Himawari via JMA.',
     archives: {

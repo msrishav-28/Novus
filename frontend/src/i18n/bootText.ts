@@ -30,16 +30,16 @@ import hu from './hu/boot.ts'
 import th from './th/boot.ts'
 
 export interface BootText {
-  /** aria-label of the loading screen: "Loading Watched" */
+  /** aria-label of the loading screen: "Loading Novus" */
   loading: string
   /** the line that appears after 6 s: "Slow connection, still loading" */
   slow: string
-  /** the landing's tab title: the brand, then the hero line ("Watched · Etwas hat dich diese Woche beobachtet") */
+  /** the landing's tab title: the brand, then the hero line ("Novus · Etwas hat dich diese Woche beobachtet") */
   title: string
 }
 
 export const BOOT_TEXT: Partial<Record<Locale, BootText>> = {
-  en: { loading: 'Loading Watched', slow: 'Slow connection, still loading', title: 'Watched · See every satellite that passed over you this week' },
+  en: { loading: 'Loading Novus', slow: 'Slow connection, still loading', title: 'Novus · Track any place on Earth' },
   es,
   fr,
   de,

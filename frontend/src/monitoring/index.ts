@@ -19,7 +19,9 @@ export {
   aqiCategoryFor,
   aqiQueryUrl,
   fetchAiBrief,
+  fetchAnalyzeEdge,
   fetchEnvironmentalConditions,
+  fetchGeeTileOverlay,
   floodQueryUrl,
   missingWeatherFields,
   OPEN_METEO_AQI,
@@ -30,6 +32,9 @@ export {
   parseWeatherResponse,
   weatherQueryUrl,
   type EnvironmentalConditions,
+  type GeeLayer,
+  type GeeTileOverlay,
+  type AnalyzeEdgeReport,
   type FirmsConditions,
 } from './weatherAndAir'
 export {

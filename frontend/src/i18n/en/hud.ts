@@ -5,7 +5,7 @@
  * Every corner line is mono, uppercased by CSS (which follows `lang`), one nowrap line inside a corner capped at half
  * the screen: on a 375 px phone "How this works" (top left) and the sun or scene line (top right) already nearly touch,
  * so keep those about as long as the English. Some English below is stored in capitals ("SUN", "OBJECTS", "MIN") for
- * history; a translation can use sentence case. What stays as it is in every language: the brand ("Watched"),
+ * history; a translation can use sentence case. What stays as it is in every language: the brand ("Novus"),
  * coordinates ("16.6°S 007.1°E"), clocks, "UTC", ISO stamps.
  */
 import { fmt } from '@shared/i18n/format'

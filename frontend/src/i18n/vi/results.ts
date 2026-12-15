@@ -336,7 +336,7 @@ const results: typeof en = {
     sub: 'Nơi này, qua từng năm',
   },
   colophon: {
-    ask: 'Hãy giúp Watched luôn miễn phí :)',
+    ask: 'Hãy giúp Novus luôn miễn phí :)',
     via: 'Một chút tiền tip, qua Buy Me a Coffee',
   },
 }

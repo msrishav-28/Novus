@@ -38,9 +38,9 @@ export interface HeadMeta {
 
 /** The landing's link preview, as it has always read (docs/DESIGN.md §7). */
 const HOME_SOCIAL = {
-  title: 'Something watched you this week.',
-  description: 'Enter any place on Earth. See every satellite that passed over it this week, live hazard intelligence, and the actual pictures they took.',
-  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Something watched you this week. Enter any place on Earth.',
+  title: 'Earth, observed live from orbit.',
+  description: 'Enter any place on Earth. See every satellite that passed over it this week, public satellite imagery, and multi-hazard environmental telemetry.',
+  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Earth, observed live from orbit. Enter any place on Earth.',
 }
 
 const siteNode = (origin: string) => ({ '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: 'Novus', description: HOME_DESCRIPTION, inLanguage: 'en' })
@@ -166,8 +166,8 @@ const linkList = (places: readonly SeoPlace[]) => `<ul class="doc-links">${place
 
 /** The four labels, in the About page's words (src/ui/results/lib/meta.ts names them). */
 const LABELS: readonly [string, string][] = [
-  ['Watched', 'A real image of this place from this pass is in a public archive.'],
-  ['Likely watched', 'A camera that is always on (Sentinel-2, Landsat, polar weather) covered the place, but no image of it was published.'],
+  ['Novus', 'A real image of this place from this pass is in a public archive.'],
+  ['Likely observed', 'A camera that is always on (Sentinel-2, Landsat, polar weather) covered the place, but no image of it was published.'],
   ['Could have pointed here', 'A steerable or commercial camera was in range. Its operator does not say whether it looked.'],
   ['Passed overhead', 'It crossed the sky here with no camera known to be recording: the ISS, Tiangong.'],
 ]
@@ -185,8 +185,8 @@ export function coordinates(lat: number, lon: number): string {
 export function homeFallback(featured: readonly SeoPlace[]): string {
   return `<main class="doc"><div class="doc-col">
 <noscript><p class="doc-note">Novus computes satellite passes in your browser, so it needs JavaScript. This page says what it does.</p></noscript>
-<h1>Something watched you this week.</h1>
-<p>Enter any place on Earth. Novus shows every satellite that passed over it in the last 7 days, live environmental hazards, and the actual pictures they took. Free, no sign-up. The orbit maths runs in your browser.</p>
+<h1>Earth, observed live from orbit.</h1>
+<p>Enter any place on Earth. Novus shows satellites that passed over it, public imagery from orbit, and live environmental and hazard telemetry. Free, no sign-up. The orbit maths runs in your browser.</p>
 <h2>What it does</h2>
 <ul>
 <li>Finds the passes. Your browser replays the week’s orbits for about 400 imaging, weather, radar and crewed satellites and notes every time one could see your spot.</li>
@@ -259,8 +259,8 @@ export interface Directory {
   countryName: (cc: string) => string
 }
 
-export const DIRECTORY_TITLE = 'Places · Watched'
-export const DIRECTORY_DESCRIPTION = 'Cities and landmarks with a page on Watched: every satellite that passed over each one in the last 7 days, and the actual pictures they took.'
+export const DIRECTORY_TITLE = 'Places · Novus'
+export const DIRECTORY_DESCRIPTION = 'Cities and landmarks with a page on Novus: every satellite that passed over each one in the last 7 days, and the actual pictures they took.'
 
 export function directoryPage(d: Directory): string {
   const url = `${d.origin}${PLACE_PREFIX}`
@@ -293,7 +293,7 @@ export function directoryPage(d: Directory): string {
     <link rel="canonical" href="${esc(url)}" />
     <meta name="robots" content="max-image-preview:large" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Watched" />
+    <meta property="og:site_name" content="Novus" />
     <meta property="og:title" content="${esc(DIRECTORY_TITLE)}" />
     <meta property="og:description" content="${esc(DIRECTORY_DESCRIPTION)}" />
     <meta property="og:url" content="${esc(url)}" />
@@ -306,9 +306,9 @@ ${d.stylesheets.map((href) => `    <link rel="stylesheet" href="${esc(href)}" />
   </head>
   <body class="doc-page">
     <main class="doc"><div class="doc-col doc-wide">
-<p class="doc-crumbs">${link('/', 'Watched')}</p>
+<p class="doc-crumbs">${link('/', 'Novus')}</p>
 <h1>Places</h1>
-<p>Each of these has a page that opens straight on it: every satellite that passed over it in the last 7 days, and the actual pictures they took. Anywhere else on Earth, ${link('/', 'search for it')} or drop a pin on the globe.</p>
+<p>Each of these has a page that opens straight on it: public satellite imagery and multi-hazard environmental telemetry from Earth observed live from orbit. Anywhere else on Earth, ${link('/', 'search for it')} or drop a pin on the globe.</p>
 ${section('Landmarks', landmarks)}
 ${sections.join('\n')}
 </div></main>

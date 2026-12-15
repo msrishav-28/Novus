@@ -76,10 +76,10 @@ describe('share card spec', () => {
     expect(picks.length).toBe(5)
     for (const pass of picks) {
       const c = report.captures.find((x) => x.id === pass.captureId)
-      const client = cardSpec(pass, report, metaFor(pass), 'America/Toronto', 'www.watched.earth', { clouded: (c?.cloudCoverPct ?? 0) >= 70 })
+      const client = cardSpec(pass, report, metaFor(pass), 'America/Toronto', 'www.novus.earth', { clouded: (c?.cloudCoverPct ?? 0) >= 70 })
       const record = shareFromRpc({ id: 'ab3d5f7h', ...storedShare(report, pass) })
       expect(record).toBeTruthy()
-      const srv = buildCardSpec(cardInputFromShare(record, 'www.watched.earth'))
+      const srv = buildCardSpec(cardInputFromShare(record, 'www.novus.earth'))
       expect(strip(srv)).toEqual(strip(client))
     }
   })
@@ -89,34 +89,34 @@ describe('share card spec', () => {
     const report = await waterlooReport({ withTracks: false })
     const meta = (n: number): SatMeta => META[n] ?? { norad: n, name: `NORAD ${n}`, category: 'other' }
     for (const r of [report, { ...report, partial: true }, { ...report, archiveFailed: true }]) {
-      const client = summaryCardSpec(r, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
-      const link = summaryLink('https://www.watched.earth', summaryFacts(r, 'Waterloo', meta))
+      const client = summaryCardSpec(r, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth')
+      const link = summaryLink('https://www.novus.earth', summaryFacts(r, 'Waterloo', meta))
       expect(link).not.toContain('43.4723')
       const sum = summaryFromParams(new URL(link).searchParams)!
       expect(sum).toBeTruthy()
       const { place: _place, ...input } = sum
       void _place
-      const srv = buildSummarySpec({ ...input, timeZone: shareTimeZone(sum), host: 'www.watched.earth' })
+      const srv = buildSummarySpec({ ...input, timeZone: shareTimeZone(sum), host: 'www.novus.earth' })
       expect(strip(srv)).toEqual(strip(client))
     }
-    const client = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
-    // R3-13: the results headline, N satellites watched / K photos made public.
-    expect(client.lead).toMatch(/^\d+ satellites watched$/)
+    const client = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.novus.earth')
+    // R3-13: the results headline, N satellites observed / K photos made public.
+    expect(client.lead).toMatch(/^\d+ satellites observed$/)
     expect(`${client.place}${client.tail}`).toBe('Waterloo this week.')
     expect(client.sub).toMatch(/^\d+ images were made public\.$/)
     expect(client.plate.kind === 'image' && client.plate.chip.segs[0].text).toMatch(/^Closest look · Sentinel-2C · 10 m$/)
     expect(client.readouts.map((r) => r.label)).toEqual(['Image', 'Likely', 'Could', 'Overhead'])
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 7, photos: 12 })).toBe(
-      '7 satellites watched Waterloo this week. 12 images were made public.\n\nSomething watched you this week too.\nvia @armaangupt0',
+      '7 satellites observed Waterloo this week. 12 images were made public.\n\nTrack orbital observability for your location.\nvia @msrishav-28',
     )
   })
 
   it('carries the credit, local time, footer and the clouded variant', async () => {
     const report = await waterlooReport({ withTracks: false })
     const s2 = report.passes.find((p) => p.captureId?.startsWith('S2C_MSIL2A_20261101'))!
-    const spec = cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.watched.earth')
+    const spec = cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.novus.earth')
     expect(spec.stamp).toBe(`${fmtLocalDay(s2.tClosest, 'America/Toronto')} 2026 · ${fmtLocalTime(s2.tClosest, 'America/Toronto')} EST`)
-    expect(spec.footLeft).toBe('See what watched you')
+    expect(spec.footLeft).toBe('Track any place on Earth')
     expect(spec.plate.kind).toBe('image')
     if (spec.plate.kind === 'image') {
       expect(spec.plate.credit.segs[0].text).toBe('Contains modified Copernicus Sentinel data 2026')
@@ -128,7 +128,7 @@ describe('share card spec', () => {
     }
     // 81 % of the scene: mostly cloud, never "only cloud" (R2SH3).
     const cloudy = report.passes.find((p) => p.captureId?.startsWith('S2B_MSIL2A_20261030'))!
-    const cs = cardSpec(cloudy, report, metaFor(cloudy), 'America/Toronto', 'www.watched.earth', { clouded: true })
+    const cs = cardSpec(cloudy, report, metaFor(cloudy), 'America/Toronto', 'www.novus.earth', { clouded: true })
     expect(cs.sub).toBe('Mostly cloud: 81% of the scene.')
     expect(cs.plate.kind === 'image' && cs.plate.clouded?.segs[0].text).toBe('Mostly cloud · 81%')
   })
@@ -136,14 +136,14 @@ describe('share card spec', () => {
   it('puts viewfinder ticks only in corners no chip holds, on the chips’ 24px inset', async () => {
     const report = await waterlooReport({ withTracks: false })
     const s2 = report.passes.find((p) => p.captureId?.startsWith('S2C_MSIL2A_20261101'))!
-    const spec = cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.watched.earth')
+    const spec = cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.novus.earth')
     const br = (cornerTickPrim(PLATE, 25, 16, '', 2, ['br']) as { d: string }).d
     const tickD = (prims: { t: string; d?: string }[]) => prims.filter((p) => p.t === 'path' && /^M\d+ \d+[VH]\d+[VH]\d+$/.test(p.d ?? '')).map((p) => p.d)
     // Source chip (top left), scale bar (top right), credit (bottom left): one tick, bottom right.
     expect(spec.plate.kind === 'image' && tickD(spec.plate.overlay)).toEqual([br])
     // The geometry plate holds the same three corners.
     const could = report.passes.find((p) => p.verdict === 'could')!
-    const plan = cardSpec(could, report, metaFor(could), 'America/Toronto', 'www.watched.earth').plate
+    const plan = cardSpec(could, report, metaFor(could), 'America/Toronto', 'www.novus.earth').plate
     expect(plan.kind === 'plan' && tickD(plan.prims)).toEqual([br])
   })
 
@@ -156,8 +156,8 @@ describe('share card spec', () => {
   it('speaks the one vocabulary and the app’s time format', () => {
     // The owner's words (latest override): "watched", never "photographed", in anything people read.
     const OWNER: Record<(typeof VERDICTS)[number], { title: string; lead: string }> = {
-      imaged: { title: 'Watched', lead: 'Sentinel-2C watched' },
-      likely: { title: 'Likely watched', lead: 'Sentinel-2C swept over' },
+      imaged: { title: 'Observed', lead: 'Sentinel-2C observed' },
+      likely: { title: 'Likely observed', lead: 'Sentinel-2C swept over' },
       could: { title: 'Could have pointed here', lead: 'Sentinel-2C passed within view of' },
       overhead: { title: 'Passed overhead', lead: 'Sentinel-2C passed over' },
     }
@@ -165,7 +165,7 @@ describe('share card spec', () => {
       const a = satHeadline(v, 'Sentinel-2C', 'Waterloo')
       const label = VERDICT_WORDS[v].title
       // Owner: the card leads with the week's N when it is known, the satellite's own sentence only without it.
-      expect(buildCardSpec({ verdict: v, satName: 'X', placeLabel: 'Y', satellites: 7, lat: 0, lon: 0, pass: {}, host: '' }).lead).toBe('7 satellites watched')
+      expect(buildCardSpec({ verdict: v, satName: 'X', placeLabel: 'Y', satellites: 7, lat: 0, lon: 0, pass: {}, host: '' }).lead).toBe('7 satellites observed')
       expect(buildCardSpec({ verdict: v, satName: 'X', placeLabel: 'Y', lat: 0, lon: 0, pass: {}, host: '' }).lead).toBe(satHeadline(v, 'X', 'Y').lead)
       expect(a.lead).toBe(OWNER[v].lead)
       expect(label).toBe(OWNER[v].title)

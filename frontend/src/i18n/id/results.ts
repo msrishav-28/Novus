@@ -316,7 +316,7 @@ const results: typeof en = {
     sub: 'Tempat ini, dari tahun ke tahun',
   },
   colophon: {
-    ask: 'Bantu Watched tetap gratis :)',
+    ask: 'Bantu Novus tetap gratis :)',
     via: 'Tip kecil, lewat Buy Me a Coffee',
   },
 }

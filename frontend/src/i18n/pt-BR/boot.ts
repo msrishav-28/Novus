@@ -3,7 +3,7 @@
  * next to the loading screen; see docs/i18n/pt-BR.md §3.1 and §3.7, and the decisions log, item M3).
  *
  * Why these forms: the loading screen's name is the status-line gerund with the brand as its object, and the brand
- * takes the article it has in every pt-BR sentence (*Carregando o Watched*, guide §4.1); it is never translated. The
+ * takes the article it has in every pt-BR sentence (*Carregando o Novus*, guide §4.1); it is never translated. The
  * slow line is one short centred mono line under the wordmark, so it is two plain clauses with a comma and no verb in
  * the first (*Conexão lenta, ainda carregando*: *conexão*, not Portugal's *ligação*, guide §1.4), uppercased by CSS
  * with its accents kept. The tab title is the hero in plain text, exactly as the app's own `app.documentTitle` sets it
@@ -15,8 +15,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Carregando o Watched'
+const loading = 'Carregando o Novus'
 const slow = 'Conexão lenta, ainda carregando'
-const title = 'Watched · Algo observou você esta semana'
+const title = 'Novus · Algo observou você esta semana'
 
 export default { loading, slow, title } satisfies BootText

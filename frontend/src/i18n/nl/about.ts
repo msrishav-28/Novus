@@ -163,7 +163,7 @@ const about: typeof en = {
    * possessive `’s` (§6). Landsat's 15 m band is named as the photo viewer names it (lightbox.panTitle).
    */
   credits: {
-    madeBy: { who: 'Gemaakt door', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' op X'] },
+    madeBy: { who: 'Gemaakt door', text: (handle: string): AboutPart[] => ['', link(handle), ' op X'] },
     support: { who: 'Steunen', text: [link('Help Novus gratis te houden :)')] as AboutPart[] },
     gibs: 'Beelden van NASA GIBS, onderdeel van EOSDIS. GOES via NOAA en CIRA, Himawari via JMA.',
     archives: {

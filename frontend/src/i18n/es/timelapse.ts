@@ -61,9 +61,9 @@ const timelapse: typeof en = {
 
   // ── The note under the frames ─────────────────────────────────────────────────────────────
   note: (km: number) =>
-    `Cada imagen muestra el mismo cuadrado de ${f.int(km)} km. Son fotos de Sentinel-2, con el mismo tratamiento de color que todas las de Watched. Cada año se busca una estación distinta; los años sin ninguna vista despejada no aparecen.`,
+    `Cada imagen muestra el mismo cuadrado de ${f.int(km)} km. Son fotos de Sentinel-2, con el mismo tratamiento de color que todas las de Novus. Cada año se busca una estación distinta; los años sin ninguna vista despejada no aparecen.`,
   noteOneSeason: (km: number) =>
-    `Cada imagen muestra el mismo cuadrado de ${f.int(km)} km. Son fotos de Sentinel-2, con el mismo tratamiento de color que todas las de Watched. Todas las imágenes son de la misma estación; los años sin ninguna vista despejada en esa estación no aparecen.`,
+    `Cada imagen muestra el mismo cuadrado de ${f.int(km)} km. Son fotos de Sentinel-2, con el mismo tratamiento de color que todas las de Novus. Todas las imágenes son de la misma estación; los años sin ninguna vista despejada en esa estación no aparecen.`,
   source: 'Copernicus Sentinel-2, vía Planetary Computer',
 
   // ── The waiting screen ────────────────────────────────────────────────────────────────────

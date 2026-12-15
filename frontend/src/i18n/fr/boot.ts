@@ -2,7 +2,7 @@
  * The three French strings the loading screen shows before the app's script runs (src/i18n/bootText.ts inlines them
  * next to the loading screen; docs/i18n/fr.md §3.1, §3.9 "Boot and switcher", decisions log M2).
  *
- * Why these words: the accessible name is a status noun, *Chargement de Watched*, as the app's other status lines are
+ * Why these words: the accessible name is a status noun, *Chargement de Novus*, as the app's other status lines are
  * (*Chargement du catalogue*, fr.md §1.1); never a first-person verb, and the brand stays untranslated, bare, with no
  * article. The slow line is the guide's *Connexion lente, chargement en cours*: one short centred mono line under the
  * wordmark, two nouns and no verb, so nothing agrees with the reader, uppercased by CSS with its accents kept. The tab
@@ -15,8 +15,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Chargement de Watched'
+const loading = 'Chargement de Novus'
 const slow = 'Connexion lente, chargement en cours'
-const title = 'Watched · Quelque chose vous observait cette semaine'
+const title = 'Novus · Quelque chose vous observait cette semaine'
 
 export default { loading, slow, title } satisfies BootText

@@ -7,11 +7,14 @@ import {
   buildDeterministicInsight,
   buildEvidenceBundle,
   fetchAiBrief,
+  fetchAnalyzeEdge,
   fetchEnvironmentalConditions,
+  fetchGeeTileOverlay,
   floodQueryUrl,
   HAZARD_LIMITATIONS,
   OPEN_METEO_FLOOD,
 } from './index'
+import { fetchHealthStatus } from '@/lib/health'
 import {
   backendConfigured,
   listAois,
@@ -41,6 +44,35 @@ const SAMPLE_PLACE: Place = {
   sublabel: 'Ontario, Canada',
   source: 'search',
 }
+
+describe('optional edge health and overlay endpoints', () => {
+  it('parses analyze report and GEE tile responses', async () => {
+    const report = assessMonitoring({ captures: [], geoWatchers: 0 })
+    const fetchMock = stubFetch((url) => {
+      if (url.startsWith('/api/analyze')) return json({ report })
+      if (url.startsWith('/api/gee-tiles')) return json({ layer: 'fire', configured: true, tileUrlTemplate: 'https://tiles/{z}/{x}/{y}' })
+      return json({}, 404)
+    })
+    expect((await fetchAnalyzeEdge(43.47, -80.54))?.report).toEqual(report)
+    expect(await fetchGeeTileOverlay('fire')).toEqual({ layer: 'fire', configured: true, tileUrlTemplate: 'https://tiles/{z}/{x}/{y}' })
+    expect(fetchMock.mock.calls[0][0]).toContain('lat=43.4700&lon=-80.5400&radius_km=25')
+  })
+
+  it('returns null for unavailable or non-JSON edge responses', async () => {
+    stubFetch(() => new Response('offline', { status: 503, headers: { 'content-type': 'text/plain' } }))
+    await expect(fetchAnalyzeEdge(1, 2)).resolves.toBeNull()
+    await expect(fetchGeeTileOverlay('ozone')).resolves.toBeNull()
+    await expect(fetchHealthStatus()).resolves.toBeNull()
+  })
+
+  it('reads health provider configuration without exposing credentials', async () => {
+    stubFetch((url) => {
+      expect(url).toBe('/api/health')
+      return json({ ok: true, version: '1', runtime: 'node', environment: 'test', ogMode: 'dynamic', geoCronEnabled: false, providers: { geminiConfigured: true, firmsConfigured: false, supabaseConfigured: true, geeConfigured: false, geoKvConfigured: false, geoTilesConfigured: false } })
+    })
+    expect((await fetchHealthStatus())?.providers).toMatchObject({ geminiConfigured: true, firmsConfigured: false, geeConfigured: false })
+  })
+})
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -127,7 +159,7 @@ describe('fetchEnvironmentalConditions + GloFAS integration', () => {
     })
 
     const env = await fetchEnvironmentalConditions(SAMPLE_PLACE.lat, SAMPLE_PLACE.lon)
-    expect(fetchMock).toHaveBeenCalledTimes(4)
+    expect(fetchMock).toHaveBeenCalledTimes(5) // /api/analyze is attempted first, then the four direct sources.
     expect(fetchMock.mock.calls.some(([u]) => String(u) === floodQueryUrl(SAMPLE_PLACE.lat, SAMPLE_PLACE.lon))).toBe(true)
 
     expect(env.weather?.pressureMslHpa).toBe(1009)

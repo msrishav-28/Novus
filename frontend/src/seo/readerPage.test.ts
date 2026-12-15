@@ -4,10 +4,10 @@ import { directoryPage, homePage, placePage } from './pages'
 import type { SeoPlace } from './places'
 import { isReaderPage, readerPage } from '@shared/seo/readerPage'
 
-const ORIGIN = 'https://www.watched.earth'
+const ORIGIN = 'https://www.novus.earth'
 const PARIS: SeoPlace = { slug: 'paris', label: 'Paris', sublabel: 'Île-de-France, France', lat: 48.853, lon: 2.349, cc: 'fr', kind: 'city', p: 127 }
 const EIFFEL: SeoPlace = { slug: 'eiffel-tower', label: 'Eiffel Tower', sublabel: 'Paris, France', lat: 48.8584, lon: 2.2945, cc: 'fr', kind: 'landmark', p: 0 }
-const SOCIAL = { title: 'What watched Paris this week', description: 'Every satellite…', image: `${ORIGIN}/api/og?kind=place&place=Paris&lat=48.85&lon=2.35&v=5`, imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai' }
+const SOCIAL = { title: 'Earth, observed live from orbit.', description: 'Every satellite…', image: `${ORIGIN}/api/og?kind=place&place=Paris&lat=48.85&lon=2.35&v=5`, imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai' }
 
 /** index.html as the build leaves it: the entry script and its preloads in the head, the boot words in the body. */
 const BUILT = indexHtml
@@ -47,7 +47,7 @@ describe('a reader\'s page', () => {
   it('is made of the landing too', () => {
     const page = readerPage(home)!
     expect(isReaderPage(page)).toBe(true)
-    expect(page).toContain('<h1>Something watched you this week.</h1>')
+    expect(page).toContain('<h1>Earth, observed live from orbit.</h1>')
     expect(page).toContain(`<link rel="canonical" href="${ORIGIN}/" />`)
   })
 

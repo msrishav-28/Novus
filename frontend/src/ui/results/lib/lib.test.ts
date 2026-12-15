@@ -152,8 +152,8 @@ describe('copy', () => {
       ],
     }
     expect(headline(report, geoMeta).flewOver).toBe(2)
-    expect(watchedPhrase(1)).toBe('1 satellite watched')
-    expect(watchedPhrase(256)).toBe('256 satellites watched')
+    expect(watchedPhrase(1)).toBe('1 satellite observed')
+    expect(watchedPhrase(256)).toBe('256 satellites observed')
   })
 
   it('owner F: the photos line, exact strings', () => {
@@ -228,7 +228,7 @@ describe('copy', () => {
   })
 
   it('share headline per verdict', () => {
-    expect(shareHeadline('imaged', 'Sentinel-2C', 'Waterloo')).toEqual({ lead: 'Sentinel-2C watched', place: 'Waterloo' })
+    expect(shareHeadline('imaged', 'Sentinel-2C', 'Waterloo')).toEqual({ lead: 'Sentinel-2C observed', place: 'Waterloo' })
     expect(shareHeadline('could', 'Legion 1', 'Waterloo').lead).toBe('Legion 1 passed within view of')
   })
 })
@@ -455,7 +455,7 @@ describe('copy: degenerate geometry reads like a person wrote it', () => {
   it('a commercial pass straight over the place says "directly overhead", not "0 km to the west"', () => {
     const text = plain(passSentences({ pass: pass({ norad: 59625, verdict: 'could', inSwath: false, groundDistanceKm: 0.4, offNadirDeg: 0.04 }), meta: meta(59625), timeZone: TZ, placeLabel: 'Waterloo' }))
     expect(text).toContain('passed within view at 11:21 EST, directly overhead.')
-    expect(text).toContain('Looking straight down, it could have watched Waterloo.')
+    expect(text).toContain('Looking straight down, it could have observed Waterloo.')
     expect(text).not.toMatch(/\b0 km|0\.0°/)
   })
   it('radar at nadir drops the 0.0° pointing clause', () => {
@@ -600,9 +600,9 @@ describe('groups: photographs in the gallery order (owner B1)', () => {
 describe('one vocabulary for verdicts (R9)', () => {
   it('derives titles, lane words and units from the single table', () => {
     expect(VERDICT_TITLE.likely).toBe(VERDICT_META.likely.title)
-    expect(VERDICT_META.likely.title).toBe('Likely watched')
-    expect(VERDICT_META.imaged.title).toBe('Watched')
-    expect(VERDICT_META.imaged.verb).toBe('watched')
+    expect(VERDICT_META.likely.title).toBe('Likely observed')
+    expect(VERDICT_META.imaged.title).toBe('Observed')
+    expect(VERDICT_META.imaged.verb).toBe('observed')
     expect(VERDICT_TAG.imaged).toBe('Image')
     expect(verdictUnit('imaged', 1)).toBe('pass')
     expect(verdictUnit('imaged', 31)).toBe('passes')
@@ -654,7 +654,7 @@ describe('honest copy (R7, R17)', () => {
     expect(placeInProse('Waterloo')).toBe('Waterloo')
     expect(placeParts('Pacific Ocean')).toEqual(['the ', 'Pacific Ocean'])
     const t = plain(passSentences({ pass: pass({ norad: 59625, verdict: 'could', offNadirDeg: 12 }), meta: meta(59625), timeZone: TZ, placeLabel: 'Pacific Ocean' }))
-    expect(t).toContain('it could have watched the Pacific Ocean.')
+    expect(t).toContain('it could have observed the Pacific Ocean.')
   })
 })
 

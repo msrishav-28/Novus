@@ -87,7 +87,7 @@ export const cardMeasureReady = hasCardMeasure
  * While a prefetch downloads, src/lib/staleBuild.ts lets its failure through without a reload: it reads the chunk
  * names in this set (Symbol.for, shared without either module importing the other, which would move it to a chunk).
  */
-const QUIET = Symbol.for('watched.quietChunks')
+const QUIET = Symbol.for('novus.quietChunks')
 /** The built chunk's name starts so (vite.config.ts fails the build if no chunk does). */
 const CHUNK = 'cardMeasure-'
 function setQuiet(on: boolean) {

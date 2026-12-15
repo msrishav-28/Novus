@@ -7,8 +7,12 @@ dist/
 *.tsbuildinfo
 
 # Vercel local link & build output
-.vercel
-graphify-out//
+.vercel/
+graphify-out/
+
+# Internal planning docs (keep local only, never push)
+reason.md
+ai_satellite_monitor_rebuild_plan.md
 
 # Cloudflare Workers local state & secrets
 .wrangler/
@@ -28,5 +32,3 @@ coverage/
 npm-debug.log*
 yarn-debug.log*
 
-.vercel
-graphify-out/

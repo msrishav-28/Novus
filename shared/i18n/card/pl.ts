@@ -8,7 +8,7 @@
  *    the subject of a verbless frame (the accent block «*Waterloo*», then «pod okiem 31 satelitów.»), or before a colon
  *    («Waterloo: przelot satelity…», «Waterloo: co obserwowało to miejsce…»). Sentences after it say «to miejsce» /
  *    «tu». The headline's order is the place first, the lead after it, as its own condensed block.
- *  - "Watched" with a place is «pod okiem» ("under the eye of"), which echoes the hero's «obserwowało» and takes the
+ *  - "Novus" with a place is «pod okiem» ("under the eye of"), which echoes the hero's «obserwowało» and takes the
  *    genitive: «pod okiem 1 satelity», «pod okiem 3 / 256 satelitów». Zero is its own frame: «poza zasięgiem znanych nam
  *    satelitów». The verdict frames mirror the lanes: «pod okiem» · «w kadrze» · «w zasięgu» · «przelot».
  *  - The satellite always follows its classifier «satelita» (m.), so its past tense is always «przeleciał», whatever the
@@ -183,31 +183,31 @@ const pl: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «satelita» / «nieznanego satelity» themselves.
   aSatellite: 'Satelita',
   // 247 px beside the 152 px host, in the 466 px row (§3.1).
-  invite: 'Zobacz, co cię obserwowało',
+  invite: 'Śledź dowolne miejsce na Ziemi',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines: «w tym tygodniu.» measures 477–490 px against the 466 px column; the widest line here, «obserwowało»,
   // is 402 px. «w tym» is one part, so it stays on one line (§3.1).
-  hero: [['Coś ', accent('cię')], ['obserwowało'], ['w tym'], ['tygodniu.']] as Rich[],
+  hero: [['Coś'], ['krąży ', accent('nad tobą')], ['w tym tygodniu.']] as Rich[],
   // The full «…na Ziemi» (329 px) overflows the footer row beside the host (§3.1).
   enterAnyPlace: 'Wpisz dowolne miejsce',
   defaultPlace: 'Palm Jumeirah',
   // «wyspy» carries the case, so the curated name stays as it is; the alt quotes the card's shortened footer exactly.
   defaultAlt:
-    'Prawdziwe zdjęcie wyspy Palm Jumeirah w Dubaju z satelity Sentinel-2, obok napis: Coś cię obserwowało w tym tygodniu. Wpisz dowolne miejsce.',
+    'Prawdziwe zdjęcie wyspy Palm Jumeirah w Dubaju z satelity Sentinel-2, obok napis: Coś krąży nad tobą w tym tygodniu. Wpisz dowolne miejsce.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Coś cię obserwowało w\u00a0tym tygodniu.',
+    title: 'Coś krąży nad tobą w\u00a0tym tygodniu.',
     // The landing's sub line with 7 days; «nad nim» is «miejsce» (n.), never a place's name.
     description:
       'Wpisz dowolne miejsce na Ziemi. Zobacz wszystkie satelity, które przeleciały nad nim w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia.',
     // A heading: no full stop.
-    placeTitle: (place: string) => `${place}: co obserwowało to miejsce w\u00a0tym tygodniu`,
+    placeTitle: (place: string) => `${place}: co krąży nad tym miejscem w\u00a0tym tygodniu`,
     placeDescription: (place: string) =>
-      `${place}: wszystkie satelity, które przeleciały tu w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia. Co cię obserwowało w\u00a0tym tygodniu?`,
+      `${place}: wszystkie satelity, które przeleciały tu w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia. Co krąży nad tobą w\u00a0tym tygodniu?`,
     // «aplikacji» carries the case, so the brand stays as it is.
     opening: ['Otwieranie aplikacji ', accent('Novus')] as Rich,
   },
@@ -238,7 +238,7 @@ const pl: CardMessages = {
     lastClear: (s: SatName) => `Ostatnie bezchmurne ujęcie pochodzi ${fromSat(s)}.`,
     first: (s: SatName) => `Pierwszy obraz pochodzi ${fromSat(s)}.`,
   },
-  question: 'Co cię obserwowało w\u00a0tym tygodniu?',
+  question: 'Co krąży nad tobą w\u00a0tym tygodniu?',
   cardAlt: {
     withPhoto: (s: SatName) => `Karta do udostępnienia: ujęcie tygodnia z najbliższa, ${fromSat(s)}.`,
     plain: 'Karta do udostępnienia.',
