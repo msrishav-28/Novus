@@ -7,7 +7,8 @@ dist/
 *.tsbuildinfo
 
 # Vercel local link & build output
-.vercel/
+.vercel
+graphify-out//
 
 # Cloudflare Workers local state & secrets
 .wrangler/
@@ -28,3 +29,4 @@ npm-debug.log*
 yarn-debug.log*
 
 .vercel
+graphify-out/
