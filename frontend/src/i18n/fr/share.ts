@@ -77,13 +77,13 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} a survolé ${place} à ${km(altitudeKm)} d’altitude, ${when(w)}.`,
   },
   // *vous aussi* set apart: *aussi* alone would read "also this week" (fr.md §3.5).
-  hookWatched: 'Quelque chose vous observait, vous aussi, cette semaine.',
+  hookWatched: 'Suivez n’importe quel lieu sur Terre',
   hookPassed: 'Et au-dessus de chez vous, cette semaine\u202f?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-semaine-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-semaine-${day}.png`,
 }
 
 export default share

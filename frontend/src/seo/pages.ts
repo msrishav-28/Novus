@@ -166,7 +166,7 @@ const linkList = (places: readonly SeoPlace[]) => `<ul class="doc-links">${place
 
 /** The four labels, in the About page's words (src/ui/results/lib/meta.ts names them). */
 const LABELS: readonly [string, string][] = [
-  ['Novus', 'A real image of this place from this pass is in a public archive.'],
+  ['Observed', 'A real image of this place from this pass is in a public archive.'],
   ['Likely observed', 'A camera that is always on (Sentinel-2, Landsat, polar weather) covered the place, but no image of it was published.'],
   ['Could have pointed here', 'A steerable or commercial camera was in range. Its operator does not say whether it looked.'],
   ['Passed overhead', 'It crossed the sky here with no camera known to be recording: the ISS, Tiangong.'],
@@ -194,7 +194,7 @@ export function homeFallback(featured: readonly SeoPlace[]): string {
 <li>Replays a pass. The satellite flies its real track while its swath sweeps the place, then the photo develops line by line in the direction of flight.</li>
 <li>Plays a time-lapse. One clear Sentinel-2 look a year since 2015, the same 10 km square every time.</li>
 </ul>
-<h2>What “watched” means</h2>
+<h2>What “observed” means</h2>
 ${labelsHtml}
 <h2>What it cannot see</h2>
 <p>${esc(LIMITS)}</p>

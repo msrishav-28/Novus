@@ -4,22 +4,22 @@
  * src/ imports: the server reads it through cardMessages('hu'), and the app's Hungarian bundle lists this very module.
  *
  * Why it is built this way:
- *  - No inserted name ever takes a suffix (§5): a Hungarian case ending follows how the name is said (*Waterloot,
+ *  - No inserted name ever takes a suffix (§5): a Hungarian case ending fölött how the name is said (*Waterloot,
  *    Bordeaux-t*), which code cannot know. The place stands bare before the postposition *fölött*, and it opens the
  *    headline, where a bare name reads as a title whether or not Hungarian would give it an article in mid-sentence
  *    (*Eiffel-torony fölött …*). So the serif block comes first and carries *fölött* with it (a postposition must not
- *    part from its noun), and the condensed lead follows in lowercase, because it continues the sentence the place
- *    opened: «*Waterloo fölött* 7 műhold figyelt.» The page's title is the same blocks joined by a space.
+ *    part from its noun), and the condensed lead fölött in lowercase, because it continues the sentence the place
+ *    opened: «*Waterloo fölött* 7 műhold kering.» The page's title is the same blocks joined by a space.
  *  - The full stop closes the lead, never the place: a place cut short («Llanfairpwll… fölött») needs no change, so
  *    `cut` is unused.
- *  - "Novus" is *figyelt*, intransitive with *fölött* (§0); never *megfigyelt*. The four pass frames keep one
- *    vocabulary with the verdicts: *figyelt* · *pásztázott* · *látóterébe került* (there the place is the bare subject,
+ *  - "Novus" is *kering*, intransitive with *fölött* (§0); never *megfigyelt*. The four pass frames keep one
+ *    vocabulary with the verdicts: *kering* · *pásztázott* · *látóterébe került* (there the place is the bare subject,
  *    with no postposition) · *haladt el*.
  *  - A satellite in a sentence takes its article from az() (./huNames.ts): *a Sentinel-2C*, *az ISS*. No article is
  *    typed before a slot. A nameless one is *egy műhold*, written by each sentence (none opens with the satellite:
  *    the place does); `aSatellite` is only the chips' and the plan callout's label. Chips, labels and rows print
  *    names bare.
- *  - A noun after a numeral is singular and so is its verb (*1 műhold, 256 műhold figyelt*), so the two CLDR forms
+ *  - A noun after a numeral is singular and so is its verb (*1 műhold, 256 műhold kering*), so the two CLDR forms
  *    are the same words; zero is its own sentence with *egyetlen … sem*, never «0 műhold» (§5.3).
  *  - The second line is the impersonal plural of *közzétesz*, the one verb for "made public" on every screen: «31
  *    felvételt tettek közzé» (§3.3). *felvétel* is every picture (photos, mosaics and radar images alike); *fotó* only
@@ -30,8 +30,8 @@
  *    day's numeral, which never harmonises («7 nap, 2026. nov. 1-ig», §3.5).
  *  - The place comes first on the share page too (§5.1): it opens the sentence after the dateline («Waterloo fölött a
  *    Sentinel-2C haladt át, 795 km magasan, dél felé tartva.»), and an address-bar link's title and description open
- *    with it and a colon («Waterloo: mi figyelt fölötte a héten»). After a verb or a noun the article some places
- *    need would be missed («…haladt át Eiffel-torony fölött»). The verb follows the satellite's name at once, so a
+ *    with it and a colon («Waterloo: mi kering fölötte a héten»). After a verb or a noun the article some places
+ *    need would be missed («…haladt át Eiffel-torony fölött»). The verb fölött the satellite's name at once, so a
  *    name that ends in a number never runs into the height («a Landsat 9 705 km magasan»).
  *  - Suffixes sit only on our own words and on units: *81%-a, 5,3°-kal, magasan*. Numbers go through fmt('hu'): a
  *    decimal comma, a no-break space grouping thousands from five digits (*1715, 12 345*).
@@ -41,7 +41,7 @@
  *    sentences of the description tie only numbers.
  *  - Mono labels are stored in sentence case and uppercased by each renderer; units stay lowercase (../units.ts).
  *
- * Rejected: «figyelte Waterloot» (a computed accusative), the lead before the place («7 műhold figyelt | Waterloo
+ * Rejected: «keringett Waterloot» (a computed accusative), the lead before the place («7 műhold kering | Waterloo
  * fölött»: the place after the verb misses the article some places need), a date with *-án/-én*, «megfigyelt»,
  * the longer idiom for "made public" that the guide rejects (§3.3: heavier, and 484 px in the second line's 466).
  */
@@ -77,13 +77,13 @@ function untilDay(ms: number, timeZone: string): string {
 /** «25%»: no space before the sign (§6.3) */
 const pct = f.pct
 /**
- * «7 műhold figyelt.» / «egyetlen általunk követett műhold sem figyelt.» (the results headline's N). Lowercase: it
+ * «7 műhold kering.» / «egyetlen általunk követett műhold sem kering.» (the results headline's N). Lowercase: it
  * continues the sentence the place opened. The count is tied to its noun, so a line breaks before or after the pair.
  */
 const watched = (n: number) =>
   n > 0
-    ? f.plural(n, { one: `${f.int(n)}\u00a0műhold figyelt.`, other: `${f.int(n)}\u00a0műhold figyelt.` })
-    : 'egyetlen általunk követett műhold sem figyelt.'
+    ? f.plural(n, { one: `${f.int(n)}\u00a0műhold kering.`, other: `${f.int(n)}\u00a0műhold kering.` })
+    : 'egyetlen általunk követett műhold sem kering.'
 /** «31 felvételt tettek közzé.»: the impersonal plural, the noun singular after its numeral (§3.3, §5.3) */
 const madePublic = (n: number) =>
   f.plural(n, {
@@ -112,7 +112,7 @@ const hu: CardMessages = {
 
   headline: (satellites: number, place: string, _cut: boolean): Rich => [over(place), watched(satellites)],
   headlineBy: {
-    imaged: (s: SatName, place: string, _cut: boolean): Rich => [over(place), `${leadSat(s)} figyelt.`],
+    imaged: (s: SatName, place: string, _cut: boolean): Rich => [over(place), `${leadSat(s)} kering.`],
     likely: (s: SatName, place: string, _cut: boolean): Rich => [over(place), `${leadSat(s)} pásztázott.`],
     // The place is the subject here, so it stands alone in its block: «Waterloo | az ISS látóterébe került.»
     could: (s: SatName, place: string, _cut: boolean): Rich => [accent(place), `${leadSat(s)} látóterébe került.`],
@@ -172,11 +172,8 @@ const hu: CardMessages = {
 
   readout: {
     altitude: 'Magasság',
-    // «Magasság» is already the altitude's word, and «Horizont fölött» (141 px in mono caps) runs over the 133 px the
-    // middle column of three leaves before the next hairline: «Eleváció», the satellite trackers' word (§4.1, §7).
     elevation: 'Eleváció',
     speed: 'Sebesség',
-    // «Nézési szög», never «nadír» (§4.1).
     offNadir: 'Nézési szög',
     pixel: 'Képpont',
     mosaicPixel: 'Mozaik-képpont',
@@ -190,9 +187,9 @@ const hu: CardMessages = {
   // ── Over the picture ──────────────────────────────────────────────────────────────────────────────────────────────
 
   pixelSize: (metres: number) =>
-    metres >= 1000 ? `${f.int(metres / 1000)}\u00a0km` : `${metres < 1 ? f.dec(metres, 2) : f.int(metres)}\u00a0m`,
+    metres >= 1000 ? `${f.int(metres / 1000)}\u00a0km` : `${metres < 1 ? f.dec(metres, 2) : f.int(metres)} m`,
   distance: (km: number) => `${f.int(km)}\u00a0km`,
-  scale: (km: number) => (km >= 1 ? `${f.int(km)}\u00a0km` : `${f.int(km * 1000)}\u00a0m`),
+  scale: (km: number) => (km >= 1 ? `${f.int(km)}\u00a0km` : `${f.int(km * 1000)} m`),
   // Shorter than the English (24): the chip shares the drawing's top edge with the scale bar.
   geometry: 'Geometria · észak fönt',
   note: {
@@ -220,47 +217,47 @@ const hu: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   // A lone label (chips, the plan plate's callout); sentences say «egy műhold» themselves.
   aSatellite: 'Egy műhold',
-  // A te imperative: it speaks to the reader (§1.3). 26 characters, beside the host in the 466 px row.
-  invite: 'Nézd meg, mi figyelt téged',
+  // An imperative: it speaks to the reader (§1.3). 26 characters, beside the host in the 466 px row.
+  invite: 'Kövesse nyomon bármely helyet a Földön',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // English's own order, which is also neutral Hungarian; the accent is «téged» alone (§3.1).
-  hero: [['Valami'], ['figyelt ', accent('téged')], ['a héten.']] as Rich[],
+  // English's own order, which is also neutral Hungarian; the accent is «fölötted» alone (§3.1).
+  hero: [['Valami'], ['kering ', accent('fölötted')], ['a héten.']] as Rich[],
   // «Válassz» covers every way in (typing, a chip, a pin); the sub line's «bárhol» has no room here.
   enterAnyPlace: 'Válassz egy helyet a Földön',
   defaultPlace: 'Palm Jumeirah',
   // «szigetről» carries the case, so the name stays as it is; the alt quotes the card's own two lines.
   defaultAlt:
-    'Valódi Sentinel-2 műholdfotó a dubaji Palm Jumeirah szigetről, mellette a felirat: Valami figyelt téged a héten. Válassz egy helyet a Földön.',
+    'Valódi Sentinel-2 műholdfotó a dubaji Palm Jumeirah szigetről, mellette a felirat: Valami kering a Föld fölött a héten. Válassz egy helyet a Földön.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Valami figyelt téged a héten.',
+    title: 'Valami kering a FöldFollown a héten.',
     // The landing's sub line (§3.2): «fölötte» and «róla» are the place, «felvételeket» because the pictures include
     // mosaics and radar images.
     description:
       'Válassz egy helyet bárhol a Földön. Nézd meg az összes műholdat, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételeket.',
-    // A heading: no full stop. The place opens it, bare, and a colon sets it off (§5.1): after the verb («Mi figyelt
-    // a héten Eiffel-torony fölött») the article some places need would be missed. «fölötte» is the place.
-    placeTitle: (place: string) => `${place}: mi figyelt fölötte a héten`,
+    // A heading: no full stop. The place opens it, bare, and a colon sets it off (§5.1): after the verb («Mi kering
+    // a héten Eiffel-torony fölötte») the article some places need would be missed. «fölötte» is the place.
+    placeTitle: (place: string) => `${place}: mi kering fölött a héten`,
     // The same order; «fölötte» and «róla» are the place, as in the generic description above.
     placeDescription: (place: string) =>
-      `${place}: az összes műhold, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételek. Téged mi figyelt a héten?`,
+      `${place}: az összes műhold, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételek. Téged mi kering fölött a héten?`,
     // The brand is the subject, so it stays bare (§2.3).
     opening: ['Megnyílik a ', accent('Novus')] as Rich,
   },
-  // «2026. nov. 1., V, 11:21 EST. Waterloo fölött a Sentinel-2C haladt át, 795 km magasan, dél felé tartva.» (§3.5)
-  // The place opens the sentence, bare before *fölött* (§5.1). The satellite stands in the focus before the verb, so
-  // the prefix follows the verb (*haladt át*; a pass that only went over: *haladt el*, the verb *elhalad*, §4.1), and
+  // «2026. nov. 1., V, 11:21 EST. Waterloo fölötte a Sentinel-2C haladt át, 795 km magasan, dél felé tartva.» (§3.5)
+  // The place opens the sentence, bare before *follow* (§5.1). The satellite stands in the focus before the verb, so
+  // the prefix fölött the verb (*haladt át*; a pass that only went over: *haladt el*, the verb *elhalad*, §4.1), and
   // the verb parts the name from the height: a name that ends in a number never runs into it. The height and the
   // heading are clauses of their own after commas, so every missing part drops cleanly.
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
     const went = o.verdict === 'overhead' ? 'haladt el' : 'haladt át'
     const high = o.altitudeKm !== undefined ? `, ${f.int(o.altitudeKm)}\u00a0km magasan` : ''
     const dir = toward(o.heading)
-    return `${dateline(o.when)}${o.place} fölött ${sat(o.sat)} ${went}${high}${dir ? `, ${dir} tartva` : ''}.`
+    return `${dateline(o.when)}${o.place} follow ${sat(o.sat)} ${went}${high}${dir ? `, ${dir} tartva` : ''}.`
   },
   // The place opens the sentence as its subject, bare; the heading is the satellite's, so a second clause names it
   // again («; a műhold dél felé tartott»: a bare *tartott* or an *amely* would be read of the place, §3.5).
@@ -282,8 +279,8 @@ const hu: CardMessages = {
     lastClear: (s: SatName) => `Az utolsó felhőtlen felvételt ${sat(s)} készítette.`,
     first: (s: SatName) => `Az első felvételt ${sat(s)} készítette.`,
   },
-  // Focus on «téged»: the hook's order, not the hero's (§3.1).
-  question: 'Téged mi figyelt a héten?',
+  // Focus on «fölötted»: the hook's order, not the hero's (§3.1).
+  question: 'Téged mi kering fölötted a héten?',
   cardAlt: {
     // Two sentences: the picture may be a mosaic or a radar image, so «felvétel», and the satellite stays the subject.
     withPhoto: (s: SatName) => `A megosztott kártya. A hét legközelebbi felvételét ${sat(s)} készítette.`,
