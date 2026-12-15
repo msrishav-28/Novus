@@ -485,7 +485,7 @@ The day in these prose sentences is 2026年11月1日（日） with full-width pa
 | `directLink` | 直接リンク：短縮リンクをいま作れなかった |
 | `creatingLink` / `linkLater` | リンクを作成中… / 共有時に作成 |
 | `renderFailed` | このブラウザではカードを描画できなかった。リンクは使える。 |
-| `credit` | via @armaangupt0 (unchanged) |
+| `credit` | via @msrishav-28 (unchanged) |
 | `pngName`, `weekPngName` | unchanged (ASCII slugs) |
 
 **The post** (`[DAY]` is 11月1日（日）; "local" is 現地時間)
@@ -514,7 +514,7 @@ Translators copy these patterns; strings not listed follow the same rules.
 | Key | ja |
 |---|---|
 | `lastDays` / `windowRange` | 過去7日間 / 2026/11/12 → 11/19 UTC (across months 2026/10/29 → 11/5 UTC; across years 2026/12/29 → 2027/1/5 UTC) |
-| `builtBy` | 制作 @armaangupt0 |
+| `builtBy` | 制作 @msrishav-28 |
 | `sourceLink` / `sourceLinkLabel` | オープンソース / オープンソース：GitHubのコード |
 | `searchPlaceholder` / `placeLabel` | 場所を検索 / 場所 (01 / 場所) |
 | statuses | 検索中 · 検索不可 · 3件 · 該当なし · 地名、住所、緯度, 経度 |
@@ -744,12 +744,12 @@ of a fault, never this one.
 | `privacy.others` | ほかに見るのは誰か／地名の多くはサイトに組み込んだ一覧から出す。それ以外の検索はOpen-Meteo、Photon、Nominatimに送られる。画像はアーカイブから直接読み込む。ホスティング会社はCookieなしでページビューと速度を数え、人とボットを見分けるためにセキュリティ用のCookieを1つ設定することがある。その中身を私たちが読むことはない。 |
 | `privacy.links` | 共有リンク／作られるのは何かを共有したときだけ。リンクを持つ人には、地名、約1 kmに丸めた地点、選んだ通過が見える。 |
 | `credits` labels | 制作 · アーカイブ · 軌道 · 地名 · 地球のテクスチャ · 書体 |
-| `credits.madeBy` | Armaan、Xの[@armaangupt0] |
+| `credits.madeBy` | Rishav、Xの[@msrishav-28] |
 | `credits.gibs` | 画像はNASAのGIBS（EOSDISの一部）から。GOESはNOAAとCIRA経由、Himawariは気象庁経由。 |
 | `credits` lines | Names stay as written; only joining words are Japanese: Microsoft Planetary Computer、Element 84 Earth Search。Landsatの15 mバンドはCopernicus Data Space Ecosystemから。 · CelesTrakの軌道要素。SGP4はsatellite.js。 · Photon（komoot）。 Map data © OpenStreetMap contributors (ODbL). · Solar System Scope（CC BY 4.0）、NASA Blue MarbleとBlack Marbleから。 · Instrument SansとInstrument Serif（Instrument）、Martian Mono（Evil Martians）、SIL OFL。 |
 | `keys` | 場所を検索 · 候補を移動 · 決定 · 通過を順に見る · 前 / 次の画像 · 画像を拡大 · ズーム（拡大表示中） · リプレイの再生 / 一時停止 · 戻る / 閉じる · このページ |
 | `keyNames` | Enter · スペース · Esc |
-| `builtBy` / `footerNote` | 制作 [@armaangupt0] / 公開データから作った。ここにある画像は、どれも私たちが撮ったものではない。 |
+| `builtBy` / `footerNote` | 制作 [@msrishav-28] / 公開データから作った。ここにある画像は、どれも私たちが撮ったものではない。 |
 
 Privacy lines say exactly what the English says, no more and no less: never 完全に匿名, 安心, 守られています.
 

@@ -74,13 +74,13 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} đã bay qua ${place} ở độ cao ${km(altitudeKm)} ${when(w)}.`,
   },
   /** *cũng có*: "too" on the event (you as well as the place), never on "something" */
-  hookWatched: 'Tuần này, cũng có thứ gì đó quan sát bạn.',
-  hookPassed: 'Tuần này, thứ gì đã bay qua trên đầu bạn?',
+  hookWatched: 'Theo dõi dữ liệu quỹ đạo tại vị trí của bạn.',
+  hookPassed: 'Có gì đang bay trên đầu?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ──
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-tuan-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-tuan-${day}.png`,
 }
 
 export default share

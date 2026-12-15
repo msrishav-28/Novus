@@ -208,7 +208,7 @@ const results: typeof en = {
   checkingArchives: 'Archive werden geprüft',
   invite: {
     // Echoes the hero word for word, as the share hook does (§3.5).
-    text: 'Etwas hat auch dich diese Woche beobachtet.',
+    text: 'Verfolge jeden Ort auf der Erde',
     checkPlace: 'Deinen Ort prüfen',
     dismiss: 'Ausblenden',
   },

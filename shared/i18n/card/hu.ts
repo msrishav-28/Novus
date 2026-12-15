@@ -218,34 +218,29 @@ const hu: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «egy műhold» themselves.
   aSatellite: 'Egy műhold',
   // An imperative: it speaks to the reader (§1.3). 26 characters, beside the host in the 466 px row.
-  invite: 'Kövesse nyomon bármely helyet a Földön',
+  invite: 'Kövess bármely helyet a Földön',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // English's own order, which is also neutral Hungarian; the accent is «fölötted» alone (§3.1).
-  hero: [['Valami'], ['kering ', accent('fölötted')], ['a héten.']] as Rich[],
+  hero: [['A Föld,'], ['élőben ', accent('megfigyelve')], ['a világűrből.']] as Rich[],
   // «Válassz» covers every way in (typing, a chip, a pin); the sub line's «bárhol» has no room here.
   enterAnyPlace: 'Válassz egy helyet a Földön',
   defaultPlace: 'Palm Jumeirah',
   // «szigetről» carries the case, so the name stays as it is; the alt quotes the card's own two lines.
-  defaultAlt:
-    'Valódi Sentinel-2 műholdfotó a dubaji Palm Jumeirah szigetről, mellette a felirat: Valami kering a Föld fölött a héten. Válassz egy helyet a Földön.',
+  defaultAlt: 'A Föld élő megfigyelése a világűrből.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Valami kering a FöldFollown a héten.',
+    title: 'A Föld élő megfigyelése a világűrből.',
     // The landing's sub line (§3.2): «fölötte» and «róla» are the place, «felvételeket» because the pictures include
     // mosaics and radar images.
-    description:
-      'Válassz egy helyet bárhol a Földön. Nézd meg az összes műholdat, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételeket.',
-    // A heading: no full stop. The place opens it, bare, and a colon sets it off (§5.1): after the verb («Mi kering
-    // a héten Eiffel-torony fölötte») the article some places need would be missed. «fölötte» is the place.
-    placeTitle: (place: string) => `${place}: mi kering fölött a héten`,
+    description: 'A Novus orbitális megfigyelései, nyilvános műholdképek és élő, több veszélyforrásra kiterjedő környezeti információk.',
+    placeTitle: (place: string) => `Orbitális jelentés · ${place}`,
     // The same order; «fölötte» and «róla» are the place, as in the generic description above.
     placeDescription: (place: string) =>
-      `${place}: az összes műhold, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételek. Téged mi kering fölött a héten?`,
-    // The brand is the subject, so it stays bare (§2.3).
+      `Nyilvános műholdképek és orbitális megfigyelések erről: ${place}, élő, több veszélyforrásra kiterjedő környezeti információkkal.`,
     opening: ['Megnyílik a ', accent('Novus')] as Rich,
   },
   // «2026. nov. 1., V, 11:21 EST. Waterloo fölötte a Sentinel-2C haladt át, 795 km magasan, dél felé tartva.» (§3.5)
@@ -272,7 +267,7 @@ const hu: CardMessages = {
   offNadir: (deg: number) => `A függőlegestől ${f.dec(deg, 1)}°-kal eltérve nézett.`,
   cloudCover: (p: number) => `Felhőzet: ${pct(p)}.`,
   // Follows `crossed`, whose subject is the satellite: «sávjába» is its swath.
-  inSwath: (place: string) => `${place} a pásztázási sávjába esett.`,
+  inSwath: (place: string) => `$${place} a pásztázási sávjába esett.`,
   // The satellite is the subject before the verb, so it takes no suffix (§5.2).
   bestFrom: {
     closest: (s: SatName) => `A legközelebbi felvételt ${sat(s)} készítette.`,
@@ -280,7 +275,7 @@ const hu: CardMessages = {
     first: (s: SatName) => `Az első felvételt ${sat(s)} készítette.`,
   },
   // Focus on «fölötted»: the hook's order, not the hero's (§3.1).
-  question: 'Téged mi kering fölötted a héten?',
+  question: 'Mi kering odafent?',
   cardAlt: {
     // Two sentences: the picture may be a mosaic or a radar image, so «felvétel», and the satellite stays the subject.
     withPhoto: (s: SatName) => `A megosztott kártya. A hét legközelebbi felvételét ${sat(s)} készítette.`,

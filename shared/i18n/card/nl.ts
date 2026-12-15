@@ -27,7 +27,7 @@ import type { CardMessages, CardWhen, PassFacts, SatName } from './index.js'
 
 const f = fmt('nl')
 
-// ── Days at the place, from Intl's parts ────────────────────────────────────────────────────────────────────────────
+// ── Days at the place's zone, from Intl's parts ──────────────────────────────────────────────────────────────────────
 
 const SHORT_DAY: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
 const LONG_DAY: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
@@ -180,22 +180,20 @@ const nl: CardMessages = {
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // One sentence over three lines; the accent is the stressed `jou` at its end, the full stop outside it.
-  hero: [['Iets'], ['cirkelt boven ', accent('jou')], ['deze week.']] as Rich[],
+  // "Something / circles above you / this week." kept to three compact lines so the card fits the 466 px column.
+  hero: [['Aarde,'], ['live ', accent('waargenomen')], ['vanuit een baan om de aarde.']] as Rich[],
   enterAnyPlace: 'Kies een plek op aarde',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Een echte satellietfoto van Sentinel-2 van Palm Jumeirah, Dubai, naast de regel: Iets cirkelt boven jou deze week. Kies een plek op aarde.',
+  defaultAlt: 'Aarde, live waargenomen vanuit een baan om de aarde.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Iets cirkelt boven jou deze week.',
-    description:
-      'Kies een plek op aarde. Je ziet welke satellieten er de afgelopen 7 dagen overheen vlogen, en de echte beelden die ze maakten.',
-    placeTitle: (place: string) => `Wat cirkelt er boven ${place} deze week`,
+    title: 'Aarde, live waargenomen vanuit een baan om de aarde.',
+    description: 'Orbitale observatie van Novus, openbare satellietbeelden en actuele milieu-informatie over meerdere gevaren.',
+    placeTitle: (place: string) => `Orbitaal overzicht · ${place}`,
     placeDescription: (place: string) =>
-      `Alle satellieten die de afgelopen 7 dagen over ${place} vlogen, en de echte beelden die ze maakten. Wat cirkelt er boven jou deze week?`,
+      `Openbare satellietbeelden en orbitale observaties van ${place}, met actuele milieu-informatie over meerdere gevaren.`,
     opening: [accent('Novus'), ' wordt geopend'] as Rich,
   },
   // `vloog … over [PLACE]` for all three verdicts: when, then how high, then the place, then the heading.
@@ -220,7 +218,7 @@ const nl: CardMessages = {
     lastClear: (s: SatName) => `De laatste heldere opname is van ${sat(s)}.`,
     first: (s: SatName) => `Het eerste beeld is van ${sat(s)}.`,
   },
-  question: 'Wat cirkelt er boven jou deze week?',
+  question: 'Wat draait er boven je?',
   cardAlt: {
     withPhoto: (s: SatName) => `De deelkaart, met het scherpste beeld van de week, gemaakt door ${sat(s)}.`,
     plain: 'De deelkaart.',

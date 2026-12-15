@@ -162,7 +162,7 @@ const results: typeof en = {
   sections: { summary: 'Resumen', passes: 'Pasadas', watchedContinuously: 'Observación continua' },
   checkingArchives: 'Consultando los archivos',
   invite: {
-    text: 'Algo te observó a ti también esta semana.',
+    text: 'Sigue cualquier lugar de la Tierra',
     checkPlace: 'Buscar tu lugar',
     dismiss: 'Descartar',
   },

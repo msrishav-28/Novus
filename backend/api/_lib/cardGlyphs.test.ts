@@ -33,12 +33,12 @@ const pass = (verdict: CardInput['verdict'], extra: Partial<CardInput> = {}): Ca
   pass: { altitudeKm: 786, offNadirDeg: 5.3, groundDistanceKm: 61, groundSpeedKmS: 7.46, headingDeg: 192 },
   tClosest: T,
   timeZone: 'America/Toronto',
-  host: 'www.watched.earth',
+  host: 'www.novus.earth',
   ...extra,
 })
 
 function specs(l: Locale): CardSpec[] {
-  const week = { placeLabel: 'Waterloo', lat: 43.47, lon: -80.54, counts: { imaged: 40, likely: 210, could: 1565, overhead: 68 }, windowEnd: T, timeZone: 'America/Toronto', host: 'www.watched.earth' }
+  const week = { placeLabel: 'Waterloo', lat: 43.47, lon: -80.54, counts: { imaged: 40, likely: 210, could: 1565, overhead: 68 }, windowEnd: T, timeZone: 'America/Toronto', host: 'www.novus.earth' }
   return [
     buildSummarySpec({ ...week, satellites: 256 }, l),
     buildSummarySpec({ ...week, satellites: 0, counts: { imaged: 0, likely: 0, could: 0, overhead: 0 } }, l),

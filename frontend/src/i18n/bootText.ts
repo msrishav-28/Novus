@@ -34,12 +34,12 @@ export interface BootText {
   loading: string
   /** the line that appears after 6 s: "Slow connection, still loading" */
   slow: string
-  /** the landing's tab title: the brand, then the hero line ("Novus · Etwas hat dich diese Woche beobachtet") */
+  /** the landing's tab title: the brand, then the proposition */
   title: string
 }
 
 export const BOOT_TEXT: Partial<Record<Locale, BootText>> = {
-  en: { loading: 'Loading Novus', slow: 'Slow connection, still loading', title: 'Novus · Track any place on Earth' },
+  en: { loading: 'Loading Novus', slow: 'Slow connection, still loading', title: 'Novus · Orbital observability, satellite imagery and hazard intelligence' },
   es,
   fr,
   de,

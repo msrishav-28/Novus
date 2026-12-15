@@ -157,7 +157,7 @@ const results: typeof en = {
   sections: { summary: 'Samenvatting', passes: 'Overvluchten', watchedContinuously: 'Voortdurend bekeken' },
   checkingArchives: 'Archieven doorzoeken',
   invite: {
-    text: 'Iets keek deze week ook naar jou.',
+    text: 'Volg elke plek op aarde',
     checkPlace: 'Zoek jouw plek',
     dismiss: 'Sluiten',
   },

@@ -144,7 +144,7 @@ const results: typeof en = {
   checkingArchives: 'Đang kiểm tra các kho lưu trữ',
   invite: {
     /** The share hook, echoing the hero; *cũng có* puts "too" on the event (you as well), not on "something" (§3.6) */
-    text: 'Tuần này, cũng có thứ gì đó quan sát bạn.',
+    text: 'Theo dõi mọi nơi trên Trái Đất',
     /** "Your place" is where you are, *nơi bạn ở*, not the calque *nơi của bạn* */
     checkPlace: 'Xem nơi bạn ở',
     dismiss: 'Đóng',

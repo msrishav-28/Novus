@@ -455,7 +455,7 @@ Card words:
 | overhead | *[SAT] đã bay qua [PLACE] ở độ cao [ALT] [WHEN].* |
 | week | *31 vệ tinh đã quan sát Waterloo tuần này. 12 bức ảnh đã được công bố.* |
 | hooks | *Tuần này, cũng có thứ gì đó quan sát bạn.* · *Tuần này, thứ gì đã bay qua trên đầu bạn?* |
-| credit | *via @armaangupt0* (the X convention; never *qua*) |
+| credit | *via @msrishav-28* (the X convention; never *qua*) |
 | file names | `novus-sentinel-2c-waterloo-2026-11-01.png` · `novus-waterloo-tuan-2026-11-01.png` · video fallback word `dia-diem` |
 
 **Share sheet:** *Chia sẻ lượt bay này* · *Chia sẻ ảnh này* · *Chia sẻ tóm tắt tuần này* (never *Chia sẻ tuần này*,
@@ -526,7 +526,7 @@ The ladder reads image > swept over > maybe > passed, in titles and lanes alike.
 | Or try / Or click the globe to drop a pin / Drop a pin / Example places (aria) | *Hoặc thử* / *Hoặc bấm vào quả địa cầu để thả ghim* / *Thả ghim* / *Địa điểm ví dụ* |
 | Hold the globe anywhere to move it / No named place nearby | *Nhấn giữ quả địa cầu để dời ghim* (*Nhấn giữ* is press-and-hold; bare *Giữ* is "keep") / *Không có địa danh ở gần* (146 of 156 px; *gần đây* also reads "recently") |
 | Surprise me / Surprise me: a famous place picked at random | *Ngẫu nhiên* / *Ngẫu nhiên: một địa danh nổi tiếng bất kỳ* (never *Làm tôi bất ngờ*) |
-| Built by @armaangupt0 | *Do @armaangupt0 thực hiện* (never *Được xây dựng bởi*) |
+| Built by @msrishav-28 | *Do @msrishav-28 thực hiện* (never *Được xây dựng bởi*) |
 | Open source / Open source: the code on GitHub (laptops only) | *Mã nguồn mở* / *Mã nguồn mở: dự án trên GitHub* (credit and link 313 px of the 339 the line allows) |
 
 **Results, notes and faults**
@@ -680,14 +680,14 @@ The ladder reads image > swept over > maybe > passed, in titles and lanes alike.
     không bao giờ đọc cookie đó.*
   - *Liên kết chia sẻ* → *Chỉ được tạo khi bạn chia sẻ. Ai có liên kết sẽ thấy tên địa điểm, một điểm được làm tròn đến
     khoảng 1 km, và lượt bay bạn đã chọn.*
-- **Credits:** *Thực hiện* · *Armaan, @armaangupt0 trên X*; labels *Kho lưu trữ*, *Quỹ đạo*, *Tên địa điểm*, *Bề mặt
+- **Credits:** *Thực hiện* · *Rishav, @msrishav-28 trên X*; labels *Kho lưu trữ*, *Quỹ đạo*, *Tên địa điểm*, *Bề mặt
   Trái Đất*, *Phông chữ*; *Ảnh từ GIBS của NASA, thuộc EOSDIS. GOES qua NOAA và CIRA, Himawari qua JMA.* OpenStreetMap's
   own Vietnamese attribution: *© Những người đóng góp OpenStreetMap (ODbL)*. Product, agency, licence and people's names
   stay as they are.
 - **Keyboard:** *Tìm một địa điểm* · *Di chuyển giữa các gợi ý* · *Chọn* · *Chuyển giữa các lượt bay* · *Ảnh trước /
   tiếp theo* · *Phóng to ảnh* · *Thu phóng (khi đã phóng to)* · *Phát hoặc tạm dừng phát lại* · *Quay lại, hoặc
   đóng* · *Trang này*. Key caps as Vietnamese keyboards print them (US layout): *Enter*, *Space*, *Esc*.
-- **Foot:** *Do @armaangupt0 thực hiện* · *Làm từ dữ liệu công khai. Không bức ảnh nào ở đây do chúng tôi chụp.*
+- **Foot:** *Do @msrishav-28 thực hiện* · *Làm từ dữ liệu công khai. Không bức ảnh nào ở đây do chúng tôi chụp.*
 
 ---
 

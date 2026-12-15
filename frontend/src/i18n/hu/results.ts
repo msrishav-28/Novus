@@ -203,7 +203,7 @@ const results: typeof en = {
   checkingArchives: 'Archívumok átnézése',
   invite: {
     // The hero with «is» after the word it adds: "you too" (§3.5, §9.1).
-    text: 'Valami téged is figyelt a héten.',
+    text: 'Kövess bármely helyet a Földön',
     checkPlace: 'Nézd meg a saját helyed',
     dismiss: 'Bezárás',
   },

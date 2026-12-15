@@ -21,7 +21,7 @@ const INPUT: CardInput = {
   timeZone: 'America/Toronto',
   pass: { altitudeKm: 795, offNadirDeg: 5.3, groundDistanceKm: 61 },
   capture: { collection: 'sentinel-2-l2a', itemId: 'S2C_MSIL2A_20261101T161421_R140_T17TNJ_20261102T164803', gsdM: 10, datetime: T },
-  host: 'www.watched.earth',
+  host: 'www.novus.earth',
 }
 const IMAGE = { dataUri: 'data:image/jpeg;base64,AAAA' }
 

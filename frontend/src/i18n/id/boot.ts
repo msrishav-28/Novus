@@ -16,6 +16,6 @@ import type { BootText } from '../bootText.ts'
 
 const loading = 'Memuat Novus'
 const slow = 'Koneksi lambat, masih memuat'
-const title = 'Novus · Sesuatu mengawasi kamu minggu ini'
+const title = 'Novus · Bumi, diamati langsung dari orbit'
 
 export default { loading, slow, title } satisfies BootText

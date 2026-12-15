@@ -17,6 +17,6 @@ import type { BootText } from '../bootText.ts'
 
 const loading = 'Chargement de Novus'
 const slow = 'Connexion lente, chargement en cours'
-const title = 'Novus · Quelque chose vous observait cette semaine'
+const title = 'Novus · La Terre, observée en direct depuis l’orbite'
 
 export default { loading, slow, title } satisfies BootText

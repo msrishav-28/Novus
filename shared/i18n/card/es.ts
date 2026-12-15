@@ -31,7 +31,6 @@ const f = fmt('es')
 
 // ── Days at the place's zone, from Intl's parts ──────────────────────────────────────────────────────────────────────
 
-/** One instant's date parts in Spanish at a zone, without the abbreviation point an older ICU may add ("nov."). */
 function dateParts(ms: number, timeZone: string, opts: Intl.DateTimeFormatOptions): (t: Intl.DateTimeFormatPartTypes) => string {
   const ps = dateFormat('es', timeZone, opts).formatToParts(ms)
   return (t) => (ps.find((p) => p.type === t)?.value ?? '').replace(/\.$/, '')
@@ -87,6 +86,7 @@ const moving = (heading?: number) => (heading !== undefined && COMPASS[heading] 
 
 const es: CardMessages = {
   // ── The headline ──────────────────────────────────────────────────────────────────────────────────────────────────
+
   headline: (satellites: number, place: string, cut: boolean): Rich => [watched(satellites), accent(place, ...stop(cut))],
   headlineBy: {
     imaged: (sat: SatName, place: string, cut: boolean): Rich => [`${subject(sat)} observó`, accent(place, ...stop(cut))],
@@ -182,20 +182,18 @@ const es: CardMessages = {
   invite: 'Sigue cualquier lugar de la Tierra',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
-  hero: [['Algo'], ['orbita sobre ', accent('ti')], ['esta semana.']] as Rich[],
+  hero: [['La Tierra,'], ['observada ', accent('en directo')], ['desde la órbita.']] as Rich[],
   enterAnyPlace: 'Busca cualquier lugar',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Una foto real del satélite Sentinel-2 de Palm Jumeirah, Dubái, junto a la frase: Algo orbita sobre ti esta semana. Busca cualquier lugar de la Tierra.',
+  defaultAlt: 'La Tierra, observada en directo desde la órbita.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
   page: {
-    title: 'Algo orbita sobre ti esta semana.',
-    description:
-      'Busca cualquier lugar de la Tierra. Mira todos los satélites que lo sobrevolaron en los últimos 7 días y las imágenes reales que tomaron.',
-    placeTitle: (place: string) => `Qué orbita sobre ${place} esta semana`,
+    title: 'La Tierra, observada en directo desde la órbita.',
+    description: 'Observación orbital de Novus, imágenes satelitales públicas e inteligencia ambiental multirriesgo en directo.',
+    placeTitle: (place: string) => `Informe orbital · ${place}`,
     placeDescription: (place: string) =>
-      `Todos los satélites que pasaron sobre ${place} en los últimos 7 días y las imágenes reales que tomaron. ¿Qué orbita sobre ti esta semana?`,
+      `Imágenes satelitales públicas y observaciones orbitales de ${place}, con inteligencia ambiental multirriesgo en directo.`,
     opening: ['Abriendo ', accent('Novus')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -205,13 +203,13 @@ const es: CardMessages = {
   straightDown: 'Miraba directamente hacia abajo.',
   offNadir: (deg: number) => `Miraba a ${f.dec(deg, 1)}° de la vertical.`,
   cloudCover: (pct: number) => `Nubosidad: ${f.int(pct)}%.`,
-  inSwath: (place: string) => `Su franja cubrió ${place}.`,
+  inSwath: (place: string) => `Su franja cubrió $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `La vista más cercana es de ${ofSat(sat)}.`,
     lastClear: (sat: SatName) => `La última vista despejada es de ${ofSat(sat)}.`,
     first: (sat: SatName) => `La primera imagen es de ${ofSat(sat)}.`,
   },
-  question: '¿Qué orbita sobre ti esta semana?',
+  question: '¿Qué orbita sobre ti?',
   cardAlt: {
     withPhoto: (sat: SatName) => `La tarjeta para compartir, con la imagen más cercana de la semana, de ${ofSat(sat)}.`,
     plain: 'La tarjeta para compartir.',

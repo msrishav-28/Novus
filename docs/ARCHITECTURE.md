@@ -17,7 +17,7 @@ flowchart TD
     Engine["Archive Report Engine (frontend/src/engine/report.ts)"]
     Imagery["STAC, GIBS, EUMETSAT & Pixel Worker (frontend/src/imagery/)"]
     MonClient["Monitoring Client (frontend/src/monitoring/)"]
-    Bmc["Buy Me a Coffee static assets (frontend/public/brand/bmc/)"]
+    Bmc["Buy Me a Coffee logo asset (frontend/public/brand/bmc/bmc-logo.svg)"]
     UI --> Engine
     UI --> Globe
     Engine --> Imagery
@@ -128,7 +128,7 @@ Read first: [`docs/DESIGN.md`](./DESIGN.md) (non-negotiable art direction), `fro
 | **globe** | `frontend/src/globe/` | `<GlobeCanvas/>` (WebGL 2 Earth, sun/terminator, clouds, atmosphere, stars, capture decals, ground tracks, dropped pin, instanced `PlanetaryMarkers`, context-loss recovery). |
 | **ui-shell & results** | `frontend/src/ui/{hud,landing,pages,results,share,system,timelapse}/` | `<Hud/>`, `<Landing/>`, `<SearchBox/>` (`aoiParser.ts` decimal/DMS/bbox/GeoJSON), `<AboutPage/>`, `<ResultsView/>`, `<MonitoringPanel/>` (`Cards \| Table`, `[E1..E7]` Evidence Inspector, `.md` export, Watchlist `All \| Alerts` filter), `<PlanetaryFeedPanel/>`, `<ShareSheet/>`, `<Timelapse/>`. |
 | **backend & api** | `backend/api/`, `backend/worker/`, `api/` | Cloudflare Worker router (`router.ts`, canonical `analyzeCacheQuery`/`firmsCacheQuery`/`planetaryCacheQuery`/`cardCacheQuery`/`panCacheQuery`) & Vercel Node 24 handlers, `readUtf8BodyCapped` (`16,384` bytes), `/api/analyze`, `/api/health`, `/api/gee-tiles`, `/api/planetary`, `/api/firms`, `/api/insights`, `/api/pan`, `/api/geo`, `/api/geo-frames`, `/api/s`, `/api/og`, `/api/e`. |
-| **public brand assets** | `frontend/public/brand/bmc/` | Locally served Buy Me a Coffee logo and button variants used by the app; the external support page opens only when a visitor follows its link. |
+| **public brand assets** | `frontend/public/brand/bmc/` | Locally served Buy Me a Coffee logo asset (`bmc-logo.svg`) used by the app; the external support page opens only when a visitor follows its link. |
 | **database** | `database/migrations/`, `database/tests/` | Migrations `0001_init.sql`..`0036_novus_monitor.sql`; RLS enabled with zero direct client policies; `SECURITY DEFINER` RPCs (`create_share`, `get_share`, `pin_aoi` 200-row cap & score-derived `overall_level`, `list_aois`, `record_monitor_snapshot` 48-row/AOI cap, `list_monitor_snapshots`, `log_events`). |
 
 ## Critical Runtime Contracts

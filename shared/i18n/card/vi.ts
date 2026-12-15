@@ -180,28 +180,25 @@ const card: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
   /** The footer's invitation: the share hook's question, as short as the row allows */
-  invite: 'Thứ gì đã quan sát bạn?',
+  invite: 'Theo dõi mọi nơi trên Trái Đất',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines, the reader alone on the last: "quan sát bạn." (≈ 450 px at 88 px) would leave the 466 px column no margin (vi.md §3.1).
-  hero: [['Tuần này,'], ['có thứ gì đó'], ['quan sát'], [accent('bạn'), '.']] as Rich[],
+  hero: [['Trái Đất,'], ['được quan sát ', accent('trực tiếp')], ['từ quỹ đạo.']] as Rich[],
   enterAnyPlace: 'Chọn một nơi trên Trái Đất',
   defaultPlace: 'Palm Jumeirah',
   /** *thật* right after *ảnh*, the agent in *do … chụp* (an optical photograph, so *chụp*) */
-  defaultAlt:
-    'Ảnh thật của Palm Jumeirah, Dubai, do vệ tinh Sentinel-2 chụp, bên cạnh dòng chữ: Tuần này, có thứ gì đó quan sát bạn. Chọn một nơi trên Trái Đất.',
+  defaultAlt: 'Trái Đất được quan sát trực tiếp từ quỹ đạo.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Tuần này, có thứ gì đó quan sát bạn.',
-    description:
-      'Chọn một nơi bất kỳ trên Trái Đất. Xem mọi vệ tinh đã bay qua nơi đó trong 7\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại.',
-    /** A heading without a question mark is a noun phrase, *Những gì …*: *Thứ gì …* would be a question cut short */
-    placeTitle: (place: string) => `Những gì đã quan sát ${place} tuần này`,
+    title: 'Trái Đất được quan sát trực tiếp từ quỹ đạo.',
+    description: 'Khả năng quan sát quỹ đạo của Novus, ảnh vệ tinh công khai và thông tin môi trường trực tiếp về nhiều mối nguy.',
+    placeTitle: (place: string) => `Bản tin quỹ đạo · ${place}`,
     placeDescription: (place: string) =>
-      `Mọi vệ tinh đã bay qua ${place} trong 7\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại. Tuần này, thứ gì đã quan sát bạn?`,
+      `Ảnh vệ tinh công khai và quan sát quỹ đạo tại ${place}, cùng thông tin môi trường trực tiếp về nhiều mối nguy.`,
     opening: ['Đang mở ', accent('Novus')] as Rich,
   },
   /** "Sentinel-2C đã bay qua Waterloo ở độ cao 795 km lúc 11:21 EST, Chủ Nhật 1/11/2026, di chuyển về hướng nam." */
@@ -217,13 +214,13 @@ const card: CardMessages = {
   straightDown: 'Camera hướng thẳng xuống.',
   offNadir: (deg: number) => `Camera nghiêng ${f.dec(deg, 1)}° so với phương thẳng đứng.`,
   cloudCover: (pct: number) => `Lượng mây: ${f.int(pct)}%.`,
-  inSwath: (place: string) => `${place} nằm trong dải quét.`,
+  inSwath: (place: string) => `$${place} nằm trong dải quét.`,
   bestFrom: {
     closest: (sat: SatName) => `Ảnh chi tiết nhất do ${namedObject(sat)} ghi lại.`,
     lastClear: (sat: SatName) => `Ảnh không mây mới nhất do ${namedObject(sat)} ghi lại.`,
     first: (sat: SatName) => `Ảnh đầu tiên do ${namedObject(sat)} ghi lại.`,
   },
-  question: 'Tuần này, thứ gì đã quan sát bạn?',
+  question: 'Có gì đang bay trên đầu?',
   cardAlt: {
     withPhoto: (sat: SatName) => `Thẻ chia sẻ của Novus, với ảnh chi tiết nhất trong tuần, do ${namedObject(sat)} ghi lại.`,
     plain: 'Thẻ chia sẻ của Novus.',

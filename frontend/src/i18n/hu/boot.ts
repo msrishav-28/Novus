@@ -15,5 +15,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'A Novus betöltése',
   slow: 'Lassú kapcsolat, a betöltés még tart',
-  title: 'Novus · Valami figyelt téged a héten',
+  title: 'Novus · A Föld élő megfigyelése a világűrből',
 } satisfies BootText

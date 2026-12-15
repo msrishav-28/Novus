@@ -45,12 +45,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Algo'], ['observou ', accent('você')], ['esta semana.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Busque qualquer lugar da Terra. Veja todos os satélites que passaram sobre ele ${
-      isOneDay(days) ? 'no último dia' : `nos últimos ${f.int(days)} dias`
-    }, e as imagens reais que captaram.`,
-  ],
+  hero: [['Terra,'], ['observada ', accent('ao vivo')], ['da órbita.']] as Rich[],
+  sub: (_days: number): Rich => ['Observabilidade orbital da Novus, imagens públicas de satélite e inteligência ambiental ao vivo sobre múltiplos riscos.'],
   builtBy: (handle: string) => `Feito por ${handle}`,
   support: 'Ajude o Novus a continuar grátis :)',
   supportShort: 'Ajude a mantê-lo grátis :)',

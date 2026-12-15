@@ -467,7 +467,7 @@ These are the agreed forms. Write the rest of each namespace from them.
 |---|---|
 | `lastDays(days)` | `آخر 7 أيام` (`آخر يوم`، `آخر يومين`، `آخر 11 يومًا`) |
 | `windowRange` | `1 ← 8 نوفمبر 2026 UTC`، `29 أكتوبر ← 5 نوفمبر 2026 UTC` (build it from `formatRangeToParts` and replace the separator with ` ← `) |
-| `builtBy(handle)` | `من صنع @armaangupt0` |
+| `builtBy(handle)` | `من صنع @msrishav-28` |
 | `sourceLink` · `sourceLinkLabel` | `مفتوح المصدر` · `مفتوح المصدر: الشيفرة على GitHub` (the ↗ after it mirrors to point left, away from the words) |
 | `searchPlaceholder` · `placeLabel` | `البحث عن مكان` · `المكان` |
 | `searching` · `searchUnavailable` · `noMatch` | `جارٍ البحث` · `البحث غير متاح` · `لا نتائج` |
@@ -684,10 +684,10 @@ These are the agreed forms. Write the rest of each namespace from them.
 | `privacy.where` · `kept` | `أين تجري الحسابات` / `تجري حسابات المدارات في متصفحك.` · `ما نحتفظ به` / `نعدّ عمليات البحث بحسب المدينة ومنطقة تقريبية عرضها 10 كم، لا بحسب بقعتك الدقيقة أبدًا، ونحتفظ بإحصاء لما يُفتح ويُشارك. لا عناوين IP، ولا ملفات تعريف ارتباط خاصة بنا، ولا شيء يربط زيارة بأخرى.` |
 | `privacy.others` | `من يرى ذلك أيضًا` / `معظم أسماء الأماكن من قائمة مدمجة في الموقع. وتذهب عمليات البحث الأخرى إلى Open-Meteo أو Photon أو Nominatim. تُحمَّل الصور مباشرة من الأرشيفات. يحصي مستضيفنا مشاهدات الصفحات والسرعة دون ملفات تعريف الارتباط، وقد يضع ملف تعريف ارتباط أمنيًا واحدًا للتمييز بين البشر والروبوتات. لا نقرؤه أبدًا.` |
 | `privacy.links` | `روابط المشاركة` / `لا تُنشأ إلا عند مشاركة شيء. كل من لديه الرابط يرى اسم المكان، وبقعة مقرّبة إلى نحو 1 كم، والمرور المختار.` |
-| `credits` | `من صنع` / `Armaan، [@armaangupt0] على X` · `الصور من خدمة GIBS التابعة لناسا، ضمن EOSDIS. صور GOES عبر NOAA وCIRA، وHimawari عبر JMA.` · `الأرشيفات` · `المدارات` · `أسماء الأماكن` · `خرائط الأرض` · `الخطوط` / `Instrument Sans وSerif من Instrument، وMartian Mono من Evil Martians، وNoto Sans Arabic وAmiri للعربية (SIL OFL).` |
+| `credits` | `من صنع` / `Rishav، [@msrishav-28] على X` · `الصور من خدمة GIBS التابعة لناسا، ضمن EOSDIS. صور GOES عبر NOAA وCIRA، وHimawari عبر JMA.` · `الأرشيفات` · `المدارات` · `أسماء الأماكن` · `خرائط الأرض` · `الخطوط` / `Instrument Sans وSerif من Instrument، وMartian Mono من Evil Martians، وNoto Sans Arabic وAmiri للعربية (SIL OFL).` |
 | `keys` | `البحث عن مكان` · `التنقل بين الاقتراحات` · `اختيار` · `التنقل بين مرات المرور` · `الصورة السابقة / التالية` · `تكبير الصورة` · `التكبير (عند فتح الصورة)` · `تشغيل إعادة العرض أو إيقافها` · `رجوع أو إغلاق` · `هذه الصفحة` |
 | `keyNames` | `Enter` · `مسافة` · `Esc` |
-| `builtBy` · `footerNote` | `من صنع [@armaangupt0]` · `صُنع من بيانات عامة. لم نلتقط أيًّا من هذه الصور.` |
+| `builtBy` · `footerNote` | `من صنع [@msrishav-28]` · `صُنع من بيانات عامة. لم نلتقط أيًّا من هذه الصور.` |
 
 **Small namespaces**: `switcher` `اللغة` / `اللغة: العربية. تغيير`; `system` `إغلاق` · `توسيع اللوحة` ·
 `طي اللوحة`; `geo.where(rest, country)` `[rest]، [country]` (`rest` stays whole and as it came); `sats`: one sentence

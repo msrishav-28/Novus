@@ -1,9 +1,8 @@
 /**
  * Indonesian copy for the share card and the share page (see ./en.ts for where each message shows, its slots and its
- * constraints; docs/i18n/id.md §3.6 is the authority on every line here).
- *
- * Pure TypeScript with no DOM, Node or src/ imports, like ./en.ts: the server reads it through cardMessages('id'), and
- * the app's Indonesian bundle lists this same module as its 'card' namespace.
+ * constraints; docs/i18n/id.md §3.6 is the authority on every line here). Pure TypeScript, no DOM, Node or src/
+ * imports, like ./en.ts: the server reads it through cardMessages('id'), and the app's Indonesian bundle lists this same
+ * module as its 'card' namespace.
  *
  * Why it reads this way:
  *  - Every card leads with the week's N, "[NUM] satelit mengawasi", and the place (with its full stop, or "minggu
@@ -30,7 +29,7 @@ const f = fmt('id')
 const dayYear = (ms: number, timeZone: string) => formatDate('id', ms, timeZone, { day: 'numeric', month: 'short', year: 'numeric' })
 /** "Minggu, 1 Nov 2026": a day in a sentence */
 const proseDay = (ms: number, timeZone: string) =>
-  formatDate('id', ms, timeZone, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })
+  formatDate('id', ms, timeZone, { weekday: 'long', day: 'numeric', month: 'short' })
 /** "3 Nov" */
 const dayMonth = (ms: number, timeZone: string) => formatDate('id', ms, timeZone, { day: 'numeric', month: 'short' })
 
@@ -139,25 +138,25 @@ const card: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
-  invite: 'Pantau setiap tempat di Bumi',
+  invite: 'Lacak tempat mana pun di Bumi',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Four lines: "mengawasi kamu" (538 px at 88 px) does not fit the 466 px column on one line (id.md §3.1).
-  hero: [['Sesuatu'], ['beredar di atas ', accent('kamu')], ['minggu ini.']] as Rich[],
+  // "Something / orbits above you / this week." (id.md §3.1): kept to three compact lines so the card fits the 466 px
+  // column.
+  hero: [['Bumi,'], ['diamati ', accent('langsung')], ['dari orbit.']] as Rich[],
   enterAnyPlace: 'Pilih tempat di Bumi',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Foto satelit Sentinel-2 asli dari Palm Jumeirah, Dubai, di samping kalimat: Sesuatu beredar di atas kamu minggu ini. Pilih tempat di Bumi.',
+  defaultAlt: 'Bumi, diamati langsung dari orbit.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Sesuatu beredar di atas kamu minggu ini.',
-    description: 'Pilih tempat mana pun di Bumi. Lihat setiap satelit yang melintas di atasnya dalam 7 hari terakhir, beserta citra aslinya.',
-    placeTitle: (place: string) => `Apa yang beredar di atas ${place} minggu ini`,
+    title: 'Bumi, diamati langsung dari orbit.',
+    description: 'Observabilitas orbit Novus, citra satelit publik, dan intelijen lingkungan langsung untuk berbagai bahaya.',
+    placeTitle: (place: string) => `Ringkasan orbit · ${place}`,
     placeDescription: (place: string) =>
-      `Setiap satelit yang melintas di atas ${place} dalam 7 hari terakhir, beserta citra aslinya. Apa yang beredar di atas kamu minggu ini?`,
+      `Citra satelit publik dan pengamatan orbit untuk ${place}, dengan intelijen lingkungan langsung untuk berbagai bahaya.`,
     opening: ['Membuka ', accent('Novus')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -167,13 +166,13 @@ const card: CardMessages = {
   straightDown: 'Kameranya menghadap lurus ke bawah.',
   offNadir: (deg: number) => `Kameranya miring ${f.dec(deg, 1)}° dari arah lurus ke bawah.`,
   cloudCover: (pct: number) => `Tutupan awan: ${f.int(pct)}%.`,
-  inSwath: (place: string) => `Sapuannya mencakup ${place}.`,
+  inSwath: (place: string) => `Sapuannya mencakup $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `Citra paling rinci berasal dari ${namedObject(sat)}.`,
     lastClear: (sat: SatName) => `Citra cerah terakhir berasal dari ${namedObject(sat)}.`,
     first: (sat: SatName) => `Citra pertama berasal dari ${namedObject(sat)}.`,
   },
-  question: 'Apa yang beredar di atas kamu minggu ini?',
+  question: 'Apa yang mengorbit di atas?',
   cardAlt: {
     withPhoto: (sat: SatName) => `Kartu Novus, dengan citra paling rinci minggu ini, dari ${namedObject(sat)}.`,
     plain: 'Kartu Novus.',

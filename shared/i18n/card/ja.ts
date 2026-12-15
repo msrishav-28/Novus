@@ -166,29 +166,28 @@ const card: CardMessages = {
     return `${d.month}/${d.day}`
   },
   aSatellite: UNKNOWN_SATELLITE,
-  invite: '地球上のどの場所でも追跡せよ',
+  invite: '地球上のあらゆる場所を追跡',
 
-  // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
+  // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   /**
-   * The landing hero in four lines, not three: 今週、何かが is 6 em at 88 px and would overflow the 466 px column
-   * (satori has no palt). Parts touch, so no spaces anywhere (§3.1).
+   * "Something / is orbiting above you / this week." kept to three compact lines so the card fits the 466 px column.
+   * Parts touch, so no spaces anywhere (§3.1).
    */
-  hero: [['何かが'], ['頭上を周回 ', accent('している')], ['。']] as Rich[],
+  hero: [['地球を、'], ['軌道から ', accent('リアルタイムで観測')], ['。']] as Rich[],
   enterAnyPlace: '地球上の好きな場所を入力',
   defaultPlace: 'パーム・ジュメイラ',
-  defaultAlt:
-    'パーム・ジュメイラ（ドバイ）を写した実際のSentinel-2の衛星写真と、「今週、何かがあなたの頭上を周回している。地球上の好きな場所を入力」の一文。',
+  defaultAlt: '地球を軌道からリアルタイムで観測。',
 
-  // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
+  // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '今週、何かがあなたの頭上を周回している。',
+    title: '地球を軌道からリアルタイムで観測。',
     /** The landing's sub line (§3.2): a consequence conditional, never a command */
-    description: '地球上の好きな場所を入力すると、過去7日間にその上空を通ったすべての衛星と、実際に撮られた画像が見られる。',
-    placeTitle: (place: string) => `この1週間、${place}の頭上を周回しているもの`,
+    description: 'Novusの軌道観測、公開衛星画像、複数の環境リスクに関するリアルタイム情報。',
+    placeTitle: (place: string) => `軌道ブリーフ · ${place}`,
     placeDescription: (place: string) =>
-      `過去7日間に${place}の上空を通ったすべての衛星と、実際に撮られた画像。今週、あなたの頭上を周回しているのは？`,
+      `${place}の公開衛星画像と軌道観測、複数の環境リスクに関するリアルタイム情報。`,
     opening: [accent('Novus'), 'へ移動中…'] as Rich,
   },
   /**
@@ -207,14 +206,14 @@ const card: CardMessages = {
   straightDown: '真下を見ていた。',
   offNadir: (deg: number) => `真下から${f.dec(deg, 1)}°傾いた方向を見ていた。`,
   cloudCover: (pct: number) => `雲量は${f.int(pct)}%。`,
-  inSwath: (place: string) => `${place}は観測幅に入っていた。`,
+  inSwath: (place: string) => `$${place}は観測幅に入っていた。`,
   bestFrom: {
     closest: (sat: SatName) => `最も詳細な画像は${named(sat)}によるもの。`,
     lastClear: (sat: SatName) => `直近の晴天画像は${named(sat)}によるもの。`,
     first: (sat: SatName) => `最初の画像は${named(sat)}によるもの。`,
   },
   /** "What watched you this week?": the product verb, as the English has it (not the post's hookPassed) */
-  question: '今週、あなたの頭上を周回しているのは？',
+  question: '頭上を周回しているのは？',
   cardAlt: {
     /**
      * After the week's title, which already says この1週間. The satellite gets its own sentence, as in bestFrom: put

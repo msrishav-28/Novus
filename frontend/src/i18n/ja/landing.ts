@@ -32,13 +32,9 @@ const landing: typeof en = {
     return `${utcDay(a, true)} → ${utcDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
   /** Three phrases (文節) in a falling cadence; the parts touch, with no spaces anywhere. */
-  hero: [['今週、何かが'], [accent('あなた'), 'を'], ['見ていた。']] as Rich[],
+  hero: [['地球を、'], ['軌道から ', accent('リアルタイムで観測')], ['。']] as Rich[],
   /** The day count is plain text, and 7日間 stays one phrase (the sub breaks at phrases). */
-  sub: (days: number): Rich => [
-    '地球上の好きな場所を入力すると、過去',
-    f.int(days),
-    '日間にその上空を通ったすべての衛星と、実際に撮られた画像が見られる。',
-  ],
+  sub: (_days: number): Rich => ['Novusの軌道観測、公開衛星画像、複数の環境リスクに関するリアルタイム情報。'],
   builtBy: (handle: string) => `制作 ${handle}`,
   support: 'Novusの無料運営を応援する :)',
   supportShort: '無料運営を応援する :)',

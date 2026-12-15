@@ -62,14 +62,14 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${when(w)}${withName(withName('', sat, '从'), place, `上空 ${km(altitudeKm)} 处经过。`)}`,
   },
-  hookWatched: '这一周，也有东西注视过你。',
-  hookPassed: '这一周，有什么从你头顶经过？',
+  hookWatched: '追踪你所在位置的轨道观测。',
+  hookPassed: '头顶有什么正在绕行？',
   /** The handle line is the same in every language */
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII, as English) ─────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 
 export default share

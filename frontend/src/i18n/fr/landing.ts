@@ -55,10 +55,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Quelque chose'], [accent('vous'), ' observait'], ['cette semaine.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Choisissez un lieu, n’importe où sur Terre. Vous verrez tous les satellites qui l’ont survolé ces ${lastSpan(days)}, et les images qu’ils ont réellement prises.`,
-  ],
+  hero: [['La Terre,'], ['observée ', accent('en direct')], ['depuis l’orbite.']] as Rich[],
+  sub: (_days: number): Rich => ['L’observation orbitale de Novus, des images satellite publiques et une veille environnementale multi-aléas en direct.'],
   builtBy: (handle: string) => `Créé par ${handle}`,
   support: 'Aidez Novus à rester gratuit :)',
   supportShort: 'Aidez-le à rester gratuit :)',

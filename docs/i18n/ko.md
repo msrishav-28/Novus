@@ -512,7 +512,7 @@ sheet's post preview already carries 당신도) · `enterAnyPlace` 지구 어디
 | overhead | [SAT] 위성이 현지 시각 [DAY] [TIME]에 고도 [ALT]에서 [PLACE] 상공을 지나갔다. |
 | hookWatched | 지난 일주일, 무언가 당신도 지켜봤다. |
 | hookPassed | 지난 일주일, 당신 머리 위로는 무엇이 지나갔을까? |
-| credit | via @armaangupt0 (an X convention, kept) |
+| credit | via @msrishav-28 (an X convention, kept) |
 
 [DAY] in the post is the prose day (11월 1일(일)), [TIME] the 24 h clock (11:21). 머리 위 is the idiom for "over
 you"; the ban on it in §3.5 is about the overhead verdict's claim, not a rhetorical hook. The product asks two
@@ -878,7 +878,7 @@ In every card sentence, `sat` undefined goes through `named()` (§5.3): 이름 �
 | privacy.kept | 남기는 것 / Novus는 검색을 도시와 약 10 km 크기의 구역 단위로만 세고, 정확한 지점은 남기지 않는다. 무엇이 열리고 공유됐는지도 집계한다. IP 주소도, 자체 쿠키도, 한 방문과 다음 방문을 잇는 정보도 남기지 않는다. |
 | privacy.others | 다른 곳이 보는 것 / 대부분의 장소 이름은 사이트에 내장된 목록에서 나온다. 그 밖의 검색은 Open-Meteo, Photon 또는 Nominatim으로 간다. 이미지는 아카이브에서 바로 불러온다. 호스팅 업체는 쿠키 없이 페이지 조회 수와 속도를 집계하고, 사람과 봇을 구분하려고 보안 쿠키 하나를 둘 수 있다. Novus는 그 쿠키를 읽지 않는다. |
 | privacy.links | 공유 링크 / 무언가를 공유할 때만 만든다. 링크가 있으면 누구나 장소 이름, 약 1 km 단위로 반올림한 지점, 고른 통과를 볼 수 있다. |
-| credits.madeBy | 만든 사람 / `['Armaan, X ', link(handle)]` |
+| credits.madeBy | 만든 사람 / `['Rishav, X ', link(handle)]` |
 | credits.gibs | 이미지: NASA(미국 항공우주국)의 GIBS(EOSDIS의 일부). GOES는 NOAA(미국 해양대기청)와 CIRA, Himawari는 JMA(일본 기상청) 제공. |
 | credits.archives | 아카이브 / Microsoft Planetary Computer와 Element 84 Earth Search. Landsat의 15 m 밴드는 Copernicus Data Space Ecosystem에서 받았다. |
 | credits.orbits | 궤도 / 궤도 요소는 CelesTrak, SGP4는 satellite.js. |

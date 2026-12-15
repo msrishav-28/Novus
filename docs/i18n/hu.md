@@ -409,7 +409,7 @@ then the text block. The place's block carries *fölött* because the postpositi
 
 **Share post** (`share.post`, hooks): a dateline first (`[DATE], helyi idő szerint [CLOCK].`), then the sentence in the
 card headline's frame. `hookWatched`: *Valami téged is figyelt a héten.* (also `results.invite.text`). `hookPassed`:
-*Mi haladt el a fejed fölött a héten?* `credit`: *via @armaangupt0*. File names keep ASCII: `novus-[sat]-[place]-
+*Mi haladt el a fejed fölött a héten?* `credit`: *via @msrishav-28*. File names keep ASCII: `novus-[sat]-[place]-
 [day].png`, `novus-[place]-het-[day].png`.
 
 ### 3.6 The four verdicts (one vocabulary everywhere)
@@ -440,7 +440,7 @@ Source of truth: `frontend/src/i18n/hu/verdicts.ts`; the card mirrors it.
   találat*, *3 találat*, *Név, cím vagy szél., hossz.* (hint). Locate: *Saját helyzetem* (full), *Hol vagyok?*
   (phones), *A közelben* (chip), *Bemérés…* (that chip while locating: about as wide as *A közelben*; the status
   line says *Helyzet lekérése*). *Vagy próbáld ki* (Or try), *Lepj meg* (Surprise me), *Jelölő
-  letűzése* (Drop a pin). *Készítette: @armaangupt0*. The ask: *Segíts, hogy a Novus ingyenes maradjon :)*, short:
+  letűzése* (Drop a pin). *Készítette: @msrishav-28*. The ask: *Segíts, hogy a Novus ingyenes maradjon :)*, short:
   *Segíts, hogy ingyenes maradjon :)*. The example coordinates in `searchDown` stay exactly as English writes them.
 - **Results.** *Összegzés · Áthaladások · Folyamatosan figyelik* (sections). *Idővonal*, *Visszajátszás*, *Új
   keresés*, *Mégse*, *Bezárás*, *Módosítás* (Change), *Legutóbbiak* (Recent), *Áthaladások* (the back crumb: *Összes

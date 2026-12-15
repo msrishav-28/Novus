@@ -37,12 +37,8 @@ const landing: typeof en = {
     const end = newYear ? 'ymd' : a.getUTCMonth() !== b.getUTCMonth() ? 'md' : 'd'
     return `${utcDay(a, 'ymd')} → ${utcDay(b, end)} UTC`
   },
-  hero: [['這星期'], ['有東西'], ['注視過', accent('你'), '。']] as Rich[],
-  sub: (days: number): Rich => [
-    '輸入地球上任何一個地方，看看過去 ',
-    f.int(days),
-    ' 天從上空飛過的每一顆衛星，以及它們實際拍下的影像。',
-  ],
+  hero: [['地球，'], ['正在', accent('即時觀測')], ['。']] as Rich[],
+  sub: (_days: number): Rich => ['Novus 軌道觀測、公開衛星影像，以及多種環境風險的即時情報。'],
   builtBy: (handle: string) => `由 ${handle} 製作`,
   support: '幫 Novus 保持免費 :)',
   supportShort: '幫它保持免費 :)',

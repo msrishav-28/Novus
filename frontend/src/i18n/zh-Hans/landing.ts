@@ -27,12 +27,8 @@ const landing: typeof en = {
     const b = new Date(endMs)
     return `${isoDay(a, true)} → ${isoDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
-  hero: [['这一周'], ['有东西'], ['注视过', accent('你'), '。']] as Rich[],
-  sub: (days: number): Rich => [
-    '输入地球上的任何地方。你会看到过去 ',
-    f.int(days),
-    '\u00a0天里飞过那里的每一颗卫星，以及它们拍下的真实图像。',
-  ],
+  hero: [['地球，'], ['正在', accent('实时观测')], ['。']] as Rich[],
+  sub: (_days: number): Rich => ['Novus 轨道观测、公开卫星影像，以及多种环境风险的实时情报。'],
   builtBy: (handle: string) => `由 ${handle} 制作`,
   support: '帮 Novus 保持免费 :)',
   supportShort: '帮它保持免费 :)',

@@ -17,8 +17,7 @@
  *  - Dates come from Intl's parts at the place's zone, without Intl's «г.» in stamps («вс, 1 нояб. 2026»); in prose the
  *    genitive month and «года» («1 ноября 2026 года»), never a weekday after a preposition; the clock follows «в».
  *  - Prose compass words are Russian (на + accusative: «двигаясь на юго-запад»).
- *  - The default card's hero is five one-word lines: «На этой неделе» (478 px) and «что-то смотрело» (523 px) are both
- *    wider than the 466 px column at the card's 88 px, so no phrase of the landing's three lines fits whole (§3.1).
+ *  - The default card's hero is kept to three compact lines so it fits the 466 px column (§3.1).
  */
 import { fmt } from '../format.js'
 import { dateFormat } from '../dates.js'
@@ -27,7 +26,7 @@ import type { CardMessages, CardWhen, PassFacts, SatName } from './index.js'
 
 const f = fmt('ru')
 
-// ── Days at the place, from Intl's parts ────────────────────────────────────────────────────────────────────────────
+// ── Days at the place's zone, from Intl's parts ──────────────────────────────────────────────────────────────────────
 
 const SHORT_DAY: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
 const LONG_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }
@@ -67,14 +66,14 @@ const stop = (cut: boolean, place: string) => (cut || /[.…!?]$/u.test(place) ?
 /** The headline's serif block: the place and its full stop */
 const head = (place: string, cut: boolean) => accent(place, ...stop(cut, place))
 /** The place as the title of a prose sentence: «Waterloo.» */
-const title = (place: string) => (/[.…!?]$/u.test(place) ? place : `${place}.`)
+const title = (place: string) => (/[.…!?]$/u.test(place) ? place : `$${place}.`)
 
 /** «спутник Sentinel-2C» / «неизвестный спутник» (nominative and accusative alike) */
 const sat = (s: SatName) => (s !== undefined ? `спутник ${s}` : 'неизвестный спутник')
 /** «Спутник Sentinel-2C» / «Неизвестный спутник», opening a sentence */
 const Sat = (s: SatName) => (s !== undefined ? `Спутник ${s}` : 'Неизвестный спутник')
 /** «спутника Sentinel-2C» / «неизвестного спутника» (genitive) */
-const satGen = (s: SatName) => (s !== undefined ? `спутника ${s}` : 'неизвестного спутника')
+const satGen = (s: SatName) => (s !== undefined ? `спутника ${s}` : 'неизвестного спутник')
 
 /**
  * «сюда смотрел 21 спутник» · «сюда смотрели 22 спутника» · «…7 спутников» · «…1,5 спутника»; zero: «ни один известный
@@ -191,28 +190,25 @@ const ru: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   // A lone label (chips, the plan plate's callout); sentences say «неизвестный спутник» themselves.
   aSatellite: 'Спутник',
-  // English invites ("See what watched you"), it doesn't ask: the indirect question as a label, no question mark.
   invite: 'Следи за любым местом на Земле',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Five lines at the card's 88 px, one word each (237 / 229 / 205 / 307 px): the accent still ends the sentence.
-  hero: [['Что-то'], ['крутится ', accent('над тобой')], ['на этой неделе.']] as Rich[],
+  // "Something / circles above you / this week." kept to three compact lines so the card fits the 466 px column (§3.1).
+  hero: [['Земля,'], ['в реальном времени ', accent('наблюдаемая')], ['с орбиты.']] as Rich[],
   // The landing's and the share page's verb («Введи любое место на Земле»), in the footer's 20 characters.
   enterAnyPlace: 'Введи место на Земле',
   defaultPlace: 'Пальма Джумейра',
-  defaultAlt:
-    'Настоящий снимок Пальмы Джумейра (Дубай) со спутника Sentinel-2, а рядом строка «Что-то крутится над тобой на этой неделе. Введи место на Земле».',
+  defaultAlt: 'Земля под наблюдением с орбиты в реальном времени.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Что-то крутится над тобой на этой неделе.',
-    description:
-      'Введи любое место на Земле. Увидишь все спутники, пролетавшие над ним за последние 7\u00a0дней, и настоящие снимки, которые они сделали.',
-    placeTitle: (place: string) => `${place}: что крутится над ним на этой неделе`,
+    title: 'Земля под наблюдением с орбиты в реальном времени.',
+    description: 'Орбитальная наблюдаемость Novus, общедоступные спутниковые снимки и оперативная информация о множестве экологических угроз.',
+    placeTitle: (place: string) => `Орбитальная сводка · ${place}`,
     placeDescription: (place: string) =>
-      `${place}: все спутники, пролетавшие здесь за последние 7\u00a0дней, и настоящие снимки, которые они сделали. Что крутится над тобой на этой неделе?`,
+      `Общедоступные спутниковые снимки и орбитальные наблюдения ${place}, а также оперативная информация о множестве экологических угроз.`,
     opening: ['Открываем ', accent('Novus')] as Rich,
   },
   crossed: (p: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
@@ -238,7 +234,7 @@ const ru: CardMessages = {
     lastClear: (s: SatName) => `Последний ясный кадр сделал ${sat(s)}.`,
     first: (s: SatName) => `Первый снимок сделал ${sat(s)}.`,
   },
-  question: 'Что крутится над тобой на этой неделе?',
+  question: 'Что летит над головой?',
   cardAlt: {
     withPhoto: (s: SatName) => `Карточка для публикации с самым близким кадром недели. Его сделал ${sat(s)}.`,
     plain: 'Карточка для публикации.',

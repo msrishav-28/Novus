@@ -235,7 +235,7 @@ describe('card fonts', () => {
     const share = shareFromParams(
       new URLSearchParams('place=Waterloo&lat=43.47&lon=-80.54&sat=Sentinel-2C&norad=60989&verdict=could&t=1793549661025&alt=794.9&off=5.26&dist=73&az=104&hdg=195'),
     )!
-    for (const card of [defaultCard({ host: 'www.watched.earth' }), shareCard({ spec: buildCardSpec(cardInputFromShare(share, 'www.watched.earth')), image: null })]) {
+    for (const card of [defaultCard({ host: 'www.novus.earth' }), shareCard({ spec: buildCardSpec(cardInputFromShare(share, 'www.novus.earth')), image: null })]) {
       expect(card.props).not.toHaveProperty('lang')
       expect(await cardFonts('en', textOf(card))).toBe(latin)
       const before = bareFamilies(card) as ReactElement

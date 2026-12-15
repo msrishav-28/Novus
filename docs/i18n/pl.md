@@ -570,7 +570,7 @@ weekday.
 | `overhead` | *Waterloo: przelot stacji ISS (ZARYA) na wysokości 420 km, 1 listopada o 21:14 czasu lokalnego.* (non-crewed: *przelot satelity*) |
 | Summary post | *Waterloo pod okiem 31 satelitów w tym tygodniu. Opublikowano 12 obrazów.* |
 | `hookWatched` / `hookPassed` | *Ciebie też coś obserwowało w tym tygodniu.* / *Co przeleciało nad tobą w tym tygodniu?* |
-| `credit` | *via @armaangupt0* (*via* is normal on Polish X) |
+| `credit` | *via @msrishav-28* (*via* is normal on Polish X) |
 | `pngName` / `weekPngName` | *novus-[sat]-[place]-[day].png* / *novus-[place]-tydzien-[day].png* (ASCII only) |
 
 **The share sheet (buttons are mono caps, three to a 360 px phone row, about 12 characters each):**
@@ -791,7 +791,7 @@ the season and nothing else (§8).
 | `about.method.facts.tilting` | *Wychylne kamery* — *Wiele satelitów komercyjnych może się wychylić o 30–45 stopni. Jeśli twoje miejsce było w zasięgu, nazywamy to „Satelita mógł spojrzeć”.* |
 | `about.method.facts.daylight` | *Światło dzienne* — *Zwykłe kamery potrzebują słońca. Przelot w ciemności nigdy nie liczy się jako zdjęcie.* |
 | `about.privacy.kept` | *Liczymy wyszukiwania według miejscowości i przybliżonego obszaru ok. 10 km, nigdy według twojego dokładnego punktu, i prowadzimy licznik tego, co ktoś otwiera i udostępnia. Bez adresów IP, bez własnych plików cookie, bez niczego, co łączy jedną wizytę z następną.* |
-| `about.credits.madeBy` | who *Autor* · text *Armaan, @armaangupt0 na X* |
+| `about.credits.madeBy` | who *Autor* · text *Rishav, @msrishav-28 na X* |
 | `about.credits.placeNames` | *Photon od komoot. Dane mapy © autorzy OpenStreetMap (ODbL).* (OpenStreetMap's own Polish attribution) |
 | `about.builtBy`, `landing.builtBy` | `['Autor: ', link(handle)]` |
 | `landing.sourceLink` / `sourceLinkLabel` | *Kod źródłowy* / *Kod źródłowy w serwisie GitHub* (native, and no case for *GitHub* to take) |
@@ -1632,6 +1632,6 @@ rejected.** Section E (checked and sound) is kept as written.
 | D4 | Time-lapse waiting steps | Accepted. *Przeglądanie archiwum*, *Wybór bezchmurnych ujęć*, *Wywoływanie klatek*, `tooFew`, `unreachable` (§3.8). |
 | D5 | Short weekday for `dayCompact` | Accepted. *nd, pn, wt, śr, cz, pt, sb* from `p.dow` (§6.5). |
 | D6 | Pass view leftovers | Partly accepted. *Widok z góry*, *Pokaż*, *Ostatni / Najbliżej*, *Obszar*; but `left` is *zostało 120* (with plural forms), because *jeszcze 40* would repeat the button beside it (§3.7). |
-| D7 | Keys and credits | Accepted. *Enter / Spacja / Esc*, *Autor: @armaangupt0*, *Armaan, @armaangupt0 na X*, *Język: Polski. Zmień* (§3.9). |
+| D7 | Keys and credits | Accepted. *Enter / Spacja / Esc*, *Autor: @msrishav-28*, *Rishav, @msrishav-28 na X*, *Język: Polski. Zmień* (§3.9). |
 | D8 | Curated places | Accepted. The full table of all 57 entries, with *Elektrownia w Czarnobylu* (the point is the plant) and *okrągłe pola* (not *kręgi zbożowe*) (§4.3). |
 | D9 | Aria built from titles | Accepted. The timeline summary is label: value pairs, and `Timeline.tsx` gets a message instead of `${n} ${title.toLowerCase()}` (§3.6). |

@@ -15,7 +15,7 @@
  *    `had … binnen bereik`, `vloog over` (§3.5). `kon`, never `had … kunnen`.
  *  - Numbers go through fmt('nl') (`35.786 km`). The post travels as plain text through other apps, so its spaces are
  *    ordinary ones.
- *  - File names stay ASCII and English-worded (`watched-…-week-…`): they travel through every app and file system.
+ *  - File names stay ASCII and English-worded (`novus-…-week-…`): they travel through every app and file system.
  */
 import type en from '../en/share'
 import type { PostWhen } from '../en/share'
@@ -75,12 +75,12 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${sat} vloog op ${when(w)} op ${km(altitudeKm)} hoogte over ${end(place)}`,
   },
-  hookWatched: 'Iets keek deze week ook naar jou.',
-  hookPassed: 'Wat vloog er deze week over je heen?',
+  hookWatched: 'Volg de orbitale observatie van jouw locatie.',
+  hookPassed: 'Wat draait er boven je?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 export default share

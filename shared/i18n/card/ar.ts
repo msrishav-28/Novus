@@ -200,27 +200,25 @@ const ar: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «قمر صناعي» themselves.
   aSatellite: 'قمر صناعي',
   // An imperative replaces the English question: track any place on Earth.
-  invite: 'تتبع أي مكان على الأرض',
+  invite: 'تتبّع أي مكان على الأرض',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // "Something / is orbiting above you / this week." (ar.md §3.1): the accent is «فوقك», never vocalised.
-  hero: [['ثمّة شيء'], ['يدور ', accent('فوقك')], ['هذا الأسبوع.']] as Rich[],
+  hero: [['الأرض،'], ['مرصودة ', accent('مباشرة')], ['من المدار.']] as Rich[],
   enterAnyPlace: 'أي مكان على الأرض',
   defaultPlace: 'نخلة جميرا',
-  defaultAlt:
-    `صورة حقيقية من القمر الصناعي${nb}Sentinel-2 لنخلة جميرا في دبي، بجانب العبارة: ثمّة شيء يدور فوقك هذا الأسبوع. أي مكان على الأرض.`,
+  defaultAlt: 'الأرض، مرصودة مباشرة من المدار.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'ثمّة شيء يدور فوقك هذا الأسبوع.',
+    title: 'الأرض، مرصودة مباشرة من المدار.',
     // The sub line (ar.md §3.2): «نريك» replaces the English imperatives with the product's "we".
-    description: `أي مكان على الأرض، نريك كل قمر صناعي مرّ فوقه خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها.`,
-    // «الذي» is the subject and comes first, so the place can only be the object.
-    placeTitle: (place: string) => `ما الذي يدور فوق ${place} هذا الأسبوع`,
+    description: 'رصد مداري من Novus، وصور أقمار صناعية متاحة للجمهور، ومعلومات استخباراتية بيئية مباشرة ومتعددة المخاطر.',
+    placeTitle: (place: string) => `رصد مداري · ${place}`,
     placeDescription: (place: string) =>
-      `كل قمر صناعي مرّ فوق ${place} خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها. ما الذي يدور فوقك هذا الأسبوع؟`,
+      `صور الأقمار الصناعية المتاحة للجمهور ورصد مداري لـ ${place}، مع معلومات استخباراتية بيئية مباشرة ومتعددة المخاطر.`,
     opening: ['جارٍ فتح ', accent('Novus')] as Rich,
   },
   // Imaged, likely and overhead all «مرّ … فوق» (never «عبر» or «حلّق», ar.md §3.4); the altitude, the moment and the
@@ -235,13 +233,13 @@ const ar: CardMessages = {
   offNadir: (deg: number) => `كان ينظر إلى الأسفل بانحراف ${f.dec(deg, 1)}° عن العمودي.`,
   cloudCover: (p: number) => `الغطاء السحابي: ${pct(p)}.`,
   // The place cannot be the subject of «كان» (its gender is unknown): the swath is (ar.md §5.1).
-  inSwath: (place: string) => `كان نطاق مسحه يشمل ${place}.`,
+  inSwath: (place: string) => `كان نطاق مسحه يشمل $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `أقرب نظرة من ${theSat(sat)}.`,
     lastClear: (sat: SatName) => `أحدث نظرة صافية من ${theSat(sat)}.`,
     first: (sat: SatName) => `أول صورة من ${theSat(sat)}.`,
   },
-  question: 'ما الذي يدور فوقك هذا الأسبوع؟',
+  question: 'ما الذي يدور في السماء؟',
   cardAlt: {
     withPhoto: (sat: SatName) => `بطاقة المشاركة، مع أقرب صورة هذا الأسبوع، من ${theSat(sat)}.`,
     plain: 'بطاقة المشاركة.',

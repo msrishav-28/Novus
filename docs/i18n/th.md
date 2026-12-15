@@ -369,7 +369,7 @@ Source of truth: `frontend/src/i18n/th/verdicts.ts`; the card mirrors it.
 
 - **Landing.** *7 วันล่าสุด* (kicker). Search: *ค้นหาสถานที่* (placeholder), *สถานที่* (label), *กำลังค้นหา*,
   *ไม่พบ*, *พบ 3 รายการ*. Locate: *ใช้ตำแหน่งของฉัน*, short *ตำแหน่งฉัน*, chip *ใกล้ฉัน*. *หรือลอง* (Or try),
-  *สุ่มให้ฉัน* (Surprise me), *ปักหมุด* (Drop a pin). *สร้างโดย @armaangupt0*. The ask: *ช่วยให้ Novus ฟรีต่อไป :)*
+  *สุ่มให้ฉัน* (Surprise me), *ปักหมุด* (Drop a pin). *สร้างโดย @msrishav-28*. The ask: *ช่วยให้ Novus ฟรีต่อไป :)*
 - **Results.** *สรุป · การโคจรผ่าน · เฝ้ามองตลอดเวลา* (sections). *ไทม์ไลน์*, *เล่นซ้ำ*, *ค้นหาใหม่*, *ยกเลิก*,
   *ปิด*, *เปลี่ยน*, *ล่าสุด*. Computing rows are log lines: *แค็ตตาล็อกวงโคจร → โหลดแค็ตตาล็อกแล้ว*,
   *คำนวณวงโคจร · 7 วัน → คำนวณวงโคจรแล้ว*. *ตอนนี้* (Now).

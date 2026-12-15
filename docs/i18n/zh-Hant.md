@@ -548,7 +548,7 @@ local", so the clock carries no zone and 當地時間 leads the time phrase. [DA
 | overhead | ISS (ZARYA) 於當地時間 11月1日（週日）21:14 從 Waterloo 上空 420 km 處經過。 |
 | `hookWatched` | 這星期，也有東西注視過你。 |
 | `hookPassed` | 這星期，有什麼從你頭上飛過？ (HK 甚麼: the post is app copy, so the overlay applies) |
-| `credit` | `via @armaangupt0` (unchanged: via reads on X in both regions) |
+| `credit` | `via @msrishav-28` (unchanged: via reads on X in both regions) |
 
 - 注視了 is right here and only here: the moment is named.
 - The pixel in the post: whole metres, or whole km from 1,000 m (`每像素 10 m`, `每像素 2 km`).
@@ -1030,7 +1030,7 @@ Rules and builders: §5.5. Never a numeric short date: the same string means dif
   settles at once while digits and Latin scramble: that needs the one-condition change to `scrambleFrame`
   (Appendix B.6), a listing precondition. Without it, Han would cycle through half-width Latin glyphs and the line would
   jump in width.
-- Never uppercased: `www.novus.earth`, `@armaangupt0`, satellite names in prose, `km/s` in prose. Prose is never in a
+- Never uppercased: `www.novus.earth`, `@msrishav-28`, satellite names in prose, `km/s` in prose. Prose is never in a
   caps style.
 - Han is never italic. The English italic accent becomes the upright serif (§6.10).
 - Emphasis: bold only where the English bolds. Never 「」, a colour change or italics for emphasis.
@@ -1322,7 +1322,7 @@ HK overlay forms in brackets where they differ.
 | 02 / Or try / Or click the globe to drop a pin / Drop a pin | 02 / 或試試 / 或在地球上按一下，放置圖釘 / 放置圖釘 |
 | Example places / Surprise me / Surprise me: a famous place picked at random | 範例地點 / 隨機地點 / 隨機地點：隨機挑選一個著名地點 |
 | [label], [sublabel] (chip name) | [label]，[sublabel] |
-| Built by @armaangupt0 | 由 @armaangupt0 製作 |
+| Built by @msrishav-28 | 由 @msrishav-28 製作 |
 | Open source / Open source: the code on GitHub | 開源 / 開源：GitHub 上的原始碼 (原始碼 reads in both regions) |
 | How this works / Novus, home | 運作原理 / Novus，首頁 |
 | Time / Orbit catalog / Sun (regions) | 時間 / 軌道目錄 / 太陽 |
@@ -1498,7 +1498,7 @@ HK overlay forms in brackets where they differ.
 | Clouds / Plenty of photos are just cloud. When the archive tells us, we check the exact pixel over your spot and say so. | 雲 / 很多照片拍到的只有雲。只要影像庫提供資訊，我們會檢查你選的地點正上方的那個像素，並如實說明。 |
 | Delays / Photos can take a day or two to show up. | 延遲 / 照片可能要一兩天才會出現。 [一兩日] |
 | Where it runs / What we keep / Who else sees it / Share links | 在哪裡運算 / 我們保留什麼 [甚麼] / 還有誰看得到 / 分享連結 (texts: §8) |
-| Made by / Armaan, @armaangupt0 on X | 製作 / Armaan，X 上的 [@armaangupt0] |
+| Made by / Rishav, @msrishav-28 on X | 製作 / Rishav，X 上的 [@msrishav-28] |
 | Imagery from NASA's GIBS, part of EOSDIS. GOES via NOAA and CIRA, Himawari via JMA. | 影像來自 NASA 的 GIBS（EOSDIS 的一部分）。GOES 經由 NOAA 和 CIRA，Himawari 經由 JMA。 |
 | Archives / … | 影像庫 / Microsoft Planetary Computer 和 Element 84 Earth Search；Landsat 的 15 m 波段來自 Copernicus Data Space Ecosystem。 |
 | Orbits / Element sets from CelesTrak. SGP4 by satellite.js. | 軌道 / 軌道根數來自 CelesTrak。SGP4 由 satellite.js 提供。 |
@@ -1507,7 +1507,7 @@ HK overlay forms in brackets where they differ.
 | Type / Instrument Sans and Serif by Instrument, Martian Mono by Evil Martians (SIL OFL). | 字型 [字體] / Instrument Sans 和 Serif 由 Instrument 設計，Martian Mono 由 Evil Martians 設計（SIL OFL）。 |
 | Keyboard: Search for a place / Move through suggestions / Choose / Step through passes / Previous / next photo / Expand the photo / Zoom (when expanded) / Play or pause the replay / Back, or close / This page | 搜尋地點 / 在建議中移動 / 選擇 / 逐次切換過境 / 上一張／下一張 / 放大影像 / 縮放（放大後） / 開始或暫停重播 / 返回或關閉 / 本頁 |
 | Enter / Space / Esc | Enter / Space / Esc |
-| Built by @armaangupt0 / Made from public data. We didn't take any of these photos. | 由 @armaangupt0 製作 / 以公開資料製作。這些照片都不是我們拍的。 |
+| Built by @msrishav-28 / Made from public data. We didn't take any of these photos. | 由 @msrishav-28 製作 / 以公開資料製作。這些照片都不是我們拍的。 |
 | Close / Expand panel / Collapse panel (system) | 關閉 / 展開面板 / 收起面板 |
 
 ---

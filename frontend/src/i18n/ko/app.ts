@@ -12,7 +12,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · 무언가 당신을 지켜봤다',
+  documentTitle: 'Novus · 궤도에서 실시간으로 관측하는 지구',
 
   notice: {
     label: '오류',

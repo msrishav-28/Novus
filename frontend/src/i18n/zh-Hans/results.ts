@@ -144,7 +144,7 @@ const results: typeof en = {
   sections: { summary: '概览', passes: '过境', watchedContinuously: '持续注视' },
   checkingArchives: '正在查询图像库',
   invite: {
-    text: '这一周，也有东西注视过你。',
+    text: '追踪地球上的任何地点',
     checkPlace: '查看你的地点',
     dismiss: '关闭',
   },

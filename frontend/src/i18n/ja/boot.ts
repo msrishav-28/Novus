@@ -13,5 +13,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Novusを読み込み中',
   slow: '回線が遅い · まだ読み込み中',
-  title: 'Novus · 今週、何かがあなたを見ていた',
+  title: 'Novus · 軌道からリアルタイムで観測する地球',
 } satisfies BootText

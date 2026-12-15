@@ -476,7 +476,7 @@ the landing's and the share page's verb); `defaultPlace` «Пальма Джум
 | could | «Waterloo. Спутник WorldView Legion 4 пролетел в зоне видимости этого места 1 ноября в 10:52 по местному времени. Он мог смотреть сюда. Оператор не сообщает, так ли это было.» |
 | overhead | «Waterloo. Над этим местом на высоте 420 км пролетел спутник ISS (ZARYA), 1 ноября в 21:03 по местному времени.» |
 | hooks | «На этой неделе что-то смотрело и на тебя.» / «Что пролетало над тобой на этой неделе?» |
-| credit | «via @armaangupt0» (unchanged: the credit line is the maker's, and «via» is read on X in every language) |
+| credit | «via @msrishav-28» (unchanged: the credit line is the maker's, and «via» is read on X in every language) |
 
 ### 3.8 Globe and HUD words
 
@@ -528,7 +528,7 @@ nothing less than the English.
 
 About has no em dash, as the owner's English has none: a sentence Russian would build noun — noun is rebuilt
 («Автомобиль занимает один пиксель», «здания и неровная земля светлые, спокойная вода тёмная»), and credits take a
-colon («Автор: @armaangupt0», on the landing too) or none («GOES через NOAA и CIRA»).
+colon («Автор: @msrishav-28», on the landing too) or none («GOES через NOAA и CIRA»).
 
 Credits: licence lines ("Contains modified Copernicus Sentinel data 2026", "Contains modified EUMETSAT Meteosat data
 2026", "Landsat: USGS / NASA", "Himawari: JMA, via NASA GIBS") stay in English, word for word. OpenStreetMap's
@@ -893,7 +893,7 @@ Russian alternates few prepositions, and only before sounds code can know:
   predicate when both are nouns («Каждый кадр\u00a0— один и тот же квадрат», «Время пролёта\u00a0— это момент…»). Never
   as decoration. **About has none**, as the owner's English has none: there the sentence is rebuilt («Пиксель здесь
   не меньше 10 м. Автомобиль занимает один пиксель.», «шириной около 290 км у Sentinel-2 и 185 км у Landsat») and a
-  credit takes a colon («Автор: @armaangupt0», the landing's too). Elsewhere, prefer the rebuilt sentence when it
+  credit takes a colon («Автор: @msrishav-28», the landing's too). Elsewhere, prefer the rebuilt sentence when it
   reads as well.
 - **En dash** – without spaces for numeric ranges («10–30 м», «2015–2026», «30–45 градусов»).
 - **Hyphen** for compounds («что-то», «3D-вид», «IP-адресов», «15-метровый»).
@@ -1242,7 +1242,7 @@ Landing
 | The place search isn't answering. Coordinates such as 43.47, −80.54 still work. | Поиск мест не отвечает. Координаты вроде 43.47, −80.54 по-прежнему работают. |
 | Surprise me · Drop a pin · Cancel | Наугад · Поставить метку · Отмена (Surprise me's name: «Наугад: случайное известное место») |
 | Pin dropped: Waterloo. Press Enter or an arrow to see what passed over it. | Метка поставлена: Waterloo. Нажми Enter или стрелку, чтобы увидеть, что пролетало здесь. |
-| Built by @armaangupt0 | Автор: @armaangupt0 |
+| Built by @msrishav-28 | Автор: @msrishav-28 |
 | Open source / Open source: the code on GitHub (laptops only) | Открытый код / Открытый код: проект на GitHub |
 | Loading Novus · Slow connection, still loading | Загрузка Novus · Медленное соединение, ещё загружаем |
 | Novus · Something watched you this week (tab) | Novus · На этой неделе что-то смотрело на тебя |

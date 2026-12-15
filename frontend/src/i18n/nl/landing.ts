@@ -47,10 +47,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Iets keek'], ['deze week'], ['naar ', accent('jou'), '.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Kies een plek op aarde. Je ziet welke satellieten er de afgelopen ${span(days)} overheen vlogen, en de echte beelden die ze maakten.`,
-  ],
+  hero: [['Aarde,'], ['live ', accent('waargenomen')], ['vanuit een baan om de aarde.']] as Rich[],
+  sub: (_days: number): Rich => ['Orbitale observatie van Novus, openbare satellietbeelden en actuele milieu-informatie over meerdere gevaren.'],
   builtBy: (handle: string) => `Gemaakt door ${handle}`,
   support: 'Help Novus gratis te houden :)',
   supportShort: 'Help het gratis te houden :)',

@@ -73,13 +73,13 @@ const share: typeof en = {
       `${sat} tuvo ${place} a su alcance ${when(w)}. Pudo haber apuntado aquí. Su operador no dice si lo hizo.`,
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} pasó a ${km(altitudeKm)} de altura sobre ${place} ${when(w)}.`,
   },
-  hookWatched: 'Algo te observó a ti también esta semana.',
-  hookPassed: '¿Qué te sobrevoló esta semana?',
+  hookWatched: 'Sigue la observación orbital de tu ubicación.',
+  hookPassed: '¿Qué orbita sobre ti?',
   credit: (handle: string) => `vía ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-semana-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-semana-${day}.png`,
 }
 
 export default share

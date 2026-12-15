@@ -438,7 +438,7 @@ take a suffix. `[DATE]` is the long form (*1 Kasım Pazar*).
 | week | the plain `headlineWeek`, then the second line: *Waterloo bu hafta 31 uydu tarafından izlendi. 31 görüntü kamuya açıldı.* |
 | hookWatched | *Bu hafta bir şey seni de izledi.* (the hero's order; also `results.invite.text`) |
 | hookPassed | *Bu hafta tependen ne geçti?* (*tependen* is unambiguous "over you"; *üzerinden* would read "over it") |
-| credit | *via @armaangupt0* (*via* is the usual form on Turkish X) |
+| credit | *via @msrishav-28* (*via* is the usual form on Turkish X) |
 | file names | `novus-[sat]-[place]-[day].png`, `novus-[place]-hafta-[day].png` |
 
 ### 3.6 The four verdicts (one vocabulary everywhere)
@@ -473,7 +473,7 @@ Source of truth: `frontend/src/i18n/<tr>/verdicts.ts` (read through `VERDICT_MET
 |:--|:--|
 | `lastDays` | *Son 7 gün* (one day: *Son 24 saat*) |
 | `windowRange` | *12 → 19 Kas 2026 UTC · 29 Eki → 5 Kas 2026 UTC · 29 Ara 2026 → 5 Oca 2027 UTC* (`formatRangeToParts` at `UTC`, joined with ` → `) |
-| `builtBy` | *Yapan: @armaangupt0* |
+| `builtBy` | *Yapan: @msrishav-28* |
 | `sourceLink` / `sourceLinkLabel` | *Açık kaynak* / *Açık kaynak: kodu GitHub’da* |
 | `searchPlaceholder` / `placeLabel` | *Bir yer ara* / *Yer* (rule: *01 / Yer*) |
 | `searching` / `searchUnavailable` / `matches` / `noMatch` | *Aranıyor* / *Arama kullanılamıyor* / *[N] sonuç* / *Sonuç yok* |
@@ -662,9 +662,9 @@ Source of truth: `frontend/src/i18n/<tr>/verdicts.ts` (read through `VERDICT_MET
 | method | *Yörüngedeki her nesnenin yolunu tanımlayan, kamuya açık bir sayı kümesi var. [CelesTrak] bunları ABD Uzay Kuvvetleri'nin takibinden yayımlar; biz de her altı saatte bir taze bir kopyasını alırız.* · *SGP4 ile, yani standart yörünge modeliyle, her uydunun son yedi gününü hesaplıyor ve seçtiğin noktanın onun görebildiği alana girdiği her anı not ediyoruz.* · *Tilting cameras* → *Eğilebilen kameralar*: *Birçok ticari uydu kamerasını 30–45 derece eğebilir. Menzilindeysen buna “Buraya bakabilirdi” diyoruz.* |
 | `verdictMore` | §3.6 |
 | privacy | *Arama sayılarını kasaba ve yaklaşık 10 km’lik bir alan düzeyinde tutarız, tam noktanı asla. Neyin açıldığını ve paylaşıldığını da sayarız. IP adresi yok, bize ait çerez yok, bir ziyareti ötekine bağlayan hiçbir şey yok.* |
-| credits | labels *Yapan · Arşivler · Yörüngeler · Yer adları · Dünya dokuları · Yazı tipleri*; *Armaan, X’te [@armaangupt0]*; *Yörüngeler: CelesTrak yörünge elemanları; SGP4 için satellite.js.*; *Yazı tipleri: Instrument Sans ve Serif (Instrument), Martian Mono (Evil Martians), SIL OFL.*; *Map data © OpenStreetMap contributors (ODbL)* stays as OpenStreetMap words it |
+| credits | labels *Yapan · Arşivler · Yörüngeler · Yer adları · Dünya dokuları · Yazı tipleri*; *Rishav, X’te [@msrishav-28]*; *Yörüngeler: CelesTrak yörünge elemanları; SGP4 için satellite.js.*; *Yazı tipleri: Instrument Sans ve Serif (Instrument), Martian Mono (Evil Martians), SIL OFL.*; *Map data © OpenStreetMap contributors (ODbL)* stays as OpenStreetMap words it |
 | keys | *Bir yer ara · Öneriler arasında gezin · Seç · Geçişler arasında ilerle · Önceki / sonraki görüntü · Görüntüyü büyüt · Yakınlaştır (büyütülmüşken) · Tekrarı oynat ya da duraklat · Geri ya da kapat · Bu sayfa*; key names *Enter · Boşluk · Esc* |
-| `builtBy` / `footerNote` | *Yapan: [@armaangupt0]* / *Kamuya açık verilerden yapıldı. Bu fotoğrafların hiçbirini biz çekmedik.* |
+| `builtBy` / `footerNote` | *Yapan: [@msrishav-28]* / *Kamuya açık verilerden yapıldı. Bu fotoğrafların hiçbirini biz çekmedik.* |
 
 ### 3.12 Curated places (`places`: copy, not data)
 

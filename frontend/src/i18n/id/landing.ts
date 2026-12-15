@@ -38,11 +38,9 @@ const landing: typeof en = {
           : String(a.getUTCDate())
     return `${start} → ${dmy(endMs)} UTC`
   },
-  hero: [['Sesuatu'], ['mengawasi ', accent('kamu')], ['minggu ini.']] as Rich[],
+  hero: [['Bumi,'], ['diamati ', accent('langsung')], ['dari orbit.']] as Rich[],
   /** §3.2: *mana pun* two words, *Bumi* capitalised, *citra* (the pictures include radar and mosaics), *asli* for "actual" */
-  sub: (days: number): Rich => [
-    `Pilih tempat mana pun di Bumi. Lihat setiap satelit yang melintas di atasnya dalam ${f.int(days)} hari terakhir, beserta citra aslinya.`,
-  ],
+  sub: (_days: number): Rich => ['Observabilitas orbit Novus, citra satelit publik, dan intelijen lingkungan langsung untuk berbagai bahaya.'],
   builtBy: (handle: string) => `Dibuat oleh ${handle}`,
   support: 'Bantu Novus tetap gratis :)',
   supportShort: 'Bantu tetap gratis :)',

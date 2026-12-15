@@ -32,11 +32,9 @@ const landing: typeof en = {
     return `${utcDay(a, true)} → ${utcDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
   /** Two long lines and a short third, each whole 어절; nothing breaks inside a word. */
-  hero: [['지난 일주일,'], ['무언가 ', accent('당신'), '을'], ['지켜봤다.']] as Rich[],
+  hero: [['지구를,'], ['궤도에서 ', accent('실시간으로 관측')], ['하다.']] as Rich[],
   /** One piece: the day count is plain text attached to its counter (7일), so the two never part. */
-  sub: (days: number): Rich => [
-    `지구 어디든 입력하면, 최근 ${f.int(days)}일 동안 그 상공을 지나간 모든 위성과 실제로 찍힌 이미지가 보인다.`,
-  ],
+  sub: (_days: number): Rich => ['Novus의 궤도 관측, 공개 위성 이미지, 다중 재해 실시간 환경 정보.'],
   builtBy: (handle: string) => `만든 사람 ${handle}`,
   support: 'Novus가 계속 무료일 수 있게 도와주세요 :)',
   supportShort: '계속 무료일 수 있게 도와주세요 :)',

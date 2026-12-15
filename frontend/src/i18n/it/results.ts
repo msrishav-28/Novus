@@ -210,7 +210,7 @@ const results: typeof en = {
   sections: { summary: 'Riepilogo', passes: 'Passaggi', watchedContinuously: 'Osservazione continua' },
   checkingArchives: 'Verifica degli archivi',
   invite: {
-    text: 'Qualcosa, questa settimana, ha osservato anche te.',
+    text: 'Segui qualsiasi luogo sulla Terra',
     checkPlace: 'Cerca il tuo luogo',
     dismiss: 'Chiudi',
   },

@@ -71,14 +71,14 @@ const share: typeof en = {
       `${sat}は${when(w)}、高度${km(altitudeKm)}で${place}の上空を通った。`,
   },
   /** The hero's words and order, with も for "too", so the post echoes the landing */
-  hookWatched: '今週、何かがあなたも見ていた。',
+  hookWatched: 'あなたの場所の軌道観測を追跡。',
   /** 頭上 is the idiom for "over you" (あなたの上 would step over the reader) */
-  hookPassed: '今週、あなたの頭上を通ったのは？',
+  hookPassed: '頭上を周回しているのは？',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII, as English) ──────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 
 export default share

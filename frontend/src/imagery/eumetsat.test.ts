@@ -24,8 +24,8 @@ const listing = (body: unknown = LISTS, status = 200) => vi.fn(async (_url: stri
 
 describe('Meteosat picture URLs', () => {
   it("cuts the small pictures from the site's own cache of the frame: nothing is asked of EUMETSAT", () => {
-    const u = new URL(eumetsatCropUrl(FCI, T('2026-11-11T05:10:00Z'), PARIS, { halfSizeKm: 400, px: 176 }), 'https://www.watched.earth')
-    expect(u.origin + u.pathname).toBe('https://www.watched.earth/api/geo')
+    const u = new URL(eumetsatCropUrl(FCI, T('2026-11-11T05:10:00Z'), PARIS, { halfSizeKm: 400, px: 176 }), 'https://www.novus.earth')
+    expect(u.origin + u.pathname).toBe('https://www.novus.earth/api/geo')
     expect(Object.fromEntries(u.searchParams)).toEqual({ layer: FCI, time: '2026-11-11T05:10:00Z', lat: '48.86', lon: '2.35', px: '176' })
     // The list thumbnail too (112 px), for every Meteosat layer.
     expect(eumetsatCropUrl('msg_iodc:ir108', T('2026-11-11T05:15:00Z'), DELHI, { halfSizeKm: 400, px: 112 })).toBe('/api/geo?layer=msg_iodc%3Air108&time=2026-11-11T05%3A15%3A00Z&lat=28.61&lon=77.21&px=112')
@@ -141,7 +141,7 @@ describe('EUMETView frame candidates', () => {
     const load = vi.mocked(preloadImage)
     const now = T('2026-11-11T09:37:00Z')
     const layer = { layer: FCI, stepMin: 10 }
-    const asked = () => load.mock.calls.map((c) => new URL(c[0], 'https://www.watched.earth').searchParams.get('time')!.slice(11, 16))
+    const asked = () => load.mock.calls.map((c) => new URL(c[0], 'https://www.novus.earth').searchParams.get('time')!.slice(11, 16))
     afterEach(() => load.mockReset())
 
     it('goes one frame back from an empty frame', async () => {

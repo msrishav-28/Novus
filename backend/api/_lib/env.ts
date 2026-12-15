@@ -39,7 +39,7 @@ export function siteOrigin(request: Request): string {
 
 /**
  * Whether a hostname serves the real site: listed in PRODUCTION_HOSTS (comma-separated, e.g.
- * `www.watched.earth,watched.earth`). Unset means every host (local checks). wrangler.jsonc sets it, because one
+ * `www.novus.earth,novus.earth`). Unset means every host (local checks). wrangler.jsonc sets it, because one
  * Worker answers production, the staging copy and previews alike.
  */
 export function isProductionHost(hostname: string): boolean {

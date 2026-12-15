@@ -10,7 +10,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · 今週、何かがあなたを見ていた',
+  documentTitle: 'Novus · 軌道からリアルタイムで観測する地球',
 
   notice: {
     label: '障害',

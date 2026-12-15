@@ -56,7 +56,7 @@ export interface GeoStore {
 
 export const GEOSERVER = 'https://view.eumetsat.int/geoserver'
 /** Says who is asking, so EUMETSAT can tell this cache from a visitor and reach its owner (the About page). */
-export const USER_AGENT = 'watched.earth frame cache (+https://www.watched.earth)'
+export const USER_AGENT = 'novus.earth frame cache (+https://www.novus.earth)'
 
 /** What the fill keeps for itself between runs. */
 const FILL_KEY = 'fill'

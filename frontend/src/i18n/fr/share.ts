@@ -77,8 +77,8 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} a survolé ${place} à ${km(altitudeKm)} d’altitude, ${when(w)}.`,
   },
   // *vous aussi* set apart: *aussi* alone would read "also this week" (fr.md §3.5).
-  hookWatched: 'Suivez n’importe quel lieu sur Terre',
-  hookPassed: 'Et au-dessus de chez vous, cette semaine\u202f?',
+  hookWatched: 'Suivez l’observation orbitale de votre lieu.',
+  hookPassed: 'Qu’est-ce qui orbite au-dessus de vous ?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ────────────────────────────────────────────────────────────────

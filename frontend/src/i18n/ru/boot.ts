@@ -14,5 +14,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Загрузка Novus',
   slow: 'Медленное соединение, ещё загружаем',
-  title: 'Novus · На этой неделе что-то смотрело на тебя',
+  title: 'Novus · Земля под наблюдением с орбиты в реальном времени',
 } satisfies BootText

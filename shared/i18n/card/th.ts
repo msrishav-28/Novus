@@ -16,7 +16,7 @@
  *  - Names are inserted bare, a plain space on each side, never a class noun before a slot (§5.1, §5.2): the label
  *    may be a station or an ocean. A nameless satellite is ดาวเทียมดวงหนึ่ง in a sentence or headline and
  *    ดาวเทียมไม่ทราบชื่อ as a label on its own.
- *  - "Novus" is เฝ้ามอง and nothing else; the four pass frames keep one vocabulary with the verdicts (§3.6):
+ *  - The source frame is เฝ้ามอง and nothing else; the four pass frames keep one vocabulary with the verdicts (§3.6):
  *    เฝ้ามอง · กวาดภาพผ่าน · อาจหันมามอง · โคจรผ่านเหนือ. What a picture shows is เห็น (เห็นแต่เมฆ); what a camera may
  *    have done stays มอง with อาจ.
  *  - Outside the headline a line of the card wraps only at its spaces, so each is short enough for its line or is
@@ -29,8 +29,7 @@
  *  - Units are the international symbols after a no-break space, written as an escape (§6.3, §6.6); numbers go
  *    through fmt('th') (Western digits). Mono labels are stored as shown: Thai has no capitals.
  *
- * Rejected: the place before the verb, a full stop as the accent's last part, «0 ดวง», a weekday in the week's
- * stamp, ภาพถ่าย for the week's lead picture (it may be a mosaic or a radar image: ภาพ).
+ * Rejected: the place before the verb, a full stop as the accent's last part, «0 ดวง», a weekday in the week's stamp, ภาพถ่าย for the week's lead picture (it may be a mosaic or a radar image: ภาพ).
  */
 import { fmt } from '../format.js'
 import { formatDate } from '../dates.js'
@@ -211,33 +210,29 @@ const th: CardMessages = {
   // A lone label (chips, the plan plate's callout); sentences say «ดาวเทียมดวงหนึ่ง» themselves.
   aSatellite: 'ดาวเทียมไม่ทราบชื่อ',
   // §7: beside the host in the 466 px row.
-  invite: 'ติดตามทุกสถานที่บนโลก',
+  invite: 'ติดตามสถานที่ใดก็ได้บนโลก',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // The landing hero, line for line (§3.1): «คุณ» touches its verb, as Thai writes a verb and its object, and no full
-  // stop closes it.
-  hero: [['มีบางสิ่ง'], ['หมุนเวียน ', accent('เหนือคุณ')], ['สัปดาห์นี้']] as Rich[],
+  // "Something / revolves above you / this week." kept to three compact lines so the card fits the 466 px column.
+  hero: [['โลก,'], ['ที่เฝ้าสังเกต ', accent('แบบเรียลไทม์')], ['จากวงโคจร']] as Rich[],
   // «เลือก» covers every way in (typing, a chip, a pin), as the sub line has it (§3.2).
   enterAnyPlace: 'เลือกสถานที่ใดก็ได้บนโลก',
   // Thai has no settled name for it: it keeps its Latin letters (§4.4).
   defaultPlace: 'Palm Jumeirah',
   // «ภาพถ่าย»: a Sentinel-2 optical picture (§0). The alt quotes the card's own two lines.
-  defaultAlt:
-    'ภาพถ่ายจริงจากดาวเทียม Sentinel-2 ของ Palm Jumeirah ในดูไบ ข้างข้อความ: มีบางสิ่งหมุนเวียนเหนือคุณสัปดาห์นี้ เลือกสถานที่ใดก็ได้บนโลก',
+  defaultAlt: 'สังเกตโลกจากวงโคจรแบบเรียลไทม์',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
     // The hero in one line (§3.1).
-    title: 'มีบางสิ่งหมุนเวียนเหนือคุณสัปดาห์นี้',
+    title: 'สังเกตโลกจากวงโคจรแบบเรียลไทม์',
     // The landing's sub line, word for word (§3.2).
-    description:
-      'เลือกสถานที่ใดก็ได้บนโลก แล้วดูดาวเทียมทุกดวงที่โคจรผ่านเหนือที่นั่นใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้',
-    // A heading, so a noun phrase and no question mark: "what watched <place> this week".
-    placeTitle: (place: string) => `สิ่งที่หมุนเวียนเหนือ ${place} สัปดาห์นี้`,
+    description: 'ข้อมูลการสังเกตการณ์วงโคจรของ Novus ภาพถ่ายดาวเทียมสาธารณะ และข้อมูลสิ่งแวดล้อมแบบเรียลไทม์ที่ครอบคลุมภัยหลายประเภท',
+    placeTitle: (place: string) => `สรุปวงโคจร · ${place}`,
     placeDescription: (place: string) =>
-      `ดาวเทียมทุกดวงที่โคจรผ่านเหนือ ${place} ใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้ สัปดาห์นี้มีอะไรหมุนเวียนเหนือคุณบ้าง?`,
+      `ภาพถ่ายดาวเทียมสาธารณะและการสังเกตการณ์วงโคจรของ ${place} พร้อมข้อมูลสิ่งแวดล้อมแบบเรียลไทม์ที่ครอบคลุมภัยหลายประเภท`,
     opening: ['กำลังเปิด ', accent('Novus')] as Rich,
   },
   // «อาทิตย์ 1 พ.ย. 2026 11:21 EST Sentinel-2C โคจรผ่านเหนือ Waterloo ที่ความสูง 795 km มุ่งหน้าไปทางทิศใต้» (§3.5)
@@ -256,14 +251,14 @@ const th: CardMessages = {
   offNadir: (deg: number) => `กล้องมองเอียงจากแนวดิ่ง ${f.dec(deg, 1)}°`,
   cloudCover: (p: number) => `เมฆปกคลุมทั้งภาพ: ${pct(p)}`,
   // "Its swath": the camera's, named again after a sentence that opens on the place (§3.4).
-  inSwath: (place: string) => `${place} อยู่ในแนวกวาดภาพของกล้อง`,
+  inSwath: (place: string) => `$${place} อยู่ในแนวกวาดภาพของกล้อง`,
   // «มาจาก»: the name stands bare after it, a space between (§5.2); the nameless one closes up. «ภาพ»: the lead picture may be a mosaic or a radar image.
   bestFrom: {
     closest: (sat: SatName) => `ภาพใกล้ที่สุดมาจาก${from(sat)}`,
     lastClear: (sat: SatName) => `ภาพไร้เมฆล่าสุดมาจาก${from(sat)}`,
     first: (sat: SatName) => `ภาพแรกมาจาก${from(sat)}`,
   },
-  question: 'สัปดาห์นี้มีอะไรหมุนเวียนเหนือคุณบ้าง?',
+  question: 'มีอะไรโคจรอยู่เหนือศีรษะ?',
   cardAlt: {
     withPhoto: (sat: SatName) => `การ์ดแชร์ พร้อมภาพใกล้ที่สุดของสัปดาห์ จาก${from(sat)}`,
     plain: 'การ์ดแชร์',

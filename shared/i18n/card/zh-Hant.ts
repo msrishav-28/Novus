@@ -231,25 +231,24 @@ const card: CardMessages = {
   },
   aSatellite: A_SATELLITE,
   /** 是什麼, never 誰: the satellites are not people (§3.5) */
-  invite: '看看是什麼注視過你',
+  invite: '追蹤地球上的任何地點',
 
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
   /** Three display lines, no comma: on a Chinese poster the line break is the pause (§3.1) */
-  hero: [['這星期'], ['有東西'], ['注視過', accent('你'), '。']] as Rich[],
+  hero: [['地球，'], ['正在', accent('即時觀測')], ['。']] as Rich[],
   enterAnyPlace: '輸入地球上任何地點',
   defaultPlace: '朱美拉棕櫚島',
-  defaultAlt: '一張真實的 Sentinel-2 衛星照片，拍的是杜拜的朱美拉棕櫚島，旁邊寫著：這星期，有東西注視過你。輸入地球上任何地點。',
+  defaultAlt: '從軌道即時觀測地球。',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '這星期，有東西注視過你。',
-    description: '輸入地球上任何一個地方，看看過去 7 天從上空飛過的每一顆衛星，以及它們實際拍下的影像。',
-    /** A heading: no 。 and no ？ */
-    placeTitle: (place: string) => withName('這星期，是什麼注視過', place, ''),
+    title: '從軌道即時觀測地球。',
+    description: 'Novus 軌道觀測、公開衛星影像，以及多種環境風險的即時情報。',
+    placeTitle: (place: string) => `軌道簡報 · ${place}`,
     placeDescription: (place: string) =>
-      withName('過去 7 天從', place, '上空飛過的每一顆衛星，以及它們實際拍下的影像。這星期，是什麼注視過你？'),
+      `${place} 的公開衛星影像與軌道觀測，以及多種環境風險的即時情報。`,
     opening: ['正在開啟 ', accent('Novus')] as Rich,
   },
   /**
@@ -276,7 +275,7 @@ const card: CardMessages = {
     lastClear: (sat: SatName) => withName('最近一張無雲影像來自', named(sat), '。'),
     first: (sat: SatName) => withName('第一張影像來自', named(sat), '。'),
   },
-  question: '這星期，是什麼注視過你？',
+  question: '頭頂有什麼正在繞行？',
   cardAlt: {
     withPhoto: (sat: SatName) => withName('分享卡片，附上這星期最清晰的一張照片，來自', named(sat), '。'),
     plain: '分享卡片。',

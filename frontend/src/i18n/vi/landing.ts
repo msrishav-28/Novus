@@ -32,11 +32,8 @@ const landing: typeof en = {
     const start = a.y !== b.y ? `${a.d}/${a.m}/${a.y}` : a.m !== b.m ? `${a.d}/${a.m}` : `${a.d}`
     return `${start} → ${b.d}/${b.m}/${b.y} UTC`
   },
-  hero: [['Tuần này,'], ['có thứ gì đó'], ['quan sát ', accent('bạn'), '.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Chọn một nơi bất kỳ trên Trái Đất. Xem mọi vệ tinh đã bay qua nơi đó trong ${f.int(days)}\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại.`,
-  ],
-  /** "Do … thực hiện", never the calque *Được xây dựng bởi* */
+  hero: [['Trái Đất,'], ['được quan sát ', accent('trực tiếp')], ['từ quỹ đạo.']] as Rich[],
+  sub: (_days: number): Rich => ['Khả năng quan sát quỹ đạo của Novus, ảnh vệ tinh công khai và thông tin môi trường trực tiếp về nhiều mối nguy.'],
   builtBy: (handle: string) => `Do ${handle} thực hiện`,
   support: 'Hãy giúp Novus luôn miễn phí :)',
   supportShort: 'Giúp nó luôn miễn phí :)',

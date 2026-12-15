@@ -14,7 +14,7 @@
  *  - Height is always «z wysokości 786 km» / «na wysokości 420 km», never «786 km» alone (it would read as a distance
  *    flown). The day is Intl's genitive («1 listopada»), never a weekday after a preposition; «czasu lokalnego» stands
  *    for "local", after the clock.
- *  - File names stay lowercase ASCII («watched-…-tydzien-…»): they travel through every app and file system.
+ *  - File names stay lowercase ASCII («novus-…-tydzien-…»): they travel through every app and file system.
  */
 import type en from '../en/share'
 import type { PostWhen } from '../en/share'
@@ -77,13 +77,13 @@ const share: typeof en = {
       `${place}: przelot ${CREWED.test(sat) ? 'stacji' : 'satelity'} ${sat} na wysokości ${km(altitudeKm)}, ${when(w)}.`,
   },
   // The stressed «Ciebie też» is "you too"; the reader is the object, so nothing shows a gender.
-  hookWatched: 'Ciebie też coś obserwowało w\u00a0tym tygodniu.',
-  hookPassed: 'Co przeleciało nad tobą w\u00a0tym tygodniu?',
+  hookWatched: 'Śledź obserwację orbitalną swojej lokalizacji.',
+  hookPassed: 'Co krąży nad głową?',
   // «via» is normal on Polish X.
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-tydzien-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-tydzien-${day}.png`,
 }
 export default share

@@ -150,7 +150,7 @@ const results: typeof en = {
   checkingArchives: 'Arşivler kontrol ediliyor',
   invite: {
     // The hero's order and its *seni*, with *de* ("you too").
-    text: 'Bu hafta bir şey seni de izledi.',
+    text: 'Dünya’daki herhangi bir yeri takip et',
     checkPlace: 'Kendi yerini ara',
     dismiss: 'Kapat',
   },

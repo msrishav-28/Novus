@@ -1,7 +1,7 @@
 /**
  * Turkish copy for the share card and the share page (see docs/i18n/tr.md §3.1, §3.2, §3.3, §3.5, §3.6, §4, §5, §6):
  * every word the card prints and every word the server writes around it. Pure TypeScript, no DOM, Node or src/
- * imports: the server reads it through cardMessages('tr'), and the app's tr bundle lists this very module.
+ * imports: the server reads it through cardMessages('tr'), and the app's tr bundle lists this same module as its 'card' namespace.
  *
  * Why it is built this way:
  *  - Turkish case endings follow how a name is pronounced (`Waterloo’yu`, `Bordeaux’yu`), which code cannot know, so
@@ -31,7 +31,7 @@ import type { CardMessages, CardWhen, PassFacts, SatName } from './index.js'
 
 const f = fmt('tr')
 
-// ── Days at the place, from Intl's parts ────────────────────────────────────────────────────────────────────────────
+// ── Days at the place's zone, from Intl's parts ──────────────────────────────────────────────────────────────────────
 
 const SHORT_DAY: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
 const NUMERIC_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'numeric', year: 'numeric' }
@@ -193,28 +193,24 @@ const tr: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: 'Bir uydu',
-  // QA at 466 px beside WWW.NOVUS-SAO-PAULO; the tested fallback is `Seni ne izledi, gör`.
-  invite: 'Yeryüzündeki her yeri takip et',
+  invite: 'Dünya’daki herhangi bir yeri takip et',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Unmarked order (time, subject, object, verb): the accent `seni` sits in the focus slot before the verb (§3.1).
-  hero: [['Bir şey'], ['başının üstünde ', accent('dolaşıyor')], ['bu hafta.']] as Rich[],
+  // "Something / revolves above your head / this week." kept to three compact lines so the card fits the 466 px column.
+  hero: [['Dünya,'], ['canlı olarak ', accent('gözlemleniyor')], ['yörüngeden.']] as Rich[],
   enterAnyPlace: 'Yeryüzünde bir yer seç',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Dubai’deki Palm Jumeirah’nın gerçek bir Sentinel-2 uydu fotoğrafı; yanında şu satır: Bir şey başının üstünde dolaşıyor bu hafta. Yeryüzünde bir yer seç.',
+  defaultAlt: 'Dünya yörüngeden canlı gözlemleniyor.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Bir şey başının üstünde dolaşıyor bu hafta.',
-    description:
-      'Yeryüzünde herhangi bir yer seç. Son 7 günde üzerinden geçen bütün uyduları ve çektikleri gerçek görüntüleri gör.',
-    placeTitle: (place: string) => `${place} bu hafta başının üzerinde ne dolaşıyor`,
+    title: 'Dünya yörüngeden canlı gözlemleniyor.',
+    description: 'Novus yörünge gözlemlenebilirliği, halka açık uydu görüntüleri ve çoklu tehlikelere ilişkin canlı çevresel istihbarat.',
+    placeTitle: (place: string) => `Yörünge özeti · ${place}`,
     placeDescription: (place: string) =>
-      `Son 7 günde ${place} üzerinden geçen bütün uydular ve çektikleri gerçek görüntüler. Bu hafta başının üzerinde ne dolaşıyor?`,
-    // The brand stays a bare subject (§6.1).
+      `${place} için halka açık uydu görüntüleri ve yörünge gözlemleri; çoklu tehlikelere ilişkin canlı çevresel istihbarat.`,
     opening: [accent('Novus'), ' açılıyor'] as Rich,
   },
   // One verb for all three verdicts (`geçti`); every missing part drops cleanly: no dateline, no altitude, no heading.
@@ -234,14 +230,14 @@ const tr: CardMessages = {
   // `Dikeyden … eğik`: measured from straight down; never `nadir` or `eğim` (§4).
   offNadir: (deg: number) => `Dikeyden ${f.dec(deg, 1)}° eğik bakıyordu.`,
   cloudCover: (pct: number) => `Bulut örtüsü: %${f.int(pct)}.`,
-  inSwath: (place: string) => `${place}, uydunun tarama şeridi içindeydi.`,
+  inSwath: (place: string) => `$${place}, uydunun tarama şeridi içindeydi.`,
   // Subject–verb sentences, the satellite (or `bir uydu`) before the verb, so it takes no suffix.
   bestFrom: {
     closest: (s: SatName) => `En net görüntüyü ${sat(s)} çekti.`,
     lastClear: (s: SatName) => `Son bulutsuz görüntüyü ${sat(s)} çekti.`,
     first: (s: SatName) => `İlk görüntüyü ${sat(s)} çekti.`,
   },
-  question: 'Bu hafta başının üzerinde ne dolaşıyor?',
+  question: 'Yörüngede neler var?',
   cardAlt: {
     withPhoto: (s: SatName) => `Paylaşım kartı. Haftanın en net görüntüsünü ${sat(s)} çekti.`,
     plain: 'Paylaşım kartı.',

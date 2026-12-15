@@ -13,7 +13,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · Iets keek deze week naar jou',
+  documentTitle: 'Novus · Aarde, live waargenomen vanuit een baan om de aarde',
 
   notice: {
     label: 'Storing',

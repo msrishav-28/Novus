@@ -15,5 +15,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Wczytywanie aplikacji Novus',
   slow: 'Powolne wczytywanie',
-  title: 'Novus · Coś cię obserwowało w tym tygodniu',
+  title: 'Novus · Ziemia obserwowana na żywo z orbity',
 } satisfies BootText

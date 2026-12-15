@@ -55,7 +55,7 @@ const proseDay = (ms: number, timeZone: string) =>
 const watched = (n: number) =>
   n > 0
     ? f.plural(n, { one: `${f.int(n)} Satellit beobachtete`, other: `${f.int(n)} Satelliten beobachteten` })
-    : 'Kein uns bekannter Satellit beobachtete'
+    : 'Kein uns bekannter Satellit beobachtet'
 /** The lead, then the curated article if the place takes one: "… beobachteten den" */
 const lead = (words: string, place: string) => {
   const article = accDe(place).trimEnd()
@@ -185,23 +185,20 @@ const de: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // 464 / 377 / 359 of the 466 px column (de.md §3.1): never lengthen the first line.
-  hero: [['Etwas'], ['kreist über ', accent('dir')], ['diese Woche.']] as Rich[],
+  hero: [['Erde,'], ['live ', accent('beobachtet')], ['aus dem Orbit.']] as Rich[],
   enterAnyPlace: 'Suche dir einen Ort aus',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Ein echtes Satellitenfoto von Sentinel-2 zeigt Palm Jumeirah in Dubai, daneben die Zeile: Etwas kreist über dir diese Woche. Suche dir einen Ort aus.',
+  defaultAlt: 'Erde, live aus dem Orbit beobachtet.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Etwas kreist über dir diese Woche.',
+    title: 'Erde, live aus dem Orbit beobachtet.',
     // The landing's sub line, verbatim (de.md §3.2).
-    description:
-      'Gib einen beliebigen Ort auf der Erde ein. Du siehst alle Satelliten, die ihn in den letzten 7\u00a0Tagen überflogen haben, und ihre echten Bilder.',
-    // *Welche Satelliten*, never *Was*: with *was* the bare name reads as the subject (de.md §5.1).
-    placeTitle: (place: string) => `Was kreist über ${place} diese Woche`,
+    description: 'Orbitale Beobachtung von Novus, öffentliche Satellitenbilder und aktuelle Umweltinformationen zu mehreren Gefahren.',
+    placeTitle: (place: string) => `Orbitbrief · ${place}`,
     placeDescription: (place: string) =>
-      `Alle Satelliten, die ${accDe(place)}${place} in den letzten 7\u00a0Tagen überflogen haben, und ihre echten Bilder. Was kreist über dir diese Woche?`,
+      `Öffentliche Satellitenbilder und Orbitbeobachtungen für ${place}, mit aktuellen Umweltinformationen zu mehreren Gefahren.`,
     opening: [accent('Novus'), ' wird geöffnet\u00a0…'] as Rich,
   },
   // Every verdict *überflog* the place, its accusative object; the moment, the altitude and the heading join when known.
@@ -225,7 +222,7 @@ const de: CardMessages = {
     lastClear: (sat: SatName) => `Der letzte klare Blick stammt von ${fromSat(sat)}.`,
     first: (sat: SatName) => `Das erste Bild stammt von ${fromSat(sat)}.`,
   },
-  question: 'Was kreist über dir diese Woche?',
+  question: 'Was kreist über dir?',
   cardAlt: {
     withPhoto: (sat: SatName) => `Die Karte zum Teilen, mit dem Bild der Woche aus nächster Nähe. Es stammt von ${fromSat(sat)}.`,
     plain: 'Die Karte zum Teilen.',

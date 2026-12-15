@@ -29,15 +29,6 @@ function utcDay(ms: number) {
   return { day: get('day'), month: get('month'), year: get('year') }
 }
 
-/** «w ostatniej dobie», «w ostatnich 7 dniach» (the locative plural is one form for every count above 1) */
-const inLastDays = (n: number) =>
-  f.plural(n, {
-    one: 'w\u00a0ostatniej dobie',
-    few: `w\u00a0ostatnich ${count(n)}\u00a0dniach`,
-    many: `w\u00a0ostatnich ${count(n)}\u00a0dniach`,
-    other: `w\u00a0ostatnich ${count(n)}\u00a0dnia`,
-  })
-
 const landing: typeof en = {
   // ── Hero ──────────────────────────────────────────────────────────────────────────────────
   lastDays: (n: number) =>
@@ -54,10 +45,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Coś ', accent('cię')], ['obserwowało'], ['w\u00a0tym tygodniu.']] as Rich[],
-  sub: (n: number): Rich => [
-    `Wpisz dowolne miejsce na Ziemi. Zobacz wszystkie satelity, które przeleciały nad nim ${inLastDays(n)}, i\u00a0ich prawdziwe zdjęcia.`,
-  ],
+  hero: [['Ziemia,'], ['na żywo ', accent('obserwowana')], ['z orbity.']] as Rich[],
+  sub: (_days: number): Rich => ['Obserwacja orbitalna Novus, publiczne zdjęcia satelitarne i bieżące informacje o wielu zagrożeniach środowiskowych.'],
   builtBy: (handle: string) => `Autor: ${handle}`,
   support: 'Pomóż utrzymać Novus za darmo :)',
   supportShort: 'Pomóż utrzymać go za darmo :)',

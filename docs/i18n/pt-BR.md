@@ -448,7 +448,7 @@ reads *teve Rio Grande do… ao alcance* (no full stop).
 | overhead | ISS (ZARYA) sobrevoou Waterloo a 420 km de altitude no domingo, 1º de novembro, às 21:03, hora local. |
 | hookWatched | Algo observou você também esta semana. |
 | hookPassed | O que passou sobre você esta semana? |
-| credit | via @armaangupt0 |
+| credit | via @msrishav-28 |
 | pngName / weekPngName | `novus-${sat}-${place}-${day}.png` / `novus-${place}-semana-${day}.png` |
 
 *Também* after *você*: "you too", not "also watched". The post must stay inside its length limit; the existing rule
@@ -502,7 +502,7 @@ um ponto turístico ou coordenadas.*; *Usar meu local* / *Localizar* / *Perto de
 *Cancelar*, *Cancelar localização*; *Obtendo a posição*, *Identificando o lugar*, elapsed *04 s*; `locatingNote` *A sua
 posição vai para o geocodificador Photon para dar nome ao lugar. Guardamos apenas uma célula de cerca de 10 km.*;
 label *Localização*; *Fechar*; *Ou experimente*; *Ou clique no globo para marcar um ponto*; *Lugares de exemplo*;
-*Marcar ponto*; *Surpreenda-me* (aria *Surpreenda-me: um lugar famoso escolhido ao acaso*); *Feito por @armaangupt0*; *Código aberto* (aria
+*Marcar ponto*; *Surpreenda-me* (aria *Surpreenda-me: um lugar famoso escolhido ao acaso*); *Feito por @msrishav-28*; *Código aberto* (aria
 *Código aberto: o projeto no GitHub*).
 
 `locateErrors`: denied *O acesso à localização está bloqueado. Permita o acesso nas configurações do navegador ou

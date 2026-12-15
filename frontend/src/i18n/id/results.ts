@@ -131,7 +131,7 @@ const results: typeof en = {
   checkingArchives: 'Memeriksa arsip',
   invite: {
     /** The share hook, echoing the hero with the free *kamu* (§1.2 rule 4, §3.6) */
-    text: 'Sesuatu mengawasi kamu juga minggu ini.',
+    text: 'Lacak tempat mana pun di Bumi',
     checkPlace: 'Periksa tempatmu',
     dismiss: 'Tutup',
   },

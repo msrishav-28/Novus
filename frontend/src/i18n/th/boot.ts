@@ -12,5 +12,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'กำลังโหลด Novus',
   slow: 'การเชื่อมต่อช้า ยังโหลดอยู่',
-  title: 'Novus · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+  title: 'Novus · สังเกตโลกจากวงโคจรแบบเรียลไทม์',
 } satisfies BootText

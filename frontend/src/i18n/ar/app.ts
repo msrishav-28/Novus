@@ -11,7 +11,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · ثمّة شيء رصدك أنت هذا الأسبوع',
+  documentTitle: 'Novus · الأرض، مرصودة مباشرة من المدار',
 
   notice: {
     label: 'عطل',

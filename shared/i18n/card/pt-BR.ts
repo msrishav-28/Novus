@@ -101,6 +101,7 @@ const moving = (heading?: number) => (heading !== undefined && COMPASS[heading] 
 
 const ptBR: CardMessages = {
   // ── The headline ──────────────────────────────────────────────────────────────────────────────────────────────────
+
   headline: (satellites: number, place: string, cut: boolean): Rich => [watched(satellites), accent(place, ...stop(cut))],
   headlineBy: {
     imaged: (sat: SatName, place: string, cut: boolean): Rich => [`${subject(sat)} observou`, accent(place, ...stop(cut))],
@@ -193,20 +194,18 @@ const ptBR: CardMessages = {
   invite: 'Acompanhe qualquer lugar da Terra',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
-  hero: [['Algo'], ['orbita sobre ', accent('você')], ['esta semana.']] as Rich[],
+  hero: [['Terra,'], ['observada ', accent('ao vivo')], ['da órbita.']] as Rich[],
   enterAnyPlace: 'Busque um lugar da Terra',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Foto real do satélite Sentinel-2: Palm Jumeirah, Dubai, ao lado da frase: Algo orbita sobre você esta semana. Busque um lugar da Terra.',
+  defaultAlt: 'Terra, observada ao vivo da órbita.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
   page: {
-    title: 'Algo orbita sobre você esta semana.',
-    description:
-      'Busque qualquer lugar da Terra. Veja todos os satélites que passaram sobre ele nos últimos 7 dias, e as imagens reais que captaram.',
-    placeTitle: (place: string) => `O que orbita sobre ${place} esta semana`,
+    title: 'Terra, observada ao vivo da órbita.',
+    description: 'Observabilidade orbital da Novus, imagens públicas de satélite e inteligência ambiental ao vivo sobre múltiplos riscos.',
+    placeTitle: (place: string) => `Briefing orbital · ${place}`,
     placeDescription: (place: string) =>
-      `Todos os satélites que passaram sobre ${place} nos últimos 7 dias, e as imagens reais que captaram. O que orbita sobre você esta semana?`,
+      `Imagens públicas de satélite e observações orbitais de ${place}, com inteligência ambiental ao vivo sobre múltiplos riscos.`,
     opening: ['Abrindo o ', accent('Novus')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -216,13 +215,13 @@ const ptBR: CardMessages = {
   straightDown: 'Olhava direto para baixo.',
   offNadir: (deg: number) => `Olhava ${f.dec(deg, 1)}° fora da vertical.`,
   cloudCover: (pct: number) => `Cobertura de nuvens: ${f.int(pct)}%.`,
-  inSwath: (place: string) => `A faixa da câmera cobriu ${place}.`,
+  inSwath: (place: string) => `A faixa da câmera cobriu $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `A vista mais próxima é ${ofSat(sat)}.`,
     lastClear: (sat: SatName) => `A última vista limpa é ${ofSat(sat)}.`,
     first: (sat: SatName) => `A primeira imagem é ${ofSat(sat)}.`,
   },
-  question: 'O que orbita sobre você esta semana?',
+  question: 'O que está orbitando lá em cima?',
   cardAlt: {
     withPhoto: (sat: SatName) => `A imagem de compartilhamento, com a vista mais próxima da semana, ${ofSat(sat)}.`,
     plain: 'A imagem de compartilhamento.',

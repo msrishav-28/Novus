@@ -128,8 +128,8 @@ const card: CardMessages = {
     mostly: {
       sub: (pct: number) => `Surtout des nuages\u00a0: ${f.int(pct)}\u00a0% de la scène.`,
       chip: (pct: number) => `Très nuageux · ${f.int(pct)}\u00a0%`,
-      post: (pct: number) => `Surtout des nuages (${f.int(pct)}\u00a0%).`,
-      desc: (pct: number) => `Surtout des nuages (${f.int(pct)}\u00a0%).`,
+      post: (pct: number) => `Surtout des nuages (${f.int(pct)}%).`,
+      desc: (pct: number) => `Surtout des nuages (${f.int(pct)}%).`,
     },
     spot: {
       sub: 'Des nuages sur l’endroit même.',
@@ -191,22 +191,20 @@ const card: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // 13 / 14 / 14 characters, the accent alone at the head of the middle line (fr.md §3.1).
-  hero: [['Quelque chose'], ['tourne au-dessus ', accent('de vous')], ['cette semaine.']] as Rich[],
+  hero: [['La Terre,'], ['observée ', accent('en direct')], ['depuis l’orbite.']] as Rich[],
   // The sub's first words; *N’importe quel lieu sur Terre* (29) ran into www.novus-sao-paulo beside it.
   enterAnyPlace: 'Choisissez un lieu',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Une vraie photo Sentinel-2 de Palm Jumeirah, à Dubaï, à côté de la phrase «\u202fQuelque chose tourne au-dessus de vous cette semaine.\u202f» Choisissez un lieu, n’importe où sur Terre.',
+  defaultAlt: 'La Terre, observée en direct depuis l’orbite.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Quelque chose tourne au-dessus de vous cette semaine.',
-    description:
-      'Choisissez un lieu, n’importe où sur Terre. Vous verrez tous les satellites qui l’ont survolé ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises.',
-    placeTitle: (place: string) => `Ce qui tourne au-dessus de ${place} cette semaine`,
+    title: 'La Terre, observée en direct depuis l’orbite.',
+    description: 'L’observation orbitale de Novus, des images satellite publiques et une veille environnementale multi-aléas en direct.',
+    placeTitle: (place: string) => `Brief orbital · ${place}`,
     placeDescription: (place: string) =>
-      `Tous les satellites qui ont survolé ${place} ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises. Qu’est-ce qui tourne au-dessus de vous cette semaine\u202f?`,
+      `Images satellite publiques et observations orbitales de ${place}, avec une veille environnementale multi-aléas en direct.`,
     opening: ['Ouverture de ', accent('Novus')] as Rich,
   },
   // Every verdict *a survolé* the place; the altitude, the moment and the heading join only when known.
@@ -219,13 +217,13 @@ const card: CardMessages = {
   offNadir: (deg: number) => `Son capteur pointait à ${f.dec(deg, 1)}° de la verticale.`,
   cloudCover: (pct: number) => `Couverture nuageuse\u00a0: ${f.int(pct)}\u00a0%.`,
   // Turned around so the place is the object (never *[PLACE] était dans sa fauchée*, fr.md §5.1).
-  inSwath: (place: string) => `Sa fauchée couvrait ${place}.`,
+  inSwath: (place: string) => `Sa fauchée couvrait $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `La vue rapprochée a été prise par ${byNamed(sat)}.`,
     lastClear: (sat: SatName) => `La dernière vue dégagée a été prise par ${byNamed(sat)}.`,
     first: (sat: SatName) => `La première image a été prise par ${byNamed(sat)}.`,
   },
-  question: 'Qu’est-ce qui tourne au-dessus de vous cette semaine\u202f?',
+  question: 'Qu’est-ce qui orbite au-dessus de vous ?',
   cardAlt: {
     withPhoto: (sat: SatName) => `La carte de partage, avec la vue rapprochée de la semaine, prise par ${byNamed(sat)}.`,
     plain: 'La carte de partage.',

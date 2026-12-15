@@ -13,7 +13,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · Algo observou você esta semana',
+  documentTitle: 'Novus · Terra, observada ao vivo da órbita',
 
   notice: {
     label: 'Falha',

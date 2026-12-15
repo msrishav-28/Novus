@@ -33,9 +33,6 @@ const f = fmt('th')
 
 const UTC_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }
 
-const SUB_HEAD = 'เลือกสถานที่ใดก็ได้บนโลก แล้วดูดาวเทียมทุกดวงที่โคจรผ่านเหนือที่นั่นใน '
-const SUB_TAIL = 'ที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้'
-
 /** What to try instead when nothing matched. */
 const TRY = 'ลองพิมพ์ชื่อเมือง สถานที่สำคัญ หรือพิกัด'
 
@@ -48,9 +45,8 @@ const landing: typeof en = {
   /** «1 → 8 พ.ย. 2026 UTC», «29 ต.ค. → 5 พ.ย. 2026 UTC», «29 ธ.ค. 2026 → 5 ม.ค. 2027 UTC» */
   windowRange: (startMs: number, endMs: number) =>
     `${dateFormat('th', 'UTC', UTC_DAY).formatRange(startMs, endMs).replace(/\s*[–—-]\s*/, ' → ')} UTC`,
-  hero: [['มีบางสิ่ง'], ['เฝ้ามอง', accent('คุณ')], ['สัปดาห์นี้']] as Rich[],
-  sub: (days: number): Rich =>
-    days === 1 ? [SUB_HEAD, '24', `\u00a0ชั่วโมง${SUB_TAIL}`] : [SUB_HEAD, f.int(days), `\u00a0วัน${SUB_TAIL}`],
+  hero: [['โลก,'], ['ที่เฝ้าสังเกต ', accent('แบบเรียลไทม์')], ['จากวงโคจร']] as Rich[],
+  sub: (_days: number): Rich => ['ข้อมูลการสังเกตการณ์วงโคจรของ Novus ภาพถ่ายดาวเทียมสาธารณะ และข้อมูลสิ่งแวดล้อมแบบเรียลไทม์ที่ครอบคลุมภัยหลายประเภท'],
   builtBy: (handle: string) => `สร้างโดย ${handle}`,
   support: 'ช่วยให้ Novus ฟรีต่อไป :)',
   supportShort: 'ช่วยให้ฟรีต่อไป :)',

@@ -14,7 +14,7 @@ import type { BootText } from '../bootText.ts'
 const boot: BootText = {
   loading: 'Novus wordt geladen',
   slow: 'Trage verbinding, nog bezig met laden',
-  title: 'Novus · Iets keek deze week naar jou',
+  title: 'Novus · Aarde, live waargenomen vanuit een baan om de aarde',
 }
 
 export default boot

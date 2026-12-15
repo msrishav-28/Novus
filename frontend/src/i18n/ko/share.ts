@@ -73,13 +73,13 @@ const share: typeof en = {
       `${opening(sat, w)}고도 ${km(altitudeKm)}에서 ${place} 상공을 지나갔다.`,
   },
   /** The hero's words and order, with 도 for "too" */
-  hookWatched: '지난 일주일, 무언가 당신도 지켜봤다.',
-  hookPassed: '지난 일주일, 당신 머리 위로는 무엇이 지나갔을까?',
+  hookWatched: '내 위치의 궤도 관측을 추적하세요.',
+  hookPassed: '머리 위를 도는 것은 무엇일까?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII, as English) ──────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 
 export default share

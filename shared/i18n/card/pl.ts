@@ -8,7 +8,7 @@
  *    the subject of a verbless frame (the accent block «*Waterloo*», then «pod okiem 31 satelitów.»), or before a colon
  *    («Waterloo: przelot satelity…», «Waterloo: co obserwowało to miejsce…»). Sentences after it say «to miejsce» /
  *    «tu». The headline's order is the place first, the lead after it, as its own condensed block.
- *  - "Novus" with a place is «pod okiem» ("under the eye of"), which echoes the hero's «obserwowało» and takes the
+ *  - The source frame with a place is «pod okiem» ("under the eye of"), which echoes the hero's «krąży» and takes the
  *    genitive: «pod okiem 1 satelity», «pod okiem 3 / 256 satelitów». Zero is its own frame: «poza zasięgiem znanych nam
  *    satelitów». The verdict frames mirror the lanes: «pod okiem» · «w kadrze» · «w zasięgu» · «przelot».
  *  - The satellite always follows its classifier «satelita» (m.), so its past tense is always «przeleciał», whatever the
@@ -87,7 +87,7 @@ const at = (w?: CardWhen) => (w ? ` ${dateProse(w.ms, w.timeZone)} o ${w.clock} 
 const moving = (heading?: number) => (heading !== undefined && MOTION[heading] ? `, lecąc ${MOTION[heading]}` : '')
 
 const pl: CardMessages = {
-  // ── The headline: the place first, in the serif; the verbless lead after it ────────────────────────────────────────
+  // ── The headline: the place first, in the serif; the verbless lead after it ──────────────────────────────────────
 
   // `cut` needs nothing: the full stop ends the lead, not the place (§3.3).
   headline: (satellites: number, place: string, _cut: boolean): Rich => [head(place), `${watched(satellites)}.`],
@@ -187,28 +187,23 @@ const pl: CardMessages = {
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Four lines: «w tym tygodniu.» measures 477–490 px against the 466 px column; the widest line here, «obserwowało»,
-  // is 402 px. «w tym» is one part, so it stays on one line (§3.1).
-  hero: [['Coś'], ['krąży ', accent('nad tobą')], ['w tym tygodniu.']] as Rich[],
+  // "Something / circles above you / this week." kept to three compact lines so the card fits the 466 px column.
+  hero: [['Ziemia,'], ['na żywo ', accent('obserwowana')], ['z orbity.']] as Rich[],
   // The full «…na Ziemi» (329 px) overflows the footer row beside the host (§3.1).
   enterAnyPlace: 'Wpisz dowolne miejsce',
   defaultPlace: 'Palm Jumeirah',
   // «wyspy» carries the case, so the curated name stays as it is; the alt quotes the card's shortened footer exactly.
-  defaultAlt:
-    'Prawdziwe zdjęcie wyspy Palm Jumeirah w Dubaju z satelity Sentinel-2, obok napis: Coś krąży nad tobą w tym tygodniu. Wpisz dowolne miejsce.',
+  defaultAlt: 'Ziemia obserwowana na żywo z orbity.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Coś krąży nad tobą w\u00a0tym tygodniu.',
+    title: 'Ziemia obserwowana na żywo z orbity.',
     // The landing's sub line with 7 days; «nad nim» is «miejsce» (n.), never a place's name.
-    description:
-      'Wpisz dowolne miejsce na Ziemi. Zobacz wszystkie satelity, które przeleciały nad nim w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia.',
-    // A heading: no full stop.
-    placeTitle: (place: string) => `${place}: co krąży nad tym miejscem w\u00a0tym tygodniu`,
+    description: 'Obserwacja orbitalna Novus, publiczne zdjęcia satelitarne i bieżące informacje o wielu zagrożeniach środowiskowych.',
+    placeTitle: (place: string) => `Brief orbitalny · ${place}`,
     placeDescription: (place: string) =>
-      `${place}: wszystkie satelity, które przeleciały tu w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia. Co krąży nad tobą w\u00a0tym tygodniu?`,
-    // «aplikacji» carries the case, so the brand stays as it is.
+      `Publiczne zdjęcia satelitarne i obserwacje orbitalne ${place}, z bieżącymi informacjami o wielu zagrożeniach środowiskowych.`,
     opening: ['Otwieranie aplikacji ', accent('Novus')] as Rich,
   },
   // «[PLACE]: satelita [SAT] przeleciał tu 1 listopada 2026 o 11:21 EST na wysokości 795 km, lecąc na południe.»
@@ -238,7 +233,7 @@ const pl: CardMessages = {
     lastClear: (s: SatName) => `Ostatnie bezchmurne ujęcie pochodzi ${fromSat(s)}.`,
     first: (s: SatName) => `Pierwszy obraz pochodzi ${fromSat(s)}.`,
   },
-  question: 'Co krąży nad tobą w\u00a0tym tygodniu?',
+  question: 'Co krąży nad głową?',
   cardAlt: {
     withPhoto: (s: SatName) => `Karta do udostępnienia: ujęcie tygodnia z najbliższa, ${fromSat(s)}.`,
     plain: 'Karta do udostępnienia.',

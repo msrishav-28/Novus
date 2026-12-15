@@ -438,7 +438,7 @@ Jumeirah in Dubai, daneben die Zeile: Etwas hat dich diese Woche beobachtet. Suc
 + [SAT] is safe here: the satellites that take the week's pictures (Sentinel, Landsat, NOAA, Terra, Meteosat …) are
 written without an article in German. The card is called *die Karte* (*die Karte zum Teilen*).
 
-**Post text** (`share.post`; the credit line `via @armaangupt0` stays as is):
+**Post text** (`share.post`; the credit line `via @msrishav-28` stays as is):
 
 | Case | German |
 |---|---|
@@ -541,7 +541,7 @@ English), not the archive's *Szene*.
 | tilting cameras | Viele kommerzielle Satelliten können sich um 30 bis 45 Grad neigen. Warst du in Reichweite, nennen wir das „Konnte hierher blicken“. |
 | where it runs | Die Bahnen berechnet dein Browser. |
 | what we keep | Wir zählen Suchen nach Ort, auf etwa 10 km genau, nie nach deinem genauen Standort, und führen eine Strichliste darüber, was geöffnet und geteilt wird. Keine IP-Adressen, keine eigenen Cookies, nichts, was einen Besuch mit dem nächsten verbindet. |
-| madeBy / builtBy | Gemacht von: Armaan, @armaangupt0 auf X / Von @armaangupt0 |
+| madeBy / builtBy | Gemacht von: Rishav, @msrishav-28 auf X / Von @msrishav-28 |
 | keyNames | Enter · Leertaste · Esc |
 | footerNote | Aus öffentlichen Daten gemacht. Keines dieser Bilder haben wir selbst aufgenommen. |
 
@@ -597,7 +597,7 @@ words with `toLocaleUpperCase('de')`, which writes ß as SS: correct. The licenc
 | locateErrors | denied *Der Standortzugriff ist blockiert. Erlaube ihn in den Browsereinstellungen oder suche nach einem Ort.* · unavailable / other *Deine Position ist gerade nicht verfügbar. Suche stattdessen nach einem Ort.* · timeout *Die Ortung hat zu lange gedauert. Versuche es erneut oder suche nach einem Ort.* · unsupported *Dieser Browser kann seinen Standort nicht teilen. Suche stattdessen nach einem Ort.* · insecure *Die Ortung braucht eine sichere Verbindung (https). Suche stattdessen nach einem Ort.* |
 | orTry / pinHint / dropPin | Oder / Oder klicke auf den Globus für einen Pin / Pin setzen |
 | surprise / surpriseName | Überrasch mich / Überrasch mich: ein bekannter Ort, zufällig gewählt |
-| builtBy | Von @armaangupt0 |
+| builtBy | Von @msrishav-28 |
 | sourceLink / sourceLinkLabel | Open Source / Open Source: der Code auf GitHub (the established German term, Duden's spelling) |
 
 The example coordinates in `searchDown` keep the decimal point: they are input syntax, set as written (§6.2).
@@ -1492,7 +1492,7 @@ were re-run with its method and reproduced; its Intl claims were checked on Node
     the accepted cost); the *-e* rule made final for sentences, *Überrasch mich* the one exception (§1.2, §1.3).
 39. **Smaller wording fixes.** Accepted: *Dein Browser berechnet die Bahnen*; *Alle Bilder stammen aus derselben
     Jahreszeit*; hint *Name, Adresse, Koordinaten* (shortened to stay near the English width); *Standort* / *Bei mir* /
-    *Ortung …*; *Von @armaangupt0*; du forms in labels only where the English has *your*; *Kein uns bekannter
+    *Ortung …*; *Von @msrishav-28*; du forms in labels only where the English has *your*; *Kein uns bekannter
     Satellit*, extended from the card to every surface for one vocabulary; the tab-title cut noted (§3.1, §3.3, §3.9,
     §4.1).
 40. **M1 Computing readout lines.** Accepted: log style as an explicit exception (§2.5), with *Abgleich · 31 Szenen mit

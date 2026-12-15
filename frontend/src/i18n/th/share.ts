@@ -90,15 +90,15 @@ const share: typeof en = {
       `${dateline(w)} ${sat} โคจรผ่านเหนือ ${place} ที่ความสูง ${km(altitudeKm)}`,
   },
   // The hero's words with «เช่นกัน» for "too" (§3.5).
-  hookWatched: 'สัปดาห์นี้มีบางสิ่งเฝ้ามองคุณเช่นกัน',
+  hookWatched: 'ติดตามข้อมูลการสังเกตการณ์วงโคจรของตำแหน่งคุณ',
   // «เหนือศีรษะคุณ»: here the reader is the place (§4.1).
-  hookPassed: 'สัปดาห์นี้มีอะไรผ่านเหนือศีรษะคุณบ้าง?',
+  hookPassed: 'มีอะไรโคจรอยู่เหนือศีรษะ?',
   // «via» is what Thai posts on X write too; «ผ่าน» beside a satellite's post would read as a pass (§9.1).
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII, as English) ──────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 
 export default share

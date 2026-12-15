@@ -19,6 +19,6 @@ import type { BootText } from '../bootText.ts'
 
 const loading = 'Novus yükleniyor'
 const slow = 'Bağlantı yavaş, hâlâ yükleniyor'
-const title = 'Novus · Bu hafta bir şey seni izledi'
+const title = 'Novus · Dünya yörüngeden canlı gözlemleniyor'
 
 export default { loading, slow, title } satisfies BootText

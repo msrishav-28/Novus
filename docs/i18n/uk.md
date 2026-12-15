@@ -402,7 +402,7 @@ words for a station, says «станція».
 | could | «Waterloo. Супутник WorldView Legion 4 мав це місце в полі зору 1 листопада о 10:52 за місцевим часом. Він міг дивитися сюди. Оператор не повідомляє, чи так було.» |
 | overhead | «Waterloo. Над цим місцем на висоті 420 км пролетів супутник ISS (ZARYA), 1 листопада о 21:03 за місцевим часом.» |
 | hooks | «Цього тижня щось дивилося й на тебе.» / «Що пролітало над тобою цього тижня?» |
-| credit | «via @armaangupt0» (unchanged) |
+| credit | «via @msrishav-28» (unchanged) |
 
 ### 3.8 Globe and HUD words
 
@@ -799,7 +799,7 @@ The alternation rules (§6.2) depend on the sounds on both sides, and code canno
   catalog (the place-name table writes ’ too). Never U+0027, U+02BC or a backtick.
 - **Ellipsis:** one character … (U+2026), no space before: «Пошук…».
 - **Dashes:** em dash — with spaces only where grammar needs it (a missing link verb: «Автомобіль — це один піксель»,
-  «Автор — @armaangupt0», «Кожен кадр — той самий квадрат»), never as decoration. En dash – without spaces for ranges
+  «Автор — @msrishav-28», «Кожен кадр — той самий квадрат»), never as decoration. En dash – without spaces for ranges
   («10–30 м», «2015–2026»). Hyphen for compounds («будь-яке», «3D-вигляд»).
 - **No space** before . , : ; ? and no exclamation marks anywhere.
 
@@ -1144,7 +1144,7 @@ Landing
 | Surprise me · Drop a pin · Cancel | Навмання · Поставити мітку · Скасувати |
 | Surprise me: a famous place picked at random (aria) | Навмання: відоме місце, вибране випадково |
 | Pin dropped: Waterloo. Press Enter or an arrow to see what passed over it. | Мітку поставлено: Waterloo. Натисни Enter або стрілку, щоб побачити, що пролітало тут. |
-| Built by @armaangupt0 | Автор — @armaangupt0 |
+| Built by @msrishav-28 | Автор — @msrishav-28 |
 | Open source / Open source: the code on GitHub (laptops only) | Відкритий код / Відкритий код: проєкт на GitHub |
 | Loading Novus · Slow connection, still loading | Завантаження Novus · Повільне з’єднання, ще завантажуємо |
 | Novus · Something watched you this week (tab) | Novus · Цього тижня щось дивилося на тебе |

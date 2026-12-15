@@ -184,21 +184,21 @@ describe('Thai on the card: the server’s card', () => {
   })
 
   it('draws a Thai card, and a Thai place on an English card, offline and without a fallback font', async () => {
-    const th = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('เชียงใหม่ ที่นี่ น้ำ ปี้ กู้ ฏิ ฐู ญี่ปุ่น'), 'www.watched.earth'), 'th'), image: null })
+    const th = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('เชียงใหม่ ที่นี่ น้ำ ปี้ กู้ ฏิ ฐู ญี่ปุ่น'), 'www.novus.earth'), 'th'), image: null })
     expect(await svg(th, 'th')).toContain('<svg')
-    expect(await svg(defaultCard({ host: 'www.watched.earth', locale: 'th' }), 'th')).toContain('<svg')
-    const en = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('กรุงเทพมหานคร'), 'www.watched.earth'), 'en'), image: null })
+    expect(await svg(defaultCard({ host: 'www.novus.earth', locale: 'th' }), 'th')).toContain('<svg')
+    const en = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('กรุงเทพมหานคร'), 'www.novus.earth'), 'en'), image: null })
     expect(await svg(en, 'en')).toContain('<svg')
   })
 
   it('tracks nothing on a Thai card, and sets the place word by word in a box that wraps', () => {
-    const th = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('เชียงใหม่ ที่นี่'), 'www.watched.earth'), 'th'), image: null })
+    const th = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('เชียงใหม่ ที่นี่'), 'www.novus.earth'), 'th'), image: null })
     for (const s of styles(th)) expect(s.letterSpacing ?? 0).toBe(0)
     const wraps = styles(th).filter((s) => s.flexWrap === 'wrap')
     expect(wraps).toHaveLength(1)
     expect(wraps[0].fontStyle).toBe('italic')
     // an English card is set as it always was: tracked, and nothing wraps by the piece
-    const en = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('Waterloo'), 'www.watched.earth'), 'en'), image: null })
+    const en = shareCard({ spec: buildCardSpec(cardInputFromShare(pass('Waterloo'), 'www.novus.earth'), 'en'), image: null })
     expect(styles(en).some((s) => typeof s.letterSpacing === 'number' && s.letterSpacing > 0)).toBe(true)
     expect(styles(en).some((s) => s.flexWrap === 'wrap')).toBe(false)
   })

@@ -191,7 +191,7 @@ const results: typeof en = {
   checkingArchives: 'กำลังตรวจสอบคลังภาพ',
   invite: {
     // The share hook, echoing the hero: «เช่นกัน» is "too" (§3.5).
-    text: 'สัปดาห์นี้มีบางสิ่งเฝ้ามองคุณเช่นกัน',
+    text: 'ติดตามสถานที่ใดก็ได้บนโลก',
     checkPlace: 'ดูสถานที่ของคุณ',
     dismiss: 'ปิด',
   },

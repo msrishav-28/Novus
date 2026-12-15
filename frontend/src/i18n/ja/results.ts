@@ -141,7 +141,7 @@ const results: typeof en = {
   checkingArchives: 'アーカイブを確認中',
   invite: {
     /** One of the sanctioned あなた lines: the post hook's echo of the hero */
-    text: '今週、何かがあなたも見ていた。',
+    text: '地球上のあらゆる場所を追跡',
     /** 自分の場所: "your place" without あなた */
     checkPlace: '自分の場所を検索',
     dismiss: '閉じる',

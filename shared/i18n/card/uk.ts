@@ -69,7 +69,7 @@ const stop = (cut: boolean, place: string) => (cut || /[.…!?]$/u.test(place) ?
 /** The headline's serif block: the place and its full stop */
 const head = (place: string, cut: boolean) => accent(place, ...stop(cut, place))
 /** The place as the title of a prose sentence: «Waterloo.» */
-const title = (place: string) => (/[.…!?]$/u.test(place) ? place : `${place}.`)
+const title = (place: string) => (/[.…!?]$/u.test(place) ? place : `$${place}.`)
 
 /** «супутник Sentinel-2C» / «невідомий супутник» (nominative and accusative alike) */
 const sat = (s: SatName) => (s !== undefined ? `супутник ${s}` : 'невідомий супутник')
@@ -185,26 +185,24 @@ const uk: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   // A lone label (chips, the plan plate's callout); sentences say «невідомий супутник» themselves.
   aSatellite: 'Супутник',
-  invite: 'Що дивилося на тебе?',
+  invite: 'Стеж за будь-яким місцем на Землі',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines at the card's 88 px: «щось дивилося» is wider than the column (§3.1). The accent ends the sentence.
-  hero: [['Цього тижня'], ['щось'], ['дивилося'], ['на ', accent('тебе'), '.']] as Rich[],
+  hero: [['Земля,'], ['наживо ', accent('спостерігається')], ['з орбіти.']] as Rich[],
   enterAnyPlace: 'Обери місце на Землі',
   defaultPlace: 'Пальма Джумейра',
-  defaultAlt:
-    'Справжній знімок Пальми Джумейра (Дубай) із супутника Sentinel-2, а поруч рядок «Цього тижня щось дивилося на тебе. Обери місце на Землі».',
+  defaultAlt: 'Земля наживо з орбіти.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Цього тижня щось дивилося на тебе.',
-    description:
-      'Введи будь-яке місце на Землі. Побачиш усі супутники, що пролітали над ним за останні 7\u00a0днів, і справжні знімки, які вони зробили.',
-    placeTitle: (place: string) => `${place}: що дивилося сюди цього тижня`,
+    title: 'Земля наживо з орбіти.',
+    description: 'Орбітальна спостережуваність Novus, відкриті супутникові знімки та оперативна інформація про численні екологічні загрози.',
+    placeTitle: (place: string) => `Орбітальний огляд · ${place}`,
     placeDescription: (place: string) =>
-      `${place}: усі супутники, що пролітали тут за останні 7\u00a0днів, і справжні знімки, які вони зробили. Що дивилося на тебе цього тижня?`,
+      `Відкриті супутникові знімки й орбітальні спостереження ${place}, а також оперативна інформація про численні екологічні загрози.`,
     opening: ['Відкриваємо ', accent('Novus')] as Rich,
   },
   crossed: (p: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
@@ -226,7 +224,7 @@ const uk: CardMessages = {
     lastClear: (s: SatName) => `Останній ясний кадр зробив ${sat(s)}.`,
     first: (s: SatName) => `Перший знімок зробив ${sat(s)}.`,
   },
-  question: 'Що дивилося на тебе цього тижня?',
+  question: 'Що кружляє над головою?',
   cardAlt: {
     withPhoto: (s: SatName) => `Картка для поширення з кадром зблизька цього тижня. Його зробив ${sat(s)}.`,
     plain: 'Картка для поширення.',

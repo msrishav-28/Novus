@@ -16,5 +16,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'جارٍ تحميل Novus',
   slow: 'الاتصال بطيء، والتحميل مستمر',
-  title: 'Novus · ثمّة شيء رصدك أنت هذا الأسبوع',
+  title: 'Novus · الأرض، مرصودة مباشرة من المدار',
 } satisfies BootText

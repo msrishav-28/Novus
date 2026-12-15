@@ -36,13 +36,8 @@ const landing: typeof en = {
     const end = formatDate('de', endMs, 'UTC', DAY_MONTH_YEAR)
     return `${start} → ${end} UTC`
   },
-  hero: [['Etwas hat ', accent('dich')], ['diese Woche'], ['beobachtet.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Gib einen beliebigen Ort auf der Erde ein. Du siehst alle Satelliten, die ihn ${f.plural(days, {
-      one: 'am letzten Tag',
-      other: `in den letzten ${f.int(days)} Tagen`,
-    })} überflogen haben, und ihre echten Bilder.`,
-  ],
+  hero: [['Erde,'], ['live ', accent('beobachtet')], ['aus dem Orbit.']] as Rich[],
+  sub: (_days: number): Rich => ['Orbitale Beobachtung von Novus, öffentliche Satellitenbilder und aktuelle Umweltinformationen zu mehreren Gefahren.'],
   builtBy: (handle: string) => `Von ${handle}`,
   support: 'Hilf mit, dass Novus kostenlos bleibt :)',
   supportShort: 'Hilf, es kostenlos zu halten :)',

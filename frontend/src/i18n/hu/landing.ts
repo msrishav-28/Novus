@@ -47,9 +47,6 @@ function utcDay(ms: number) {
   return { year: get('year'), month: get('month'), day: get('day') }
 }
 
-const SUB_HEAD = 'Válassz egy helyet bárhol a Földön. Nézd meg az összes műholdat, amely az elmúlt '
-const SUB_TAIL = ' elhaladt fölötte, és a róla készült valódi felvételeket.'
-
 /** What to try instead when nothing matched. */
 const TRY = 'Próbálkozz várossal, nevezetességgel vagy koordinátákkal.'
 
@@ -66,12 +63,8 @@ const landing: typeof en = {
     const end = a.year !== b.year ? `${b.year}. ${b.month} ${b.day}.` : a.month !== b.month ? `${b.month} ${b.day}.` : `${b.day}.`
     return `${start} → ${end} UTC`
   },
-  hero: [['Valami'], ['figyelt ', accent('téged')], ['a héten.']] as Rich[],
-  sub: (days: number): Rich =>
-    f.plural<Rich>(days, {
-      one: [SUB_HEAD, '24', `\u00a0órában${SUB_TAIL}`],
-      other: [SUB_HEAD, count(days), `\u00a0napban${SUB_TAIL}`],
-    }),
+  hero: [['A Föld,'], ['élőben ', accent('megfigyelve')], ['a világűrből.']] as Rich[],
+  sub: (_days: number): Rich => ['A Novus orbitális megfigyelései, nyilvános műholdképek és élő, több veszélyforrásra kiterjedő környezeti információk.'],
   builtBy: (handle: string) => `Készítette: ${handle}`,
   support: 'Segíts, hogy a Novus ingyenes maradjon :)',
   supportShort: 'Segíts, hogy ingyenes maradjon :)',

@@ -71,14 +71,14 @@ const share: typeof en = {
       `${sat} ha sorvolato ${place} a ${km(altitudeKm)} di quota ${when(w)}.`,
   },
   // *anche te*: the stressed pronoun is why the hero ends on *te* (§3.1).
-  hookWatched: 'Qualcosa, questa settimana, ha osservato anche te.',
+  hookWatched: 'Segui l’osservabilità orbitale della tua posizione.',
   // Never *Cosa ti è passato sopra* ("what ran you over", §3.5).
-  hookPassed: 'Cosa ti ha sorvolato questa settimana?',
+  hookPassed: 'Cosa orbita sopra di te?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-settimana-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-settimana-${day}.png`,
 }
 
 export default share

@@ -25,14 +25,6 @@ import { accent, type Rich } from '@shared/i18n/parts'
 
 const f = fmt('it')
 
-/** "negli ultimi 7 giorni", "nell’ultimo giorno": the window inside a sentence */
-const lastWindow = (days: number) =>
-  f.plural(days, {
-    one: 'nell’ultimo giorno',
-    many: `negli ultimi ${f.int(days)} di giorni`,
-    other: `negli ultimi ${f.int(days)} giorni`,
-  })
-
 const UTC_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }
 
 /** An instant's day, short month ("nov", "gen") and year at UTC, from Intl's parts. */
@@ -58,10 +50,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Qualcosa'], ['questa settimana'], ['ha osservato ', accent('te'), '.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Scegli un luogo qualsiasi sulla Terra. Vedi tutti i satelliti che l’hanno sorvolato ${lastWindow(days)}, e le immagini vere che hanno ripreso.`,
-  ],
+  hero: [['La Terra,'], ['osservata ', accent('in diretta')], ['dall’orbita.']] as Rich[],
+  sub: (_days: number): Rich => ['Osservabilità orbitale Novus, immagini satellitari pubbliche e intelligence ambientale multirischio in diretta.'],
   builtBy: (handle: string) => `Realizzato da ${handle}`,
   support: 'Aiuta Novus a restare gratuito :)',
   supportShort: 'Aiutalo a restare gratuito :)',

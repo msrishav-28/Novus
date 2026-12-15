@@ -209,24 +209,24 @@ const card: CardMessages = {
     return `${d.month}月${d.day}日`
   },
   aSatellite: A_SATELLITE,
-  invite: '看看是什么注视过你',
+  invite: '追踪地球上的任何地点',
 
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
   /** Three display lines, no comma: on a Chinese poster the line break is the pause (§3.1) */
-  hero: [['这一周'], ['有东西'], ['注视过', accent('你'), '。']] as Rich[],
+  hero: [['地球，'], ['正在', accent('实时观测')], ['。']] as Rich[],
   enterAnyPlace: '输入地球上的任何地方',
   defaultPlace: '朱美拉棕榈岛',
-  defaultAlt: '一张朱美拉棕榈岛（迪拜）的 Sentinel-2 卫星真实照片，旁边写着：这一周，有东西注视过你。输入地球上的任何地方。',
+  defaultAlt: '从轨道实时观测地球。',
 
   // ── The share page (its title and description are the whole preview in WeChat and Weibo: they stand alone) ──────
 
   page: {
-    title: '这一周，有东西注视过你。',
-    description: `输入地球上的任何地方。你会看到过去 7${NB}天里飞过那里的每一颗卫星，以及它们拍下的真实图像。`,
-    placeTitle: (place: string) => withName('这一周，是什么注视过', place, '？'),
+    title: '从轨道实时观测地球。',
+    description: 'Novus 轨道观测、公开卫星影像，以及多种环境风险的实时情报。',
+    placeTitle: (place: string) => `轨道简报 · ${place}`,
     placeDescription: (place: string) =>
-      `${withName(`过去 7${NB}天里飞过`, place, '的每一颗卫星')}，以及它们拍下的真实图像。这一周，是什么注视过你？`,
+      `${place} 的公开卫星影像与轨道观测，以及多种环境风险的实时情报。`,
     opening: ['正在打开 ', accent('Novus')] as Rich,
   },
   /**
@@ -253,7 +253,7 @@ const card: CardMessages = {
     lastClear: (sat: SatName) => withName('最近一次无云画面来自', named(sat), '。'),
     first: (sat: SatName) => withName('第一张图像来自', named(sat), '。'),
   },
-  question: '这一周，是什么注视过你？',
+  question: '头顶有什么正在绕行？',
   cardAlt: {
     withPhoto: (sat: SatName) => withName('分享卡片，附有这一周最清晰的画面，来自', named(sat), '。'),
     plain: '分享卡片。',

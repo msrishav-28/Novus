@@ -51,7 +51,7 @@ function cache(opts: { readyAt?: number; exp?: number; withCache?: boolean } = {
   return { deps, map, reads, kept, doc }
 }
 
-const get = (path: string, deps: GeoServe | null) => handleGeo(new Request(`https://www.watched.earth${path}`), deps)
+const get = (path: string, deps: GeoServe | null) => handleGeo(new Request(`https://www.novus.earth${path}`), deps)
 const pixels = async (res: Response) => decodeJpeg(new Uint8Array(await res.arrayBuffer()), { useTArray: true })
 
 describe('GET /api/geo', () => {
@@ -93,7 +93,7 @@ describe('GET /api/geo', () => {
     expect(reads).toBeGreaterThan(0)
     expect((await get(path('2.60000'), c.deps)).status).toBe(200)
     expect(c.reads.length).toBe(reads)
-    expect([...c.kept.keys()].every((k) => k.startsWith('https://www.watched.earth/api/geo/kept/'))).toBe(true)
+    expect([...c.kept.keys()].every((k) => k.startsWith('https://www.novus.earth/api/geo/kept/'))).toBe(true)
   })
 
   it("sends a frame the cache does not hold to EUMETSAT's own render of the same square, by the visitor's browser", async () => {
@@ -138,12 +138,12 @@ describe('GET /api/geo', () => {
     expect((await get(q({ time: '2026-11-17T15:40:30Z' }), c)).status).toBe(400)
     expect((await get(q({ time: '2026-11-17T15:43:00Z' }), c)).status).toBe(404) // not on the 10-minute cadence
     expect((await get(q({ time: '2026-11-18T15:40:00Z' }), c)).status).toBe(404) // not yet taken
-    expect((await handleGeo(new Request(`https://www.watched.earth${q({})}`, { method: 'POST' }), c)).status).toBe(405)
+    expect((await handleGeo(new Request(`https://www.novus.earth${q({})}`, { method: 'POST' }), c)).status).toBe(405)
   })
 })
 
 describe('GET /api/geo-frames', () => {
-  const frames = (deps: GeoServe | null) => handleGeoFrames(new Request('https://www.watched.earth/api/geo-frames'), deps)
+  const frames = (deps: GeoServe | null) => handleGeoFrames(new Request('https://www.novus.earth/api/geo-frames'), deps)
 
   it("lists each layer's frames that can be cut, newest first, for a minute", async () => {
     const res = await frames(cache().deps)

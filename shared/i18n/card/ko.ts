@@ -58,7 +58,7 @@ const named = (sat: SatName) => sat ?? '이름 미상'
 /** "Sentinel-2C 위성이": the satellite as a sentence's subject, with the buffer that fixes its particle */
 const satIs = (sat: SatName) => `${named(sat)} 위성이`
 
-/** Eight compass points for prose, 0 north, 1 northeast, … 7 northwest: always with 쪽, so the particle is fixed */
+/** Eight compass points for prose, 0 north … 7 northwest: always with 쪽, so the particle is fixed */
 const COMPASS = ['북쪽', '북동쪽', '동쪽', '남동쪽', '남쪽', '남서쪽', '서쪽', '북서쪽']
 /** "2026년 11월 1일(일) 11:21 EST에 ", or nothing when the moment is unknown */
 const at = (w?: CardWhen) => (w ? `${dayYearProse(w.ms, w.timeZone)} ${w.clock} ${w.zone}에 ` : '')
@@ -101,7 +101,7 @@ const card: CardMessages = {
       sub: (_pct: number) => '구름에 가렸다. 구름만 보였다.',
       chip: (pct: number) => `구름에 가림 · ${f.int(pct)}%`,
       post: (_pct: number) => '구름만 보였다.',
-      desc: (pct: number) => `구름만 보였다(${f.int(pct)}%).`,
+      desc: (pct: number) => `구름만 보았다(${f.int(pct)}%).`,
     },
     mostly: {
       sub: (pct: number) => `대부분 구름: 장면의 ${f.int(pct)}%.`,
@@ -167,30 +167,29 @@ const card: CardMessages = {
   },
   aSatellite: '이름 미상 위성',
   /** First person: the share sheet's post preview already carries 당신도 */
-  invite: '지구상 모든 장소를 추적하라',
+  invite: '지구 어디든 추적하기',
 
-  // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
+  // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   /**
-   * The poster without its time (§3.1): 지난 일주일, would overflow the 466 px column at 88 px, and the card's stamp
-   * already says 최근 7일. 당신 and 을 touch (no space at the boundary).
+   * "Something / orbits above your head / this week." kept to three compact lines so the card fits the 466 px column.
+   * 당신 and 을 touch (no space at the boundary).
    */
-  hero: [['무언가'], ['당신의 머리 위를 ', accent('공전하는')], ['다.']] as Rich[],
+  hero: [['지구를,'], ['궤도에서 ', accent('실시간으로 관측')], ['하다.']] as Rich[],
   enterAnyPlace: '지구 어디든 입력',
   defaultPlace: '팜 주메이라',
   /** It quotes the card's hero: keep the two in step */
-  defaultAlt: 'Sentinel-2 위성이 실제로 찍은 두바이 팜 주메이라 사진. 옆에 ‘무언가 당신의 머리 위를 공전했다. 지구 어디든 입력’이라는 문구가 있다.',
+  defaultAlt: '지구를 궤도에서 실시간으로 관측하다.',
 
-  // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
+  // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '지난 일주일, 무언가 당신의 머리 위를 공전했다.',
+    title: '지구를 궤도에서 실시간으로 관측하다.',
     /** The landing's sub line (§3.2): a conditional, never a command */
-    description: '지구 어디든 입력하면, 최근 7일 동안 그 상공을 지나간 모든 위성과 실제로 찍힌 이미지가 보인다.',
-    /** The news-headline question in -나, natural without a question mark (the English wants none) */
-    placeTitle: (place: string) => `지난 일주일, 무엇이 ${place} 머리 위를 공전했나`,
+    description: 'Novus의 궤도 관측, 공개 위성 이미지, 다중 재해 실시간 환경 정보.',
+    placeTitle: (place: string) => `궤도 브리프 · ${place}`,
     placeDescription: (place: string) =>
-      `최근 7일 동안 ${place} 일대 상공을 지나간 모든 위성과 실제로 찍힌 이미지. 지난 일주일, 무엇이 당신의 머리 위를 공전했을까?`,
+      `${place}의 공개 위성 이미지와 궤도 관측, 다중 재해 실시간 환경 정보.`,
     opening: [accent('Novus'), ' 여는 중'] as Rich,
   },
   /**
@@ -208,13 +207,13 @@ const card: CardMessages = {
   straightDown: '바로 아래를 보고 있었다.',
   offNadir: (deg: number) => `바로 아래에서 ${f.dec(deg, 1)}° 비스듬히 보고 있었다.`,
   cloudCover: (pct: number) => `구름양: ${f.int(pct)}%.`,
-  inSwath: (place: string) => `${place} 일대는 관측 폭 안에 있었다.`,
+  inSwath: (place: string) => `$${place} 일대는 관측 폭 안에 있었다.`,
   bestFrom: {
     closest: (sat: SatName) => `가장 자세한 모습은 ${satIs(sat)} 찍었다.`,
     lastClear: (sat: SatName) => `마지막 맑은 모습은 ${satIs(sat)} 찍었다.`,
     first: (sat: SatName) => `첫 이미지는 ${satIs(sat)} 찍었다.`,
   },
-  question: '지난 일주일, 무엇이 당신의 머리 위를 공전했을까?',
+  question: '머리 위를 도는 것은 무엇일까?',
   cardAlt: {
     /** 이미지, not 사진: the week's lead may be a radar image or a composite */
     withPhoto: (sat: SatName) => `공유 카드. 지난 일주일의 가장 자세한 이미지는 ${satIs(sat)} 찍었다.`,

@@ -548,7 +548,7 @@ Where a wrong guess is likely, these are the Dutch strings. Every other key foll
 | `locateErrors.insecure` | `Locatie werkt alleen via een beveiligde verbinding (https). Zoek in plaats daarvan een plek.` |
 | `orTry` / `pinHint` / `dropPin` | `Of probeer` / `Of klik op de wereldbol voor een speld` / `Speld neerzetten` |
 | `examplesLabel` / `surprise` / `surpriseName` | `Voorbeeldplekken` / `Verras me` / `Verras me: een bekende plek, willekeurig gekozen` |
-| `builtBy` | `Gemaakt door @armaangupt0` (`Gebouwd door` is a calque) |
+| `builtBy` | `Gemaakt door @msrishav-28` (`Gebouwd door` is a calque) |
 | `sourceLink` / `sourceLinkLabel` | `Open source` / `Open source: de code op GitHub` |
 
 **Results, pass list and pass view**
@@ -717,10 +717,10 @@ Where a wrong guess is likely, these are the Dutch strings. Every other key foll
 | `privacy.kept` | `Wat we bewaren` / `We tellen zoekopdrachten per plaats en per gebied van ongeveer 10 km, nooit je precieze plek, en houden bij wat er geopend en gedeeld wordt. Geen IP-adressen, geen eigen cookies, niets dat het ene bezoek aan het volgende koppelt.` |
 | `privacy.others` | `Wie het nog meer ziet` / `De meeste plaatsnamen komen uit een lijst die in de site zit. Andere zoekopdrachten gaan naar Open-Meteo, Photon of Nominatim. Beelden laden rechtstreeks uit de archieven. Onze host telt paginabezoeken en snelheid, zonder cookies, en kan één beveiligingscookie plaatsen om mensen van bots te onderscheiden. Wij lezen die nooit.` |
 | `privacy.links` | `Deellinks` / `Alleen gemaakt als je iets deelt. Wie de link heeft, ziet de plaatsnaam, een plek afgerond op ongeveer 1 km en de overvlucht die je koos.` |
-| `credits` | `Gemaakt door` / `Armaan, @armaangupt0 op X` · `Beelden van NASA GIBS, onderdeel van EOSDIS. GOES via NOAA en CIRA, Himawari via JMA.` · `Archieven` · `Banen` / `Baanelementen van CelesTrak. SGP4 via satellite.js.` · `Plaatsnamen` / `Photon van komoot. Kaartgegevens © OpenStreetMap-bijdragers (ODbL).` · `Aardtexturen` · `Letters` |
+| `credits` | `Gemaakt door` / `Rishav, @msrishav-28 op X` · `Beelden van NASA GIBS, onderdeel van EOSDIS. GOES via NOAA en CIRA, Himawari via JMA.` · `Archieven` · `Banen` / `Baanelementen van CelesTrak. SGP4 via satellite.js.` · `Plaatsnamen` / `Photon van komoot. Kaartgegevens © OpenStreetMap-bijdragers (ODbL).` · `Aardtexturen` · `Letters` |
 | `keys` | `Een plek zoeken` · `Door de suggesties gaan` · `Kiezen` · `Door de overvluchten gaan` · `Vorig / volgend beeld` · `Beeld vergroten` · `Zoomen (vergroot)` · `De herhaling afspelen of pauzeren` · `Terug, of sluiten` · `Deze pagina` |
 | `keyNames` | `Enter` / `Spatie` / `Esc` |
-| `builtBy` / `footerNote` | `Gemaakt door @armaangupt0` / `Gemaakt met openbare data. Geen van deze beelden is door ons gemaakt.` |
+| `builtBy` / `footerNote` | `Gemaakt door @msrishav-28` / `Gemaakt met openbare data. Geen van deze beelden is door ons gemaakt.` |
 
 ---
 

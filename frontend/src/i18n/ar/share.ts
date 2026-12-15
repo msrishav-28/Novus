@@ -100,13 +100,13 @@ const share: typeof en = {
       `${passed(sat)} على ارتفاع ${km(altitudeKm)} فوق ${place} ${when(w)}.`,
   },
   // «أيضًا» echoes the hero, «ثمّة شيء رصدك أنت»; the second hook is a question, never an imperative.
-  hookWatched: 'ثمّة شيء رصدك أنت أيضًا هذا الأسبوع.',
-  hookPassed: 'ما الذي مرّ فوقك هذا الأسبوع؟',
+  hookWatched: 'تتبّع الرصد المداري لموقعك.',
+  hookPassed: 'ما الذي يدور في السماء؟',
   credit: (handle: string) => `عبر ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 
 export default share

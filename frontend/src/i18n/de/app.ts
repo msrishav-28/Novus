@@ -14,7 +14,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Novus · Etwas hat dich diese Woche beobachtet',
+  documentTitle: 'Novus · Erde, live aus dem Orbit beobachtet',
 
   notice: {
     label: 'Störung',

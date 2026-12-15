@@ -59,7 +59,7 @@ describe('parsePanQuery', () => {
 })
 
 describe('handlePan', () => {
-  const url = (s = panQuery(BOX, 32640, T)) => new Request(`https://www.watched.earth/api/pan?${s}`)
+  const url = (s = panQuery(BOX, 32640, T)) => new Request(`https://www.novus.earth/api/pan?${s}`)
   const png = new Uint8Array(40_000).map((_, i) => i % 251)
   let fetchMock: ReturnType<typeof vi.fn>
   beforeEach(() => {
@@ -146,8 +146,8 @@ describe('handlePan', () => {
     const cache = { match: async (k: Request) => kept.get(k.url)?.clone(), put: async (k: Request, r: Response) => void kept.set(k.url, r) }
     answering(403)
     expect((await handlePan(url(), { cache })).status).toBe(502)
-    expect([...kept.keys()]).toEqual(['https://www.watched.earth/api/pan/kept/refused'])
-    expect(kept.get('https://www.watched.earth/api/pan/kept/refused')!.headers.get('cache-control')).toBe('public, max-age=900')
+    expect([...kept.keys()]).toEqual(['https://www.novus.earth/api/pan/kept/refused'])
+    expect(kept.get('https://www.novus.earth/api/pan/kept/refused')!.headers.get('cache-control')).toBe('public, max-age=900')
     // Another instance: no memory of its own, CDSE answering again, and still nothing is asked.
     resetPanForTests()
     fetchMock.mockClear()

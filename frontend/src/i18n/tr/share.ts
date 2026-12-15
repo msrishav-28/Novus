@@ -15,7 +15,7 @@
  *  - Buttons are bare stems or nouns, measured for the phone row (three in 360 px): `Kopyala` sits under the field
  *    labelled ADRES, so it needs no object; `X’te paylaş`, `PNG kaydet` (§3.10, §7). Status lines are passive
  *    (`Bağlantı oluşturuluyor…`, `Kopyalandı`).
- *  - Numbers go through fmt('tr') (`35.786 km`). File names stay lowercase ASCII (`watched-…-hafta-…`).
+ *  - Numbers go through fmt('tr') (`35.786 km`). File names stay lowercase ASCII (`novus-…-hafta-…`).
  */
 import type en from '../en/share'
 import type { PostWhen } from '../en/share'
@@ -83,13 +83,13 @@ const share: typeof en = {
       `${dateline(w)} ${sat}, ${km(altitudeKm)} irtifadan ${place} üzerinden geçti.`,
   },
   // The hero's order, with `de` (too) after the fixed `seni` (§3.5).
-  hookWatched: 'Bu hafta bir şey seni de izledi.',
+  hookWatched: 'Konumunun yörünge gözlemlerini takip et.',
   // `tependen`: "over you"; `üzerinden` would read "over it".
-  hookPassed: 'Bu hafta tependen ne geçti?',
+  hookPassed: 'Yörüngede neler var?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-hafta-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-hafta-${day}.png`,
 }
 export default share

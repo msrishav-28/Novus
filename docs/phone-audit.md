@@ -55,7 +55,7 @@ Plus Playwright's iPhone SE (375×667), iPhone 14 (390×844), iPhone 14 Pro Max 
    - sheet handle: 28 px tall (it's the drag affordance, so give it a 44 px hit area while keeping the 2-line look);
    - lightbox Replay: 95×32;
    - "Use my location" chip at 375: 106×40;
-   - "Built by @armaangupt0": 15 px tall.
+   - "Built by @msrishav-28": 15 px tall.
 8. **Lightbox on a tall phone:** about 230 px of dead ink above the photo and 300 below. The caption wraps with orphan separators at line starts ("· 16:30 CET · 18 H AGO", "· 48.8535°N"). Anchor the photo higher (or top-align under the counter), break the caption at the separators, and say "swipe down to close" once.
 9. **The HUD's top row collides at 375:** "HOW THIS WORKS" runs into "SUN 16.9°S 030.7°E" / "SCENE 12:06:47". At ≤ 380 the right readout needs to drop its first word or move to one line under the clock.
 10. **The share card shows a verdict line** ("Clouded over. It saw only cloud.") and a "CLOUDED OVER · 100%" chip. The owner rule says "no verdict row". Confirm with the owner, then drop it. No coordinates appear on the card (verified).

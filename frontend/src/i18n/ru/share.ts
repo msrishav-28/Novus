@@ -12,7 +12,7 @@
  *    too (true: a station is an artificial satellite).
  *  - The day is Intl's genitive («1 ноября»), never a weekday after a preposition; the clock follows «в»; «по местному
  *    времени» stands for "local".
- *  - File names stay ASCII and English-worded («watched-…-week-…»): they travel through every app and file system.
+ *  - File names stay ASCII and English-worded («novus-…-week-…»): they travel through every app and file system.
  */
 import type en from '../en/share'
 import type { PostWhen } from '../en/share'
@@ -72,12 +72,12 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${title(place)} Над этим местом на высоте ${km(altitudeKm)} пролетел спутник ${sat}, ${when(w)}.`,
   },
-  hookWatched: 'На этой неделе что-то смотрело и на тебя.',
-  hookPassed: 'Что пролетало над тобой на этой неделе?',
+  hookWatched: 'Следи за орбитальной наблюдаемостью своего места.',
+  hookPassed: 'Что летит над головой?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-week-${day}.png`,
 }
 export default share

@@ -52,9 +52,6 @@ function arrowRange(parts: readonly Intl.DateTimeRangeFormatPart[]): string {
   return start && end ? `${head}${start} → ${end}${tail}` : parts.map((p) => p.value).join('')
 }
 
-const SUB_HEAD = 'Yeryüzünde herhangi bir yer seç. Son '
-const SUB_TAIL = ' üzerinden geçen bütün uyduları ve çektikleri gerçek görüntüleri gör.'
-
 /** What to try instead when nothing matched, after the query (or after a bare *Sonuç yok.* when it is empty). */
 const TRY = 'Bir şehir, simge yapı ya da koordinat dene.'
 
@@ -66,12 +63,8 @@ const landing: typeof en = {
   lastDays: (days: number) => f.plural(days, { one: 'Son 24 saat', other: `Son ${count(days)} gün` }),
   windowRange: (startMs: number, endMs: number) =>
     `${arrowRange(dateFormat('tr', 'UTC', UTC_RANGE).formatRangeToParts(startMs, endMs))} UTC`,
-  hero: [['Bu hafta'], ['bir şey'], [accent('seni'), ' izledi.']] as Rich[],
-  sub: (days: number): Rich =>
-    f.plural<Rich>(days, {
-      one: [SUB_HEAD, '24', ` saatte${SUB_TAIL}`],
-      other: [SUB_HEAD, count(days), ` günde${SUB_TAIL}`],
-    }),
+  hero: [['Dünya,'], ['canlı olarak ', accent('gözlemleniyor')], ['yörüngeden.']] as Rich[],
+  sub: (_days: number): Rich => ['Novus yörünge gözlemlenebilirliği, halka açık uydu görüntüleri ve çoklu tehlikelere ilişkin canlı çevresel istihbarat.'],
   builtBy: (handle: string) => `Yapan: ${handle}`,
   support: 'Novus’ın ücretsiz kalmasına destek ol :)',
   supportShort: 'Ücretsiz kalmasına destek ol :)',

@@ -18,10 +18,6 @@ import { accent, type Rich } from '@shared/i18n/parts'
 
 const f = fmt('es')
 
-/** "los últimos 7 días", "el último día": the window inside a sentence; the article and adjective agree with the count */
-const lastWindow = (n: number) =>
-  f.plural(n, { one: 'el último día', many: `los últimos ${f.int(n)}\u00a0días`, other: `los últimos ${f.int(n)}\u00a0días` })
-
 const UTC_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }
 
 /** An instant's day, short month ("nov", "sept") and year at UTC, from Intl's parts. */
@@ -43,10 +39,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Algo'], ['te\u00a0observó ', accent('a\u00a0ti')], ['esta semana.']] as Rich[],
-  sub: (days: number): Rich => [
-    `Busca cualquier lugar de la Tierra. Mira todos los satélites que lo sobrevolaron en ${lastWindow(days)} y las imágenes reales que tomaron.`,
-  ],
+  hero: [['La Tierra,'], ['observada ', accent('en directo')], ['desde la órbita.']] as Rich[],
+  sub: (_days: number): Rich => ['Observación orbital de Novus, imágenes satelitales públicas e inteligencia ambiental multirriesgo en directo.'],
   builtBy: (handle: string) => `Creado por ${handle}`,
   support: 'Ayuda a que Novus siga siendo gratis :)',
   supportShort: 'Ayuda a que siga gratis :)',

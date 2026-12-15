@@ -20,14 +20,14 @@ const INPUT: CardInput = {
   timeZone: 'America/Toronto',
   pass: { altitudeKm: 795, offNadirDeg: 5.3 },
   capture: { collection: 'sentinel-2-l2a', itemId: 'S2C_MSIL2A_20261101T161421_R140_T17TNJ_20261102T164803', gsdM: 10, datetime: T },
-  host: 'www.watched.earth',
+  host: 'www.novus.earth',
 }
 const IMAGE = { dataUri: 'data:image/jpeg;base64,AAAA' }
 const CREDIT = 'CONTAINS MODIFIED COPERNICUS SENTINEL DATA 2026'
 
 const cards = (locale: Locale) => [
   shareCard({ spec: buildCardSpec(INPUT, locale), image: IMAGE }),
-  defaultCard({ host: 'www.watched.earth', plateDataUri: IMAGE.dataUri, locale }),
+  defaultCard({ host: 'www.novus.earth', plateDataUri: IMAGE.dataUri, locale }),
 ]
 
 describe('the Open Graph card’s licence credit', () => {

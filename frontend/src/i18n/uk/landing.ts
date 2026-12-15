@@ -19,8 +19,6 @@ const f = fmt('uk')
 const count = (n: number) => (Number.isInteger(n) ? f.int(n) : f.dec(n, 1))
 /** «1 день · 2 дні · 5 днів · 1,5 дня», the number tied to its noun */
 const days = (n: number) => `${count(n)}\u00a0${f.plural(n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' })}`
-/** «останній 21 день», «останні 7 днів»: the adjective agrees with the count */
-const lastWord = (n: number) => f.plural(n, { one: 'останній', few: 'останні', many: 'останні', other: 'останні' })
 
 const UTC_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }
 
@@ -41,10 +39,8 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Цього тижня'], ['щось дивилося'], ['на ', accent('тебе'), '.']] as Rich[],
-  sub: (n: number): Rich => [
-    `Введи будь-яке місце на Землі. Побачиш усі супутники, що пролітали над ним за ${lastWord(n)} ${days(n)}, і\u00a0справжні знімки, які вони зробили.`,
-  ],
+  hero: [['Земля,'], ['наживо ', accent('спостерігається')], ['з орбіти.']] as Rich[],
+  sub: (_days: number): Rich => ['Орбітальна спостережуваність Novus, відкриті супутникові знімки та оперативна інформація про численні екологічні загрози.'],
   builtBy: (handle: string) => `Автор\u00a0— ${handle}`,
   support: 'Допоможіть Novus лишатися безплатним :)',
   supportShort: 'Допоможіть зберегти його безплатним :)',

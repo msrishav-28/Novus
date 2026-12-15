@@ -393,7 +393,7 @@ weekday with a short month: *Minggu, 1 Nov*.
 | overhead | *[SAT] melintas [ALT] di atas [PLACE] pada [DAY] pukul [CLOCK] waktu setempat.* |
 | week | *31 satelit mengawasi Waterloo minggu ini. 12 citra dipublikasikan.* |
 | hooks | *Sesuatu mengawasi kamu juga minggu ini.* · *Apa yang melintas di atasmu minggu ini?* |
-| credit | *via @armaangupt0* |
+| credit | *via @msrishav-28* |
 | file names | `novus-sentinel-2c-waterloo-2026-11-01.png` · `novus-waterloo-pekan-2026-11-01.png` · video fallback word `tempat` |
 
 **Share sheet:** *Bagikan lintasan ini* · *Bagikan citra ini* · *Bagikan ringkasan pekan ini* (never *Bagikan minggu
@@ -461,7 +461,7 @@ The ladder reads image > covered > maybe > passed, in titles and lanes alike.
 | Your position isn’t available right now. Search for a place instead. | *Posisimu tidak tersedia saat ini. Cari tempat saja.* |
 | Or try / Or click the globe to drop a pin / Drop a pin | *Atau coba* / *Atau klik bola dunia untuk menaruh pin* / *Taruh pin* |
 | Surprise me / Surprise me: a famous place picked at random | *Pilih acak* / *Pilih acak: satu tempat terkenal, dipilihkan untukmu* (never *acak* twice) |
-| Built by @armaangupt0 | *Dibuat oleh @armaangupt0* |
+| Built by @msrishav-28 | *Dibuat oleh @msrishav-28* |
 | Open source / Open source: the code on GitHub | *Sumber terbuka* / *Sumber terbuka: kodenya di GitHub* |
 
 **Results, notes and faults**
@@ -585,13 +585,13 @@ The ladder reads image > covered > maybe > passed, in titles and lanes alike.
     Kami tidak pernah membacanya.*
   - *Tautan berbagi* → *Hanya dibuat saat kamu membagikan sesuatu. Siapa pun yang punya tautannya bisa melihat nama
     tempat, titik yang dibulatkan ke sekitar 1 km, dan lintasan yang kamu pilih.*
-- **Credits:** *Dibuat oleh* · *Armaan, @armaangupt0 di X*; labels *Arsip*, *Orbit*, *Nama tempat*, *Tekstur Bumi*,
+- **Credits:** *Dibuat oleh* · *Rishav, @msrishav-28 di X*; labels *Arsip*, *Orbit*, *Nama tempat*, *Tekstur Bumi*,
   *Jenis huruf*; *Citra dari GIBS milik NASA, bagian dari EOSDIS. GOES melalui NOAA dan CIRA, Himawari melalui JMA.*
   Product, agency, licence and people's names stay as they are.
 - **Keyboard:** *Cari tempat* · *Pindah di antara saran* · *Pilih* · *Telusuri lintasan* · *Citra sebelumnya /
   berikutnya* · *Perbesar citra* · *Perbesar/perkecil di penampil* · *Putar atau jeda tayangan ulang* ·
   *Kembali, atau tutup* · *Halaman ini*. Key caps: *Enter*, *Spasi*, *Esc*.
-- **Foot:** *Dibuat oleh @armaangupt0* · *Dibuat dari data publik. Tidak satu pun citra ini kami rekam sendiri.*
+- **Foot:** *Dibuat oleh @msrishav-28* · *Dibuat dari data publik. Tidak satu pun citra ini kami rekam sendiri.*
 
 ---
 

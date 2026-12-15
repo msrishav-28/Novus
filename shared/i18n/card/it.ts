@@ -134,7 +134,7 @@ const card: CardMessages = {
     spot: { sub: 'Nuvole proprio sul punto.', chip: 'Nuvole sul punto', post: 'Le nuvole coprivano il punto.', desc: 'Le nuvole coprivano il punto.' },
   },
 
-  // ── The top row ───────────────────────────────────────────────────────────────────────────────────────────────────
+  // ── The top row ──────────────────────────────────────────────────────────────────────────────────────────────────
 
   stamp: (ms: number, timeZone: string, clock: string, zone: string) => `${dayYear(ms, timeZone)} · ${clock} ${zone}`,
   // 30 characters, about 285 of the ~340 px beside the wordmark; no → on the card (§3.5)
@@ -188,28 +188,24 @@ const card: CardMessages = {
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
   // *ti* can only be the object here; *Guarda cosa…* would read "look what you did" (§3.1)
-  invite: 'Segui ogni luogo sulla Terra',
+  invite: 'Segui qualsiasi luogo sulla Terra',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Five lines at 88 px: *questa settimana* alone is wider than the 466 px column; the widest line is *ha osservato*
-  // (about 365 px), and *te.* alone, in the serif, ends the card (§3.1).
-  hero: [['Qualcosa'], ['è in orbita sopra ', accent('di te')], ['questa settimana.']] as Rich[],
+  // "Something / is in orbit above you / this week." kept to three compact lines so the card fits the 466 px column.
+  hero: [['La Terra,'], ['osservata ', accent('in diretta')], ['dall’orbita.']] as Rich[],
   enterAnyPlace: 'Scegli un luogo sulla Terra',
   defaultPlace: 'Palm Jumeirah',
-  defaultAlt:
-    'Una vera foto di Palm Jumeirah, a Dubai, ripresa da Sentinel-2, accanto alla frase: Qualcosa è in orbita sopra di te questa settimana. Scegli un luogo sulla Terra.',
+  defaultAlt: 'La Terra, osservata in diretta dall’orbita.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Qualcosa è in orbita sopra di te questa settimana.',
-    description:
-      'Scegli un luogo qualsiasi sulla Terra. Vedi tutti i satelliti che l’hanno sorvolato negli ultimi 7 giorni, e le immagini vere che hanno ripreso.',
-    // The plural verb fixes the place as the object: *Cosa ha osservato Waterloo* reads "what did Waterloo observe" (§5.1)
-    placeTitle: (place: string) => `Cosa è in orbita sopra ${place} questa settimana`,
+    title: 'La Terra, osservata in diretta dall’orbita.',
+    description: 'Osservabilità orbitale Novus, immagini satellitari pubbliche e intelligence ambientale multirischio in diretta.',
+    placeTitle: (place: string) => `Brief orbitale · ${place}`,
     placeDescription: (place: string) =>
-      `Tutti i satelliti che hanno sorvolato ${place} negli ultimi 7 giorni, e le immagini vere che hanno ripreso. Cosa è in orbita sopra di te questa settimana?`,
+      `Immagini satellitari pubbliche e osservazioni orbitali di ${place}, con intelligence ambientale multirischio in diretta.`,
     opening: ['Apertura di ', accent('Novus')] as Rich,
   },
   // *ha sorvolato* for all three kinds: Italian has no gender-free "crossed above [PLACE]" without a preposition before
@@ -222,13 +218,13 @@ const card: CardMessages = {
   offNadir: (deg: number) => `Guardava a ${f.dec(deg, 1)}° dalla verticale.`,
   cloudCover: (pct: number) => `Copertura nuvolosa: ${f.int(pct)}%.`,
   // Never the place as a sentence-initial subject (*Waterloo era nella sua fascia*, §5.1 rule 4)
-  inSwath: (place: string) => `La sua fascia comprendeva ${place}.`,
+  inSwath: (place: string) => `La sua fascia comprendeva $${place}.`,
   bestFrom: {
     closest: (sat: SatName) => `La ripresa più vicina è di ${ofNamed(sat)}.`,
     lastClear: (sat: SatName) => `L’ultima ripresa limpida è di ${ofNamed(sat)}.`,
     first: (sat: SatName) => `La prima immagine è di ${ofNamed(sat)}.`,
   },
-  question: 'Cosa è in orbita sopra di te questa settimana?',
+  question: 'Cosa orbita sopra di te?',
   cardAlt: {
     withPhoto: (sat: SatName) => `L’anteprima, con la foto più vicina della settimana, di ${ofNamed(sat)}.`,
     plain: 'L’anteprima.',

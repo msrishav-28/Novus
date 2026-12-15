@@ -18,7 +18,7 @@ Built by [@msrishav-28](https://github.com/msrishav-28). Source: <https://github
 flowchart LR
   subgraph Browser["Browser (React 19 + Three.js + WebGL)"]
     Client["Search, globe, imagery, monitoring, share UI"]
-    Bmc["Static Buy Me a Coffee assets<br/>frontend/public/brand/bmc/"]
+    Bmc["Static Buy Me a Coffee logo asset<br/>frontend/public/brand/bmc/bmc-logo.svg"]
     Client --> Bmc
   end
   subgraph Runtime["Vercel Functions or Cloudflare Worker"]
@@ -60,7 +60,7 @@ Novus runs natively on **Vercel Hobby (`$0/mo`, Node 24 Fluid Compute with stati
 ```text
 api/          Vercel Node.js 24 wrappers for /api/analyze, /api/health, /api/gee-tiles, /api/planetary, /api/firms, /api/insights, /api/pan, /api/geo, /api/geo-frames, /api/s, /api/og, and /api/e
 frontend/     React 19 + Three.js Earth UI, WebGL globe shaders, planetary hazard markers, WCAG 2.2 AA AOI search, Watchlist alerts
-frontend/public/brand/bmc/ Buy Me a Coffee logo and button assets used by the app
+frontend/public/brand/bmc/ Buy Me a Coffee logo asset (`bmc-logo.svg`) used by the app
 backend/      Shared API handlers and Cloudflare Worker router for the same endpoint set
 shared/       Pure TypeScript domain core: hazard models, planetary feeds & noticing engine, GloFAS river discharge, Rothfusz Heat Index, IPCC Tier-1 impacts, [E1..E7] verifier, i18n
 database/     PostgreSQL / Supabase SQL migrations (0001_init..0036_novus_monitor) + SQL verification tests

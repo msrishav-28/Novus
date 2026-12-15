@@ -81,13 +81,13 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${subjectDe(sat)} überflog ${obj(place)} ${when(w)} in ${km(altitudeKm)} Höhe.`,
   },
-  hookWatched: 'Etwas hat auch dich diese Woche beobachtet.',
-  hookPassed: 'Was ist diese Woche über dich hinweggezogen?',
+  hookWatched: 'Verfolge die orbitale Beobachtung deines Ortes.',
+  hookPassed: 'Was kreist über dir?',
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names (lowercase ASCII words and hyphens) ────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-woche-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-woche-${day}.png`,
 }
 
 export default share

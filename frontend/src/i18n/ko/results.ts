@@ -150,7 +150,7 @@ const results: typeof en = {
   checkingArchives: '아카이브 확인 중',
   invite: {
     /** One of the sanctioned 당신 lines: the hero's echo, 당신도 */
-    text: '지난 일주일, 무언가 당신도 지켜봤다.',
+    text: '지구 어디든 추적하기',
     /** "your place" is 내 장소 (the first-person control), never 당신의 */
     checkPlace: '내 장소 찾기',
     dismiss: '닫기',

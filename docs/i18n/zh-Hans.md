@@ -436,7 +436,7 @@ When a part of `crossed` is missing (no time, no heading), drop its clause and k
 | overhead | 当地时间11月1日（周日）21:14，ISS (ZARYA) 从 Waterloo 上空 420 km 处经过。 |
 | hookWatched | 这一周，也有东西注视过你。 |
 | hookPassed | 这一周，有什么从你头顶经过？ |
-| credit | `via @armaangupt0` (unchanged: the handle line is the same in every language) |
+| credit | `via @msrishav-28` (unchanged: the handle line is the same in every language) |
 
 - 注视了 is right here and only here: the moment is named.
 - The pixel size in the post: whole metres, or whole km from 1,000 m (每像素 10 m, 每像素 2 km).
@@ -1122,7 +1122,7 @@ programme in a blurb (§8).
 | Location needs a secure (https) connection. Search for a place instead. | 定位需要安全的 https 连接。你可以直接搜索地点。 |
 | The place search isn't answering. Coordinates such as 43.47, −80.54 still work. | 地点搜索没有响应。坐标仍然可用，例如 43.47, −80.54。 |
 | Surprise me · Drop a pin · Cancel | 随机一处 · 放置标记 · 取消 |
-| Built by @armaangupt0 | 由 @armaangupt0 制作 |
+| Built by @msrishav-28 | 由 @msrishav-28 制作 |
 | Open source / Open source: the code on GitHub | 开源 / 开源：GitHub 上的源代码 |
 | How this works | 工作原理 |
 | Slow connection, still loading | 网络较慢，仍在加载 |
@@ -1339,7 +1339,7 @@ The critique's 50 items: 40 accepted, 9 partly accepted, 1 rejected.
 | 45 | Computing rows | Accepted, with 匹配 12 张图像与 31 次过境 (verb first, like the other rows) (Appendix A). |
 | 46 | App chrome | Accepted (Appendix A, §5.5). |
 | 47 | Gallery, lightbox, pin, time-lapse strings | Accepted, except `latest` / `closest`, which keep their trailing space as the mono-row label rule wants (§6.2, Appendix A). |
-| 48 | Share page and link previews | Accepted with 是什么 (这一周，是什么注视过 Waterloo？); `via @armaangupt0` kept unchanged (§3.6). |
+| 48 | Share page and link previews | Accepted with 是什么 (这一周，是什么注视过 Waterloo？); `via @msrishav-28` kept unchanged (§3.6). |
 | 49 | Unknown satellite | Accepted: 一颗卫星 (§3.6, §5.2). |
 | 50 | Test checklist additions | Accepted: English label for a Chinese city, 48-character cut place, zero-satellite summary card, the saved PNG (§9.2). |
 

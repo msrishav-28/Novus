@@ -96,14 +96,14 @@ const share: typeof en = {
       `${dateline(w)} ${place} fölött ${withAz(sat)} haladt el ${km(altitudeKm)} magasan.`,
   },
   // «téged is»: *is* follows the word it adds (§9.1), and the focus slot before the verb says "you too".
-  hookWatched: 'Valami téged is figyelt a héten.',
+  hookWatched: 'Kövesd a tartózkodási helyed orbitális megfigyelését.',
   // «a fejed fölött»: here the reader is the place (§4.1).
-  hookPassed: 'Mi haladt el a fejed fölött a héten?',
+  hookPassed: 'Mi kering odafent?',
   // «via» is what Hungarian X writes too.
   credit: (handle: string) => `via ${handle}`,
 
   // ── File names ────────────────────────────────────────────────────────────────────────────────────────────────────
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
-  weekPngName: (place: string, day: string) => `watched-${place}-het-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `novus-${sat}-${place}-${day}.png`,
+  weekPngName: (place: string, day: string) => `novus-${place}-het-${day}.png`,
 }
 export default share

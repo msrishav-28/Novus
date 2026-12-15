@@ -48,10 +48,8 @@ const landing: typeof en = {
     const parts = dateFormat('ar', 'UTC', UTC_RANGE).formatRangeToParts(startMs, endMs)
     return `${parts.map((p) => (isSeparator(p) ? ' ← ' : p.value)).join('')} UTC`
   },
-  hero: [['ثمّة شيء'], ['رصدك ', accent('أنت')], ['هذا الأسبوع.']] as Rich[],
-  sub: (days: number): Rich => [
-    `أي مكان على الأرض، نريك كل قمر صناعي مرّ فوقه خلال ${lastDays(days)}، والصور الحقيقية التي التقطها.`,
-  ],
+  hero: [['الأرض،'], ['مرصودة ', accent('مباشرة')], ['من المدار.']] as Rich[],
+  sub: (_days: number): Rich => ['رصد مداري من Novus، وصور أقمار صناعية متاحة للجمهور، ومعلومات استخباراتية بيئية مباشرة ومتعددة المخاطر.'],
   builtBy: (handle: string) => `من صنع \u2066${handle}\u2069`,
   support: 'ساعد في إبقاء Novus مجانيًا :)',
   supportShort: 'ساعد في إبقائه مجانيًا :)',

@@ -110,7 +110,7 @@ Novus queries live STAC, NASA GIBS, EUMETSAT, Open-Meteo, and NASA FIRMS endpoin
 ## 5. Textures and fonts
 
 `frontend/public/textures` and `backend/api/_fonts` are committed, so you don't need to rebuild them.
-Buy Me a Coffee brand assets are also shipped locally from `frontend/public/brand/bmc/`; the app opens the external support page only when a visitor follows its link.
+Buy Me a Coffee's logo asset (`bmc-logo.svg`) is also shipped locally from `frontend/public/brand/bmc/`; the app opens the external support page only when a visitor follows its link.
 
 To regenerate them:
 - `scripts/build-textures.py` needs the source maps listed in its header.
