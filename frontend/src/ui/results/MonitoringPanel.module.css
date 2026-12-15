@@ -529,6 +529,21 @@
   gap: 6px;
 }
 
+.watchFilters {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+
+.watchFilters .segBtn {
+  min-height: 25px;
+  padding-inline: 7px;
+}
+
+.watchFilters .segBtn + .segBtn {
+  border-left: 1px solid var(--line);
+}
+
 .drawerEmpty {
   margin: 0;
   font-size: var(--fs-small);

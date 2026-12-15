@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { panCacheQuery, panQuery } from '@shared/imagery/pan'
 import { cardCacheQuery } from '../api/_lib/share.js'
-import { SECURITY_HEADERS, analyzeCacheQuery, firmsCacheQuery, geoCacheQuery, route, type Routes } from './router.ts'
+import { SECURITY_HEADERS, analyzeCacheQuery, firmsCacheQuery, geoCacheQuery, planetaryCacheQuery, route, type Routes } from './router.ts'
 
 const BOT = 'Mozilla/5.0 (compatible; Twitterbot/1.0)'
 const IMESSAGE =
@@ -29,6 +29,9 @@ function routes(): Routes {
     analyze: answer('analyze'),
     firms: answer('firms'),
     insights: answer('insights'),
+    health: answer('health'),
+    geeTiles: answer('geeTiles'),
+    planetary: answer('planetary'),
   }
 }
 
@@ -63,7 +66,54 @@ describe('worker routes', () => {
     expect((await at('/api/analyze?lat=43.47&lon=-80.54')).body).toBe('analyze /api/analyze?lat=43.47&lon=-80.54')
     expect((await at('/api/firms?lat=43.47&lon=-80.54')).body).toBe('firms /api/firms?lat=43.47&lon=-80.54')
     expect((await at('/api/insights', PERSON, { method: 'POST', body: '{}' })).body).toBe('insights /api/insights')
+    expect((await at('/api/health')).body).toBe('health /api/health')
+    expect((await at('/api/gee-tiles?layer=fire')).body).toBe('geeTiles /api/gee-tiles?layer=fire')
+    expect((await at('/api/planetary?lat=43.47&lon=-80.54')).body).toBe('planetary /api/planetary?lat=43.47&lon=-80.54')
     expect((await at('/api/nope')).res.status).toBe(404)
+  })
+
+  it('answers a deploy check and an optional overlay uncached, with the site headers, and 404s them when unwired', async () => {
+    const store = new Map<string, Response>()
+    const calls: string[] = []
+    const r: Routes = {
+      ...routes(),
+      health: async (req) => {
+        calls.push(`health ${req.method}`)
+        return new Response('{"ok":true}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
+      },
+      geeTiles: async (req) => {
+        calls.push(`geeTiles ${req.method}`)
+        return new Response('{"configured":false}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
+      },
+      cache: {
+        match: async (key) => store.get(key.url)?.clone(),
+        put: async (key, res) => void store.set(key.url, res),
+      },
+      waitUntil: (work) => void work,
+    }
+    vi.stubEnv('PRODUCTION_HOSTS', 'www.watched.earth')
+    const get = (path: string, host = 'https://www.watched.earth') => route(new Request(`${host}${path}`), r)
+
+    for (const path of ['/api/health', '/api/gee-tiles']) {
+      const first = await get(path)
+      expect(first.status, path).toBe(200)
+      expect(first.headers.get('cache-control'), path).toBe('no-store')
+      expect(first.headers.get('x-content-type-options'), path).toBe('nosniff')
+      expect(first.headers.get('referrer-policy'), path).toBe(SECURITY_HEADERS['Referrer-Policy'])
+      expect(first.headers.get('x-robots-tag'), path).toBeNull()
+      expect((await get(path)).status, path).toBe(200)
+    }
+    // Both asked twice: uncached every time, and nothing stored.
+    expect(calls).toEqual(['health GET', 'health GET', 'geeTiles GET', 'geeTiles GET'])
+    expect(store.size).toBe(0)
+    // A preview or staging copy is marked noindex like everything else it serves.
+    expect((await get('/api/health', 'https://preview.example.workers.dev')).headers.get('x-robots-tag')).toBe('noindex')
+    expect((await get('/api/gee-tiles', 'https://preview.example.workers.dev')).headers.get('x-robots-tag')).toBe('noindex')
+
+    // The optional endpoints are hooks: a router with no handler keeps them a 404 instead of guessing.
+    const unwired: Routes = { ...r, health: undefined, geeTiles: undefined }
+    expect((await route(new Request('https://www.watched.earth/api/health'), unwired)).status).toBe(404)
+    expect((await route(new Request('https://www.watched.earth/api/gee-tiles'), unwired)).status).toBe(404)
   })
 
   it('falls back to the app for app paths only', async () => {
@@ -198,7 +248,7 @@ describe('cache-control as browsers get it', () => {
 
 describe('edge cache', () => {
   /** A cache keyed by URL, as Cloudflare's is for these requests, counting each handler's calls. */
-  function cachedRoutes(answers: Record<string, () => Response>, keys: Pick<Routes, 'cardKey' | 'panKey' | 'geoKey' | 'analyzeKey' | 'firmsKey'> = {}) {
+  function cachedRoutes(answers: Record<string, () => Response>, keys: Pick<Routes, 'cardKey' | 'panKey' | 'geoKey' | 'analyzeKey' | 'firmsKey' | 'planetaryKey'> = {}) {
     const store = new Map<string, Response>()
     const calls: string[] = []
     const stored: Promise<unknown>[] = []
@@ -214,6 +264,7 @@ describe('edge cache', () => {
       geo: answers.geo ? handler('geo') : handler('geo'),
       analyze: answers.analyze ? handler('analyze') : undefined,
       firms: answers.firms ? handler('firms') : undefined,
+      planetary: answers.planetary ? handler('planetary') : undefined,
       cache: {
         match: async (key) => store.get(key.url)?.clone(),
         put: async (key, res) => void store.set(key.url, res),
@@ -343,6 +394,37 @@ describe('edge cache', () => {
     await get('/api/firms?days=2.2&radius_km=25.1&lon=-80.54&lat=43.47&noise=xyz')
     expect(calls).toHaveLength(1)
     expect([...store.keys()].some((k) => k.includes('/api/firms?days=2&lat=43.47&lon=-80.54&radius_km=25'))).toBe(true)
+  })
+
+  it('normalizes planetaryCacheQuery: one entry per place, window and stream shape, however the address is spelled', async () => {
+    expect(
+      planetaryCacheQuery(
+        new URLSearchParams('lat=43.4700004&lon=-80.5400001&radius_km=500&limit=200&include_indicators=true&utm_source=x&place=Rand1'),
+      ),
+    ).toBe('include_indicators=1&lat=43.47&limit=200&lon=-80.54&radius_km=500')
+    expect(planetaryCacheQuery(new URLSearchParams('include_indicators=off&limit=0&radius_km=0&lon=-80.54&lat=43.47&noise=xyz'))).toBe(
+      'include_indicators=0&lat=43.47&limit=1&lon=-80.54&radius_km=5',
+    )
+    // The global stream needs no place; half a place, or one off the globe, is not a cache key.
+    expect(planetaryCacheQuery(new URLSearchParams(''))).toBe('include_indicators=1&limit=100&radius_km=500')
+    expect(planetaryCacheQuery(new URLSearchParams('lat=43.47'))).toBeNull()
+    expect(planetaryCacheQuery(new URLSearchParams('lon=-80.54'))).toBeNull()
+    expect(planetaryCacheQuery(new URLSearchParams('lat=95&lon=0'))).toBeNull()
+    expect(planetaryCacheQuery(new URLSearchParams('lat=43.47&lon=181'))).toBeNull()
+
+    const { get, calls, store } = cachedRoutes({ planetary: respond(200, 'public, max-age=60, s-maxage=300') })
+    await get('/api/planetary?lat=43.4700001&lon=-80.5400001&radius_km=500&limit=100&place=SiteA&utm=1')
+    await get('/api/planetary?include_indicators=1&limit=100&radius_km=500&lon=-80.54&lat=43.47&fbclid=abc')
+    await get('/api/planetary?lat=43.47&lon=-80.54')
+    expect(calls).toHaveLength(1)
+    expect([...store.keys()].some((k) => k.endsWith('/api/planetary?include_indicators=1&lat=43.47&limit=100&lon=-80.54&radius_km=500'))).toBe(true)
+
+    // A narrower stream is another entry, answered off the disk for a HEAD.
+    calls.length = 0
+    await get('/api/planetary?lat=43.47&lon=-80.54&limit=25&include_indicators=0')
+    await get('/api/planetary?lat=43.47&lon=-80.54&limit=25&include_indicators=0', PERSON, 'HEAD')
+    expect(calls).toHaveLength(1)
+    expect([...store.keys()].filter((k) => k.includes('/api/planetary'))).toHaveLength(2)
   })
 
   it('normalizes geoCacheQuery and deduplicates /api/geo edge cache entries across param order and float/junk noise', async () => {

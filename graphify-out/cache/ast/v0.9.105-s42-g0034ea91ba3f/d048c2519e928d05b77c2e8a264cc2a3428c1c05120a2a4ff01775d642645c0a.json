@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_database_migrations_0017_events_drop_indexes_sql", "label": "0017_events_drop_indexes.sql", "file_type": "code", "source_file": "database/migrations/0017_events_drop_indexes.sql", "source_location": null}], "edges": []}

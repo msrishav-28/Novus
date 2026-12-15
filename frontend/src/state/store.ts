@@ -13,6 +13,7 @@
 import { create } from 'zustand'
 import type { MessageRef, Pass, Place, ProgressEvent, Report } from '@/types'
 import type { Share } from '@/lib/backend'
+import type { PlanetaryGlobeMarker } from '@/globe/PlanetaryMarkers'
 
 /** CSS px of the viewport covered by UI on each edge. The camera frames the globe inside what's left. */
 export interface UiInsets {
@@ -104,6 +105,9 @@ export interface AppState {
   pinReady: boolean
   /** Bumped by the landing's "Drop a pin" chip: the globe drops a pin at the middle of the planet's disc. */
   pinAtCentre: number
+  /** Active global planetary hazard blips (USGS / NASA EONET) rendered smoothly on the globe. */
+  planetaryMarkers: PlanetaryGlobeMarker[]
+  showPlanetaryMarkers: boolean
 
   // actions
   setPhase: (p: Phase, error?: MessageRef, errorCause?: string) => void
@@ -131,6 +135,8 @@ export interface AppState {
   setPin: (p?: DroppedPin) => void
   setPinReady: (v: boolean) => void
   dropPinAtCentre: () => void
+  setPlanetaryMarkers: (markers: PlanetaryGlobeMarker[]) => void
+  setShowPlanetaryMarkers: (v: boolean) => void
   reset: () => void
 }
 
@@ -150,6 +156,8 @@ export const useApp = create<AppState>((set) => ({
   catalogReady: false,
   pinReady: false,
   pinAtCentre: 0,
+  planetaryMarkers: [],
+  showPlanetaryMarkers: true,
 
   setPhase: (phase, error, errorCause) => set({ phase, error, errorCause }),
   setPlace: (place) => set({ place }),
@@ -179,6 +187,8 @@ export const useApp = create<AppState>((set) => ({
   setPin: (pin) => set({ pin }),
   setPinReady: (pinReady) => set({ pinReady }),
   dropPinAtCentre: () => set((st) => ({ pinAtCentre: st.pinAtCentre + 1 })),
+  setPlanetaryMarkers: (planetaryMarkers) => set({ planetaryMarkers }),
+  setShowPlanetaryMarkers: (showPlanetaryMarkers) => set({ showPlanetaryMarkers }),
   reset: () =>
     set({
       phase: 'idle',

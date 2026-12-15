@@ -45,17 +45,20 @@ import type { GeoServe } from '../api/_lib/geoServe.js'
 import { handleAnalyze } from '../api/analyze.ts'
 import { handleEvents } from '../api/e.ts'
 import { handleFirms } from '../api/firms.ts'
+import { handleGeeTiles } from '../api/gee-tiles.ts'
 import { handleGeoFrames } from '../api/geo-frames.ts'
 import { handleGeo } from '../api/geo.ts'
+import { handleHealth } from '../api/health.ts'
 import { handleInsights } from '../api/insights.ts'
 import { handleOg } from '../api/og.ts'
 import { panCacheQuery } from '../../shared/imagery/pan.js'
 import { cardCacheQuery } from '../api/_lib/share.js'
 import { handlePan } from '../api/pan.ts'
+import { handlePlanetary } from '../api/planetary.ts'
 import { handleSharePage } from '../api/s.ts'
 import { geoStore, type KvNamespace, type TileBucket } from './geoStore.ts'
 import { jpegCodec } from './jpegCodec.ts'
-import { analyzeCacheQuery, firmsCacheQuery, geoCacheQuery, route, type EdgeCache, type Routes } from './router.ts'
+import { analyzeCacheQuery, firmsCacheQuery, geoCacheQuery, planetaryCacheQuery, route, type EdgeCache, type Routes } from './router.ts'
 
 registerBundled({
   'wasm/yoga': yoga,
@@ -100,6 +103,8 @@ interface Env {
   FIRMS_MAP_KEY?: string
   /** Optional server-only Gemini API key for citation-locked environmental briefs */
   GEMINI_API_KEY?: string
+  /** Optional server-only Earth Engine service-account key for the app's raster overlay (api/gee-tiles.ts) */
+  GEE_SERVICE_ACCOUNT_JSON?: string
 }
 
 interface Context {
@@ -134,6 +139,9 @@ export default {
       analyze: (r) => handleAnalyze(r, env),
       firms: (r) => handleFirms(r, env),
       insights: (r) => handleInsights(r, env, fetch, { cache: edgeCache, waitUntil }),
+      health: (r) => handleHealth(r, { ...env, GEO_FRAMES: env.GEO_FRAMES, GEO_TILES: env.GEO_TILES }),
+      geeTiles: (r) => handleGeeTiles(r, { GEE_SERVICE_ACCOUNT_JSON: env.GEE_SERVICE_ACCOUNT_JSON }),
+      planetary: (r) => handlePlanetary(r),
       cache: edgeCache,
       waitUntil,
       cardKey: cardCacheQuery,
@@ -141,6 +149,7 @@ export default {
       geoKey: geoCacheQuery,
       analyzeKey: analyzeCacheQuery,
       firmsKey: firmsCacheQuery,
+      planetaryKey: planetaryCacheQuery,
     })
   },
 

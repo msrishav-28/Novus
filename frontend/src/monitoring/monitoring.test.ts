@@ -20,12 +20,15 @@ import {
   recordMonitorSnapshot,
 } from '@/lib/backend'
 import {
+  elevatedWatchlistItems,
   formatMonitoringMarkdown,
   formatObservedUtcAndAge,
   MonitoringPanel,
   observabilityStatusMeta,
   parseInsightSegments,
+  WatchlistFilterControls,
 } from '@/ui/results/MonitoringPanel'
+import type { WatchlistAoi } from '@/lib/backend'
 import type { Place } from '@/types'
 
 const SUPABASE_URL = 'https://example-ref.supabase.co'
@@ -178,6 +181,37 @@ describe('fetchEnvironmentalConditions + GloFAS integration', () => {
     expect(env.weather?.precip30dMm).toBeUndefined()
     expect(env.flood).toBeUndefined()
     expect(env.firms).toBeUndefined()
+  })
+})
+
+describe('Pinned Watchlist elevated hazard filter', () => {
+  it('renders All and Alerts controls and includes only HIGH and EXTREME AOIs in alert results', () => {
+    const items = [
+      { id: 'low', overallLevel: 'LOW' },
+      { id: 'moderate', overallLevel: 'MODERATE' },
+      { id: 'high', overallLevel: 'HIGH' },
+      { id: 'extreme', overallLevel: 'EXTREME' },
+    ].map((item) => ({
+      label: item.id,
+      lat: 0,
+      lon: 0,
+      radiusKm: 25,
+      overallScore: 50,
+      dominantHazard: 'Heat',
+      updatedAt: '2026-12-07T12:00:00Z',
+      ...item,
+    })) as WatchlistAoi[]
+    const alerts = elevatedWatchlistItems(items)
+    const html = renderToStaticMarkup(createElement(WatchlistFilterControls, {
+      filter: 'alerts',
+      alertCount: alerts.length,
+      onChange: () => undefined,
+    }))
+
+    expect(html).toContain('All')
+    expect(html).toContain('Alerts (2)')
+    expect(html).toContain('aria-pressed="true"')
+    expect(alerts.map((item) => item.id)).toEqual(['high', 'extreme'])
   })
 })
 

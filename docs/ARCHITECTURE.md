@@ -28,15 +28,19 @@ flowchart TD
     CardCore["CardSpec, Wordmark, I18N, ToneRender, SEO (shared/card, i18n, imagery, seo)"]
   end
 
-  subgraph Edge["Cloudflare Worker (backend/)"]
+  subgraph Edge["Cloudflare Worker / Vercel Functions (backend/ & api/)"]
     Router["Router & Cache Normalizers (backend/worker/router.ts)"]
     Analyze["GET /api/analyze (Element 84 STAC + Open-Meteo + GloFAS + FIRMS)"]
     Firms["GET /api/firms (VIIRS NOAA-20 & NOAA-21)"]
+    Planetary["GET /api/planetary (USGS Earthquakes + NASA EONET + Indicators)"]
     Insights["POST /api/insights ([E1..E7] Recompute + Gemini + 300s Cache)"]
+    Health["GET /api/health & /api/gee-tiles (Readiness & Optional GEE)"]
     Media["/api/og, /api/s, /api/pan, /api/geo, /api/geo-frames, /api/e"]
     Router --> Analyze
     Router --> Firms
+    Router --> Planetary
     Router --> Insights
+    Router --> Health
     Router --> Media
   end
 
@@ -77,14 +81,14 @@ Read first: [`docs/DESIGN.md`](./DESIGN.md) (non-negotiable art direction), `fro
 
 | Module | Directories | Key Contracts & Responsibilities |
 | --- | --- | --- |
-| **shared/monitoring** | `shared/monitoring/` | Pure TS deterministic hazards (`wildfire` FWI, `flood` + GloFAS, `heatwave` Rothfusz, `landslide` rainfall+soil trigger, `cyclone` MSL pressure), `assessObservability` (`clear`, `partial-cloud`, `cloud-blind`, `sar-fallback`, `sar-only`, `no-optical`), `assessImpact` (IPCC Tier-1), `buildEvidenceBundle` (`[E1..E7]`), `verifyCitations`, `validateMonitoringReport`. |
+| **shared/monitoring** | `shared/monitoring/` | Pure TS deterministic hazards (`wildfire` FWI, `flood` + GloFAS, `heatwave` Rothfusz, `landslide` rainfall+soil trigger, `cyclone` MSL pressure), planetary USGS/EONET feeds & noticing diff engine (`planetary.ts`), `assessObservability`, `assessImpact` (IPCC Tier-1), `buildEvidenceBundle` (`[E1..E7]`), `verifyCitations`, `validateMonitoringReport`. |
 | **shared/card, i18n, imagery, seo** | `shared/card/`, `shared/i18n/`, `shared/imagery/`, `shared/seo/` | Shared share-card spec (`cardSpec.ts`), SVG wordmark (`wordmark.ts`), 20-locale card copy (`shared/i18n/card/`), UTM/tone math (`tone.ts`, `toneRender.ts`, `utm.ts`), SEO HTML & reader extractor (`readerPage.ts`). |
 | **engine** | `frontend/src/engine/` | Imagery-first 7-day report builder (`computeReport` in `report.ts`), curated sensor profiles (`profiles.ts`), wires `env.flood` into `assessMonitoring`, computes `[E1..E7]` bundle. |
 | **imagery** | `frontend/src/imagery/` | STAC + GIBS + EUMETSAT discovery, UTM crops, 64x64 cloud spot checks, geocoding, exonym search. |
-| **monitoring (client)** | `frontend/src/monitoring/` | Fetches Open-Meteo weather/AQI/GloFAS + `/api/firms` + `/api/insights` with clean deterministic fallback. |
-| **globe** | `frontend/src/globe/` | `<GlobeCanvas/>` (WebGL 2 Earth, sun/terminator, clouds, atmosphere, stars, capture decals, ground tracks, dropped pin, context-loss recovery). |
-| **ui-shell & results** | `frontend/src/ui/{hud,landing,pages,results,share,system,timelapse}/` | `<Hud/>`, `<Landing/>`, `<SearchBox/>` (`aoiParser.ts` decimal/DMS/bbox/GeoJSON), `<AboutPage/>`, `<ResultsView/>`, `<MonitoringPanel/>` (`Cards \| Table`, `[E1..E7]` Evidence Inspector, `.md` export, Watchlist drawer), `<ShareSheet/>`, `<Timelapse/>`. |
-| **backend** | `backend/api/`, `backend/worker/` | Cloudflare Worker router (`router.ts`, canonical `analyzeCacheQuery`/`firmsCacheQuery`/`cardCacheQuery`/`panCacheQuery`), `readUtf8BodyCapped` (`16,384` bytes), `/api/analyze`, `/api/firms`, `/api/insights` (`x-goog-api-key`, 300 s cache), `/api/og` (`OG_MODE="static" \| "dynamic"`), `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`. |
+| **monitoring (client)** | `frontend/src/monitoring/` | Fetches Open-Meteo weather/AQI/GloFAS + `/api/firms` + `/api/insights` + `/api/planetary` (`planetaryClient.ts` noticing snapshot diff). |
+| **globe** | `frontend/src/globe/` | `<GlobeCanvas/>` (WebGL 2 Earth, sun/terminator, clouds, atmosphere, stars, capture decals, ground tracks, dropped pin, instanced `PlanetaryMarkers`, context-loss recovery). |
+| **ui-shell & results** | `frontend/src/ui/{hud,landing,pages,results,share,system,timelapse}/` | `<Hud/>`, `<Landing/>`, `<SearchBox/>` (`aoiParser.ts` decimal/DMS/bbox/GeoJSON), `<AboutPage/>`, `<ResultsView/>`, `<MonitoringPanel/>` (`Cards \| Table`, `[E1..E7]` Evidence Inspector, `.md` export, Watchlist `All \| Alerts` filter), `<PlanetaryFeedPanel/>`, `<ShareSheet/>`, `<Timelapse/>`. |
+| **backend & api** | `backend/api/`, `backend/worker/`, `api/` | Cloudflare Worker router (`router.ts`, canonical `analyzeCacheQuery`/`firmsCacheQuery`/`planetaryCacheQuery`/`cardCacheQuery`/`panCacheQuery`) & Vercel Node 24 handlers, `readUtf8BodyCapped` (`16,384` bytes), `/api/health`, `/api/planetary`, `/api/gee-tiles`, `/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`. |
 | **database** | `database/migrations/`, `database/tests/` | Migrations `0001_init.sql`..`0036_novus_monitor.sql`; RLS enabled with zero direct client policies; `SECURITY DEFINER` RPCs (`create_share`, `get_share`, `pin_aoi` 200-row cap & score-derived `overall_level`, `list_aois`, `record_monitor_snapshot` 48-row/AOI cap, `list_monitor_snapshots`, `log_events`). |
 
 ## Critical Runtime Contracts

@@ -43,6 +43,7 @@ import { PassDetail, PhotoPassView } from './PassDetail'
 import { PassList } from './PassList'
 import { Headline, MoreLine, Notes, Verdicts, countPending, enterStyle } from './Summary'
 import { MonitoringPanel } from './MonitoringPanel'
+import { PlanetaryFeedPanel } from './PlanetaryFeedPanel'
 import { Timeline } from './Timeline'
 import { TimelapseLayer, TimelapseRow } from './TimelapseEntry'
 import { Colophon, ColophonBar, decideBar } from './Colophon'
@@ -968,6 +969,7 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
                 Conditions &amp; Risk
               </Rule>
               <MonitoringPanel monitoring={report.monitoring} place={report.place} onSelectPlace={onSelectPlace} />
+              <PlanetaryFeedPanel lat={report.place.lat} lon={report.place.lon} placeLabel={report.place.label} onSelectPlace={onSelectPlace} />
             </section>
           ) : null}
           <section className={s.section} aria-label={m.sections.passes}>

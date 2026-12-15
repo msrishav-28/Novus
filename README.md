@@ -26,10 +26,10 @@ flowchart LR
 Novus runs natively on **Vercel Hobby (`$0/mo`, Node 24 Fluid Compute with static dist + Web-standard `api/*.ts` handlers)** and **Cloudflare Workers + Static Assets** (`$0/mo` default via **Option B**: `OG_MODE="static"`, `GEO_CRON="0"`, or **Option A** `$5/mo` Workers Paid: `OG_MODE="dynamic"`, `GEO_CRON="1"`), paired with optional **Supabase Free**.
 
 ```text
-api/          Vercel Node.js 24 Web-standard serverless endpoints wrapping backend/api/*
-frontend/     React 19 + Three.js 3D Earth UI, WebGL globe shaders, pixel worker, WCAG 2.2 AA AOI search, timelapse export
-backend/      Shared edge/serverless handlers (/api/analyze, /api/firms, /api/insights, /api/og, /api/s, /api/e, /api/pan, /api/geo) & Worker router
-shared/       Pure TypeScript domain core: hazard models, GloFAS river discharge, Rothfusz Heat Index, IPCC Tier-1 impacts, [E1..E7] verifier, i18n
+api/          Vercel Node.js 24 Web-standard serverless endpoints wrapping backend/api/* (/api/health, /api/planetary, /api/gee-tiles, /api/analyze, etc.)
+frontend/     React 19 + Three.js 3D Earth UI, WebGL globe shaders, planetary hazard blips, WCAG 2.2 AA AOI search, Watchlist alerts
+backend/      Shared edge/serverless handlers (/api/analyze, /api/firms, /api/insights, /api/planetary, /api/health, /api/gee-tiles, /api/og, /api/s, /api/e, /api/pan, /api/geo) & Worker router
+shared/       Pure TypeScript domain core: hazard models, planetary feeds & noticing engine, GloFAS river discharge, Rothfusz Heat Index, IPCC Tier-1 impacts, [E1..E7] verifier, i18n
 database/     PostgreSQL / Supabase SQL migrations (0001_init..0036_novus_monitor) + SQL verification tests
 scripts/      Build-time static SEO generator (2,000+ place pages), favicon/PNG builder, font subsetters, HarfBuzz WASM tools
 ```
@@ -45,7 +45,7 @@ scripts/      Build-time static SEO generator (2,000+ place pages), favicon/PNG 
   - **Runoff & Saturation** (rainfall + soil moisture trigger gates paired with terrain elevation relief).
   - **Storm & Pressure** (sea-level `pressure_msl` / hypsometric conversion + `10 m` wind speed).
 - **Honest Observability & Trust Tier**: Computes `trustTier` (`High`, `Moderate`, `Limited`), `dataQuality` (`complete`, `partial`, `imagery-only`, `unavailable`), and never reports `clear` when `opticalScenes === 0` (`sar-only` or `no-optical`, plus `cloud-blind` / `sar-fallback` above `40%` mean cloud cover).
-- **Citation-Locked Briefs (`/api/insights`) & Operator Exports**: Recomputes `[E1..E7]` evidence server-side from validated telemetry, enforces `verifyCitations` numeric/date reconciliation and optical abstention, offers interactive Evidence Inspector `[E1..E7]` chips, `Cards | Table` accessible parity, 1-click `.md` brief export, and a bounded AOI Watchlist (`<= 200` AOIs, `<= 48` snapshots per AOI).
+- **Citation-Locked Briefs (`/api/insights`), Planetary Stream & Alerts**: Recomputes `[E1..E7]` evidence server-side from validated telemetry, streams USGS Earthquake & NASA EONET v3 multi-hazard notices (`/api/planetary`) onto the 3D globe and compact `PlanetaryFeedPanel`, offers interactive Evidence Inspector `[E1..E7]` chips, `Cards | Table` accessible parity, 1-click `.md` brief export, and a bounded AOI Watchlist (`<= 200` AOIs, `<= 48` snapshots per AOI) with `All | Alerts` elevated-hazard filtering.
 - **20 Languages & Instant Share Cards**: Static localized bundles (including right-to-left Arabic), synchronized browser PNG export, and `/s/<id>` social unfurls.
 
 ## Documentation

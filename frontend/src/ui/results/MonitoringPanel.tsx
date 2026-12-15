@@ -39,6 +39,29 @@ export type InsightSegment =
   | { kind: 'text'; text: string }
   | { kind: 'cite'; id: string; raw: string }
 
+export type WatchlistFilter = 'all' | 'alerts'
+
+export function elevatedWatchlistItems(items: readonly WatchlistAoi[]): WatchlistAoi[] {
+  return items.filter((item) => item.overallLevel === 'HIGH' || item.overallLevel === 'EXTREME')
+}
+
+export function WatchlistFilterControls({
+  filter,
+  alertCount,
+  onChange,
+}: {
+  filter: WatchlistFilter
+  alertCount: number
+  onChange: (filter: WatchlistFilter) => void
+}) {
+  return (
+    <div className={s.watchFilters} role="group" aria-label="Watchlist filter">
+      <button type="button" className={cx(s.segBtn, filter === 'all' && s.segActive)} aria-pressed={filter === 'all'} onClick={() => onChange('all')}>All</button>
+      <button type="button" className={cx(s.segBtn, filter === 'alerts' && s.segActive)} aria-pressed={filter === 'alerts'} onClick={() => onChange('alerts')}>Alerts ({alertCount})</button>
+    </div>
+  )
+}
+
 function toneClass(level: RiskLevel): string | undefined {
   if (level === 'EXTREME') return s.extreme
   if (level === 'HIGH') return s.elevated
@@ -270,6 +293,7 @@ export function MonitoringPanel({
   const [selectedCiteId, setSelectedCiteId] = useState<string | null>(initialCiteId)
   const [watchlistOpen, setWatchlistOpen] = useState(false)
   const [watchlistItems, setWatchlistItems] = useState<WatchlistAoi[]>([])
+  const [watchlistFilter, setWatchlistFilter] = useState<WatchlistFilter>('all')
   const [watchlistLoading, setWatchlistLoading] = useState(false)
   const [snapshotsByAoi, setSnapshotsByAoi] = useState<Record<string, MonitorSnapshot[]>>({})
   const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null)
@@ -292,6 +316,8 @@ export function MonitoringPanel({
   const observedLabel = formatObservedUtcAndAge(weather?.observedAt ?? air?.observedAt ?? flood?.observedAt)
   const segments = parseInsightSegments(activeInsight.summary)
   const selectedEvidence = selectedCiteId ? bundle.find((e) => e.id === selectedCiteId) : undefined
+  const elevatedItems = elevatedWatchlistItems(watchlistItems)
+  const visibleWatchlistItems = watchlistFilter === 'alerts' ? elevatedItems : watchlistItems
 
   useEffect(() => {
     setPinned(false)
@@ -522,7 +548,7 @@ export function MonitoringPanel({
             aria-controls={watchlistOpen ? watchlistDrawerId : undefined}
             onClick={onToggleWatchlist}
           >
-            Watchlist{watchlistItems.length ? ` (${watchlistItems.length})` : ''}
+            Watchlist{watchlistItems.length ? ` (${watchlistItems.length}${elevatedItems.length ? ` · ${elevatedItems.length} alert${elevatedItems.length === 1 ? '' : 's'}` : ''})` : ''}
           </button>
         </div>
       </div>
@@ -827,6 +853,16 @@ export function MonitoringPanel({
         <div id={watchlistDrawerId} className={s.watchlistDrawer} role="region" aria-label="Pinned AOI Watchlist">
           <div className={s.drawerHead}>
             <span className={s.ctrlLabel}>Pinned Watchlist</span>
+            <WatchlistFilterControls
+              filter={watchlistFilter}
+              alertCount={elevatedItems.length}
+              onChange={(filter) => {
+                setWatchlistFilter(filter)
+                setAnnouncement(filter === 'alerts'
+                  ? `Showing ${elevatedItems.length} elevated hazard alert${elevatedItems.length === 1 ? '' : 's'}.`
+                  : `Showing all ${watchlistItems.length} pinned Watchlist sites.`)
+              }}
+            />
             <div className={s.drawerActions}>
               <button type="button" className={s.chipBtn} onClick={() => void refreshWatchlist(true)}>
                 Refresh
@@ -848,11 +884,13 @@ export function MonitoringPanel({
 
           {watchlistLoading ? (
             <p className={s.drawerEmpty}>Loading pinned sites...</p>
+          ) : watchlistFilter === 'alerts' && visibleWatchlistItems.length === 0 ? (
+            <p className={s.drawerEmpty}>0 elevated hazard alerts · no HIGH or EXTREME AOIs are pinned.</p>
           ) : watchlistItems.length === 0 ? (
             <p className={s.drawerEmpty}>No pinned AOIs yet. Select Pin AOI to add {place.label}.</p>
           ) : (
             <ul className={s.watchlist}>
-              {watchlistItems.map((item) => {
+              {visibleWatchlistItems.map((item) => {
                 const snaps = snapshotsByAoi[item.id]
                 const showHist = expandedHistoryId === item.id
                 return (

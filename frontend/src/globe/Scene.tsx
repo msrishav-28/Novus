@@ -25,6 +25,7 @@ import {
 import { Imagery } from './Imagery'
 import { PinMarker } from './PinMarker'
 import { PlaceMarker } from './PlaceMarker'
+import { PlanetaryMarkers } from './PlanetaryMarkers'
 import { usePost } from './Post'
 import { GL_DEBUG, glFixedDpr, glProbe, glx } from './debugGl'
 import { declineLevel, detectTier, dprLevels } from './quality'
@@ -74,10 +75,25 @@ export function GlobeScene({ runtime }: { runtime: GlobeRuntime }) {
       {textures.state === 'ready' && !glx('noimagery') && <Imagery />}
       <PlaceMarker />
       <PinMarker />
+      <PlanetaryLayer />
       <ReadySignal ready={textures.state !== 'loading'} />
       <AnchorFlush />
       <PostAndWarmup />
     </RuntimeContext.Provider>
+  )
+}
+
+function PlanetaryLayer() {
+  const markers = useApp((s) => s.planetaryMarkers)
+  const visible = useApp((s) => s.showPlanetaryMarkers && s.phase !== 'boot')
+  const setCamera = useApp((s) => s.setCamera)
+  if (!markers.length) return null
+  return (
+    <PlanetaryMarkers
+      markers={markers}
+      visible={visible}
+      onSelect={(marker) => setCamera({ kind: 'place', lat: marker.lat, lon: marker.lon })}
+    />
   )
 }
 

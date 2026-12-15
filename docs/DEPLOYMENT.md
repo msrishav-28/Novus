@@ -38,7 +38,7 @@ Novus runs statelessly at `$0/mo` with zero Supabase configuration (watchlist pi
 
 ## 2. Vercel Deployment (`$0/mo` Hobby, Node 24)
 
-[`vercel.json`](../vercel.json) builds `npm run build` into `frontend/dist`, maps Web-standard Node 24 functions under `api/*.ts` (`/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`), preserves clean URLs (`/admin`, `/place`, `/s/:id`, and link-unfurler `?q` bot rewrites to `/api/s`), and enforces security/cache headers.
+[`vercel.json`](../vercel.json) builds `npm run build` into `frontend/dist`, maps Web-standard Node 24 functions under `api/*.ts` (`/api/health`, `/api/planetary`, `/api/gee-tiles`, `/api/analyze`, `/api/firms`, `/api/insights`, `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo`, `/api/geo-frames`), preserves clean URLs (`/admin`, `/place`, `/s/:id`, and link-unfurler `?q` bot rewrites to `/api/s`), and enforces security/cache headers.
 
 1. Link and build/deploy with Vercel CLI:
    ```bash
@@ -49,9 +49,11 @@ Novus runs statelessly at `$0/mo` with zero Supabase configuration (watchlist pi
 2. Optional Vercel Environment Variables (Production & Preview):
    - `GEMINI_API_KEY`: enables Gemini 2.5 Flash executive briefs at `/api/insights` (degrades cleanly to deterministic telemetry synthesis when omitted).
    - `FIRMS_MAP_KEY`: enables active NASA FIRMS VIIRS hotspot feeds at `/api/firms`.
+   - `GEE_SERVICE_ACCOUNT_JSON`: optional stringified Google Earth Engine service-account JSON for `/api/gee-tiles` (returns `{ configured: false, tileUrlTemplate: null }` when unset or `@google/earthengine` is not installed).
    - `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`: enables `/s/<id>` persistent short links and synced watchlists.
    - `OG_MODE`: defaults to dynamic rendering on Vercel; set `"static"` to always redirect `/api/og` to `/og-default.png`.
    - `PRODUCTION_HOSTS` and `VITE_SITE_ORIGIN`: comma-separated custom production domains and canonical origin (automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL`).
+   - Use `GET /api/health` (`no-store`) to verify deployment runtime, mode, and boolean provider readiness without leaking credentials.
 
 ## 3. Cloudflare Workers Setup
 

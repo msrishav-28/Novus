@@ -5,7 +5,8 @@
  * matches; every other file is served by Cloudflare without running it. In order:
  *   - `/?q=…` from a link unfurler → that place's share page (api/s.ts); people get the app;
  *   - `/s/<id>` → the stored share's page; `/api/og`, `/api/s`, `/api/e`, `/api/pan`, `/api/geo` and
- *     `/api/geo-frames` → their handlers;
+ *     `/api/geo-frames` → their handlers; `/api/health` and `/api/gee-tiles` → theirs, uncached (a deploy check and
+ *     an optional overlay); `/api/planetary` → the hazard stream, cached per place and window;
  *   - `/place` and `/place/<slug>` → the static page the build wrote (scripts/build-seo.ts); a place with no page
  *     → the app, as a 404;
  *   - a path with no dot outside `/api/` and `/s/` → the app's index.html, which routes it itself;
@@ -66,6 +67,11 @@ export interface Routes {
   analyze?: Handler
   firms?: Handler
   insights?: Handler
+  /** A deploy's configuration as booleans (api/health.ts) and an optional Earth Engine overlay (api/gee-tiles.ts). */
+  health?: Handler
+  geeTiles?: Handler
+  /** Novus' planetary hazard stream (api/planetary.ts); absent until that handler exists. */
+  planetary?: Handler
   /** Cloudflare's cache, and the Worker's `ctx.waitUntil` to store into it after answering. None: no caching. */
   cache?: EdgeCache
   waitUntil?: (work: Promise<unknown>) => void
@@ -78,6 +84,7 @@ export interface Routes {
   geoKey?: (query: URLSearchParams) => string | null
   analyzeKey?: (query: URLSearchParams) => string | null
   firmsKey?: (query: URLSearchParams) => string | null
+  planetaryKey?: (query: URLSearchParams) => string | null
 }
 
 function roundCoord4(n: number): number {
@@ -100,6 +107,13 @@ function boundedInt(raw: string | null, lo: number, hi: number, fallback: number
   if (!trimmed) return fallback
   const n = Number(trimmed)
   return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : fallback
+}
+
+/** A boolean query parameter: absent or blank is the handler's `fallback`; 0/false/no/off are off, anything else on. */
+function flag(raw: string | null, fallback: boolean): boolean {
+  const value = raw?.trim().toLowerCase()
+  if (!value) return fallback
+  return value !== '0' && value !== 'false' && value !== 'no' && value !== 'off'
 }
 
 /**
@@ -162,6 +176,40 @@ export function firmsCacheQuery(q: URLSearchParams): string | null {
   out.set('days', String(days))
   out.set('lat', String(coords.lat))
   out.set('lon', String(coords.lon))
+  out.set('radius_km', String(radiusKm))
+  return out.toString()
+}
+
+/**
+ * Canonical cache-key query for GET /api/planetary: whitelists & rounds lat/lon, radius_km, limit and
+ * include_indicators, so the hazard stream is fetched once per place and window however its address is spelled.
+ * The place is optional (the global stream); half a place, or one off the globe, is not a cache key. Defaults are
+ * the stream's own: indicators on, 500 km, 100 hazards — the panel asks for 500 km.
+ */
+export function planetaryCacheQuery(q: URLSearchParams): string | null {
+  const latRaw = q.get('lat')?.trim()
+  const lonRaw = q.get('lon')?.trim()
+  const hasLat = Boolean(latRaw)
+  if (hasLat !== Boolean(lonRaw)) return null
+  let lat: number | undefined
+  let lon: number | undefined
+  if (hasLat) {
+    const parsedLat = Number(latRaw)
+    const parsedLon = Number(lonRaw)
+    if (!Number.isFinite(parsedLat) || !Number.isFinite(parsedLon)) return null
+    if (Math.abs(parsedLat) > 90 || Math.abs(parsedLon) > 180) return null
+    lat = roundCoord4(parsedLat)
+    lon = roundCoord4(parsedLon)
+  }
+  const radiusKm = boundedInt(q.get('radius_km'), 5, 2000, 500)
+  const limit = boundedInt(q.get('limit'), 1, 500, 100)
+  const includeIndicators = flag(q.get('include_indicators'), true)
+
+  const out = new URLSearchParams()
+  out.set('include_indicators', includeIndicators ? '1' : '0')
+  if (lat !== undefined && lon !== undefined) out.set('lat', String(lat))
+  out.set('limit', String(limit))
+  if (lat !== undefined && lon !== undefined) out.set('lon', String(lon))
   out.set('radius_km', String(radiusKm))
   return out.toString()
 }
@@ -290,6 +338,15 @@ async function dispatch(request: Request, url: URL, routes: Routes): Promise<Res
       break
     case '/api/insights':
       if (routes.insights) return routes.insights(request)
+      break
+    case '/api/health':
+      if (routes.health) return routes.health(request)
+      break
+    case '/api/gee-tiles':
+      if (routes.geeTiles) return routes.geeTiles(request)
+      break
+    case '/api/planetary':
+      if (routes.planetary) return cached(request, routes.planetary, routes, routes.planetaryKey ?? planetaryCacheQuery)
       break
   }
   if (isPlacePath(path)) return placePage(request, url, routes)
