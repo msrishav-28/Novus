@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "types": ["node"],
+    "paths": {
+      "@/*": ["../frontend/src/*"],
+      "@shared/*": ["../shared/*"],
+      "@backend/*": ["./*"]
+    }
+  },
+  "include": ["api", "worker", "../api", "../shared", "../scripts", "../frontend/vite.config.ts", "../frontend/vite.admin.config.ts"]
+}
