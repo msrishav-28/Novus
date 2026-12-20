@@ -1,0 +1,214 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+}
+.detail > section + section,
+.body > section + section {
+  margin-top: 28px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+/* A quiet selection (a gallery swipe): the pass's words change in place with one short fade (owner A1). */
+.quietIn {
+  animation: st-fade 160ms linear backwards;
+}
+.prose {
+  gap: 12px;
+}
+
+/* Entrance (R14): frame 0, sentence 60 ms, geometry 120 ms, cells 120–300 ms in 20 ms steps. */
+.st {
+  animation: st-in var(--d-md) var(--ease-out) backwards;
+  animation-delay: var(--st, 0ms);
+}
+@keyframes st-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st {
+    animation: st-fade 160ms linear backwards;
+    animation-delay: 0ms;
+  }
+}
+@keyframes st-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.plan {
+  width: min(100%, max(240px, calc(100dvh - var(--detail-chrome, 0px))));
+  margin-inline: auto;
+}
+/* ── four-up readout strip under the frame (R23) ──────────────── */
+/* Two shared rows (labels, values), each cell a subgrid of them: a label that takes two lines ("Cloud at spot",
+   "Fora do nadir") moves every value down with its own, so the four values stay on one line. */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  container-type: inline-size;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stripCell {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  /* Its own column never grows past the cell for a word wider than it ("Bewolking" on a phone). */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  /* logical, so right to left the cells mirror (the gutter on the inline end, as the + rule's start is) */
+  padding-block: 10px;
+  padding-inline: 0 8px;
+}
+.stripCell + .stripCell {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.stripLabel {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--bone-3);
+}
+.stripLabel[data-tight] {
+  letter-spacing: 0;
+}
+.stripLabel[data-tight='2'] {
+  font-size: var(--fs-micro, 9.5px);
+}
+.stripValue {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 300;
+  font-size: var(--fs-readout-l, 21px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  white-space: nowrap;
+  /* The unit goes under its value when the cell is too narrow for both ("−43.1°" over "Night"), never cut. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-self: start;
+  column-gap: calc(var(--fs-label) * 0.3);
+  row-gap: 3px;
+}
+/* The last cell's end padding is the strip's edge, not a gutter to a neighbour: its value may run into it, as English's
+   "32.7° day" and "25% scene" always have, and wraps only past it ("−43.1° night" was cut at the edge). */
+.stripCell:last-child .stripValue {
+  margin-inline-end: -8px;
+}
+.stripUnit {
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+@media (max-width: 420px) {
+  .stripValue {
+    font-size: 18px;
+  }
+}
+/* A strip as narrow as a phone's on a laptop (the 1024 px pass column is 350 px) takes the phone's numbers: at 21 px,
+   "−20.0°" alone was wider than its cell. */
+@container (max-width: 360px) {
+  .stripValue {
+    font-size: 18px;
+  }
+}
+
+/* ── links under the image ────────────────────────────────────── */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  text-decoration: none;
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--signal);
+  }
+}
+@media (pointer: coarse) {
+  .link {
+    padding: 10px 0;
+    position: relative;
+  }
+  /* RS-M2: a 44 px touch target without taller rows */
+  .link::after {
+    content: '';
+    position: absolute;
+    /* 37 px drawn + 2 × 5: a 47 px target (U-3: ≥ 44 with room to spare) */
+    inset: -5px 0;
+  }
+}
+.link:disabled {
+  cursor: progress;
+}
+
+/* ── spot cloud line ──────────────────────────────────────────── */
+.spot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.spotChecking {
+  color: var(--bone-3);
+}
+.spotMark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+}
+.spotClear {
+  background: var(--bone);
+  border-color: var(--bone);
+}
+.spotCirrus {
+  background: linear-gradient(135deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+}
+
+
+/* Wide stacked layouts (portrait tablets): the square stays a picture, not a wall. */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .plan {
+    width: min(100%, 520px);
+  }
+}

@@ -1,0 +1,487 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  /* Rows adapt to the list's own width (phones, the 380 px short-landscape dock, the 400 px dock). */
+  container-type: inline-size;
+}
+.empty {
+  margin: 0;
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 12px;
+}
+.groupHead {
+  /* One line: the count stays on the header's line in every language ("1.565 Überflüge"); the title's order words
+     give way first, then the satellite count, whole (measured, PassList.tsx), and only then does the verdict's name
+     take a second line, never the count. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--bone);
+}
+/* The verdict's name is never cut: on the narrowest phones a long one ("Kemungkinan besar diawasi") takes two balanced
+   lines beside its count. */
+.groupName {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  text-wrap: balance;
+}
+.order {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-inline-start: -4px;
+  color: var(--bone-3);
+}
+.groupCount {
+  flex: none;
+  color: var(--bone-2);
+}
+.signal {
+  color: var(--signal);
+}
+.dim {
+  color: var(--bone-3);
+}
+@container (max-width: 370px) {
+  .satCount {
+    display: none;
+  }
+}
+/* The photographs' head carries its order ("· clearest first"): the image count is what matters. */
+.satCountImaged {
+  display: none;
+}
+
+.rows,
+.sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── rows ─────────────────────────────────────────────────────── */
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding-block: 12px;
+  padding-inline: 0 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  transition: background-color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover,
+  .subRow:hover {
+    background: var(--ink-2);
+  }
+  .subRow:hover {
+    color: var(--bone);
+  }
+  .moreBtn:hover {
+    color: var(--signal);
+  }
+}
+.row:focus-visible {
+  outline-offset: -1px;
+}
+/* Pressed: ink-2 with the signal rule, instantly (touch has no hover). */
+.row:active,
+.subRow:active {
+  background: var(--ink-2);
+  transition-duration: 0ms;
+}
+.selected,
+.selected:hover {
+  background: var(--ink-2);
+}
+.selected::before,
+.row:active::before,
+.subRow:active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  background: var(--signal);
+}
+.glyph {
+  flex: none;
+  display: flex;
+  width: 22px;
+  justify-content: center;
+  padding-top: 2px;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 3px 10px;
+  min-width: 0;
+}
+.name {
+  /* Cut only where it must: beside a pass row's tag, or alone on its line (a satellite's operator goes under it). */
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-stretch: 85%;
+  font-weight: 520;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.operator {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* A satellite's row: the operator goes under the name where it does not fit beside it (PassList.tsx operatorText),
+   never cut. A pass row's tag stays beside its name. */
+.nameLine:has(> .operator) {
+  flex-wrap: wrap;
+}
+.tag {
+  flex: none;
+  height: 18px;
+  font-size: var(--fs-micro, 9.5px);
+}
+.tagWarn {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 55%, transparent);
+}
+.metaLine {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  color: var(--bone-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* thumbnail of the real crop */
+.thumb {
+  /* A block box: inside the absolutely positioned .thumbBtn it is no longer a flex item, and an inline span
+     would ignore its width/height and let the image spill over the rows below. */
+  display: block;
+  position: relative;
+  /* A block, not a flex item: inside the absolutely positioned .thumbBtn an inline span ignored its 56 px box and the
+     photo spilled over the rows below (hotfix on main after 77a2435, kept here). */
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-0);
+  overflow: hidden;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The first showing this session only (R3-1: a remount re-attaches the same element, already shown). */
+.thumbFade {
+  animation: thumb-in var(--d-sm) var(--ease-out) backwards;
+}
+@keyframes thumb-in {
+  from {
+    opacity: 0;
+  }
+}
+/* A photographed row leaves room for its thumbnail, which is its own control (expand, owner B2). */
+.rowThumb {
+  padding-inline-end: 72px;
+}
+.rows > li {
+  position: relative;
+}
+.thumbBtn {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 12px;
+  display: block;
+  width: 56px;
+  height: 56px;
+  line-height: 0;
+  padding: 0;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.thumbBtn:focus-visible {
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .thumbBtn:hover .thumb {
+    border-color: var(--bone-3);
+  }
+}
+.thumbExpand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  padding: 3px;
+  color: var(--bone);
+  background: color-mix(in srgb, var(--ink-0) 70%, transparent);
+}
+/* Mostly cloud: dimmed, hatched and labelled, never a bright unexplained square (decision #2). */
+.thumbClouded img {
+  filter: brightness(0.55) contrast(1.3) saturate(0.5);
+}
+.hatch {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgb(236 232 224 / 0.14) 0 1px, transparent 1px 5px);
+  pointer-events: none;
+}
+.cloudChip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 3px 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink-0) 82%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--warn);
+  white-space: nowrap;
+}
+/* A word wider than the thumb (PassList.tsx useTightChip) */
+.cloudChip[data-tight] {
+  padding-inline: 1px;
+  letter-spacing: 0;
+  font-stretch: 75%;
+}
+/* centre tick: the place, a 1px signal cross */
+.thumbMark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(var(--signal), var(--signal)) center / 1px 100% no-repeat,
+    linear-gradient(var(--signal), var(--signal)) center / 100% 1px no-repeat;
+  opacity: 0.9;
+}
+
+/* satellite summary rows */
+.satRow {
+  align-items: center;
+}
+.satRow .glyph {
+  align-self: flex-start;
+}
+.count {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums;
+}
+.countNum {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--bone);
+}
+.countUnit {
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.chev {
+  flex: none;
+  display: flex;
+  color: var(--bone-3);
+  transition: transform var(--d-sm) var(--ease-out);
+}
+.chevOpen {
+  transform: rotate(90deg);
+}
+/* Right to left a closed row's arrow points left, along the reading; open, the mirrored arrow still points down. The
+   wrapper mirrors (its scale applies after its rotation), so the glyph's own mirror (base.css data-reading) is undone:
+   mirrored inside a rotated wrapper, an open row's arrow would point up. */
+:root[dir='rtl'] .flipRtl {
+  scale: -1 1;
+}
+:root[dir='rtl'] .flipRtl svg {
+  scale: none;
+}
+
+.sub {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0 8px;
+}
+.subRow {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  /* logical: right to left the sub-rows still sit under the satellite's name */
+  padding-block: 7px;
+  padding-inline: 32px 8px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  text-align: start;
+  white-space: nowrap;
+  transition:
+    background-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: coarse) {
+  .subRow {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+}
+.subRow > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subGeo {
+  flex: none;
+  color: var(--bone-3);
+}
+
+/* show all */
+.more {
+  display: flex;
+  gap: 18px;
+  padding-top: 10px;
+}
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (pointer: coarse) {
+  .moreBtn {
+    min-height: 44px;
+  }
+}
+.down {
+  transform: rotate(90deg);
+}
+
+/*
+ * Narrow lists (phones, narrow docks): the two meta lines must fit, never end in an ellipsis. What gives way: the
+ * words "Latest" / "Closest", the zone abbreviation (the timeline and the footnote name it), and on a
+ * photograph's row the ground distance (its cloud cover is what it is judged by). Tracking tightens. These widths
+ * are English's; a row whose words are longer still measures itself and gives way further (`data-level`, below).
+ */
+@container (max-width: 370px) {
+  .giveWay,
+  .zone,
+  .km {
+    display: none;
+  }
+  .metaLine,
+  .subRow {
+    letter-spacing: 0.03em;
+  }
+}
+@container (max-width: 340px) {
+  .thumb,
+  .thumbBtn {
+    width: 48px;
+    height: 48px;
+  }
+  .metaLine,
+  .subRow {
+    letter-spacing: 0;
+  }
+}
+/* Measured (PassList.tsx shedRef): a row whose meta lines still overflow hides its `data-shed` parts level by level,
+   and a header whose verdict's name would take two lines, its satellite count. */
+.main[data-level='1'] [data-shed='1'],
+.main[data-level='2'] [data-shed='1'],
+.main[data-level='3'] [data-shed],
+.main[data-level='4'] [data-shed],
+.groupHead[data-level='1'] [data-shed] {
+  display: none;
+}
+.main:is([data-level='2'], [data-level='3']) .metaLine {
+  letter-spacing: 0;
+}
+.main[data-level='4'] .metaLine {
+  letter-spacing: -0.02em;
+}

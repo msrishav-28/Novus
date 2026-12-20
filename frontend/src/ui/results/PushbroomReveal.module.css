@@ -1,0 +1,250 @@
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--ink-0);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+/* The photo: the view's own session <img> (R3-1). Shown with the sweep in place over it (data-ready, set where the
+   sweep is placed, before paint) or once done; never before the sweep covers what is not scanned yet. */
+.pic {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.frame[data-ready] .pic,
+.frame[data-done] .pic {
+  opacity: 1;
+}
+.fade {
+  transition: opacity 200ms linear;
+}
+
+/* The part not yet scanned, as one layer the compositor moves (U-1): rotated to the heading, pivoting at the box
+   centre; its local x = 0 is the scan front. Sizes come from place() (--sweep-len along the motion, --sweep-ext
+   across it). */
+.sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.frame[data-ready] .sweep {
+  visibility: visible;
+}
+.raster,
+.glow,
+.front {
+  position: absolute;
+  top: calc(var(--sweep-ext, 0px) / -2);
+  height: var(--sweep-ext, 0px);
+}
+/* Ink, with hairlines parallel to the front at a 4 px pitch: lines waiting to be read. */
+.raster {
+  left: 0;
+  width: var(--sweep-len, 0px);
+  background-color: var(--ink-2);
+  background-image: repeating-linear-gradient(90deg, transparent 0 3.5px, rgb(236 232 224 / 0.06) 3.5px 4px);
+}
+/* The trailing glow just behind the front (DESIGN §5: ≈ 6–8 px, fading to 0). */
+.glow {
+  left: -8px;
+  width: 8px;
+  background: linear-gradient(to left, rgb(255 106 26 / 0.42), rgb(255 106 26 / 0.18) 35%, rgb(255 106 26 / 0));
+}
+/* The scan front: a 2 px signal line with a 1 px bone core (a hot read head, not a crack in a JPEG). */
+.front {
+  left: -1px;
+  width: 2px;
+  background: var(--signal);
+}
+.front::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.5px;
+  width: 1px;
+  background: rgb(236 232 224 / 0.6);
+}
+/* A scene that is almost all cloud must not be the brightest object on screen (decision #2). */
+.dim {
+  filter: brightness(0.72);
+}
+.dimCloud {
+  filter: brightness(0.82);
+}
+
+/* ── states ───────────────────────────────────────────────────── */
+.state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+.stateMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-readout, 12px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.stateMain::after {
+  content: '…';
+}
+.errored .stateMain::after {
+  content: '';
+}
+.stateNote {
+  max-width: 30ch;
+  min-height: 1.5em;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--bone-3);
+}
+.caret {
+  order: 2;
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-inline-start: 4px;
+  background: var(--bone-2);
+  animation: blink 1s steps(1, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.retry {
+  margin-top: 6px;
+}
+/* A hairline graticule until the picture is complete: the frame is waiting for lines, not spinning. */
+.loading {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 25% 25%;
+  background-position: -1px -1px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── caption: the product line only (the counter rides on the image) ── */
+.caption {
+  display: block;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+.scanChip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  background: color-mix(in srgb, var(--ink-0) 80%, transparent);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-micro, 9.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--d-sm) var(--ease-out);
+  pointer-events: none;
+}
+.scanChip b {
+  font-weight: 400;
+  color: var(--bone);
+}
+.scanChipOn {
+  opacity: 1;
+}
+.dot {
+  width: 5px;
+  height: 5px;
+}
+.dotSlot {
+  display: inline-flex;
+  width: 5px;
+  height: 5px;
+}
+
+/* 'capture': the frame waits for the globe's capture moment with a countdown (owner C4). */
+.awaitChip {
+  composes: scanChip;
+  left: 50%;
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 8px;
+  color: var(--bone-2);
+}
+/* R3-3: neutral (no countdown) while the replay clock is not on this pass. */
+.awaitChip b:empty {
+  display: none;
+}
+
+/* Right to left (docs/I18N.md): the LINE counter is words, so it moves to the reading's corner with the summary's
+   other chips (Gallery.module.css); the countdown stays centred. The scan itself is drawn on the ground and never
+   mirrors. */
+:root[dir='rtl'] .scanChip {
+  left: auto;
+  right: 8px;
+}
+:root[dir='rtl'] .awaitChip {
+  left: 50%;
+  right: auto;
+}

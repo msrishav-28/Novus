@@ -1,0 +1,572 @@
+.overlay {
+  --content-w: calc(100vw - 2 * (var(--bezel-inset) + var(--margin)) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  --bar-h: calc(var(--bezel-inset) + 60px);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--ink-0);
+  color: var(--bone);
+  /* the ink curtain drops from the top (AboutPage.tsx lifts it away on close) */
+  animation: about-in 360ms var(--ease-in-out) both;
+}
+@keyframes about-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.bezel {
+  z-index: 3;
+}
+/* The reading area sits inside the frame: from under the bar to the bezel's bottom hairline, with a
+   32 px ink fade so lines never run through the frame. */
+.scroll {
+  position: absolute;
+  top: var(--bar-h);
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bezel-inset) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-4) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+}
+.scroll:focus {
+  outline: none;
+}
+.dim {
+  color: var(--bone-3);
+}
+.ver {
+  text-transform: none;
+  color: var(--bone-3);
+}
+.num {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: 0.86em;
+  font-weight: 350;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+/* ── top bar ──────────────────────────────────────────────────── */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-h);
+  padding: var(--bezel-inset) calc(var(--bezel-inset) + var(--margin) + env(safe-area-inset-right, 0px)) 0 calc(var(--bezel-inset) + var(--margin) + env(safe-area-inset-left, 0px));
+  background: var(--ink-0);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+/* the bar's lower edge, inside the bezel */
+.bar::after {
+  content: '';
+  position: absolute;
+  left: var(--bezel-inset);
+  right: var(--bezel-inset);
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+.barLabel {
+  color: var(--bone);
+  letter-spacing: 0.26em;
+  font-weight: 500;
+}
+.barLabel .dim {
+  letter-spacing: var(--track-label);
+  font-weight: 400;
+}
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 12px;
+  margin-inline-end: -12px;
+  border: 1px solid transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--bone-2);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    color: var(--bone);
+    border-color: var(--line-strong);
+  }
+  .navItem:hover {
+    color: var(--bone-2);
+  }
+}
+.close:active {
+  color: var(--bone);
+  border-color: var(--line-strong);
+  transition-duration: 0ms;
+}
+/* Touch: a 44 px hit box; the glyph stays on the same outer edge. */
+@media (pointer: coarse) {
+  .close {
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin-inline-end: -14px;
+  }
+}
+
+/* ── grid ─────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  /* PH-10: clear of a landscape notch and the rounded corners too */
+  padding: 0 calc(var(--bezel-inset) + var(--margin) + env(safe-area-inset-right, 0px)) 0 calc(var(--bezel-inset) + var(--margin) + env(safe-area-inset-left, 0px));
+}
+.nav {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  margin-top: 88px;
+}
+.nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.navItem {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+.navItem:active {
+  background: var(--ink-2);
+  transition-duration: 0ms;
+}
+.navIdx {
+  color: var(--bone-4);
+  transition: color var(--d-hover) var(--ease-out);
+}
+.navCurrent {
+  color: var(--bone);
+}
+.navCurrent .navIdx {
+  color: var(--bone-2);
+}
+/* reading head, at the row's end (the left, right to left) */
+.navCurrent::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background: var(--bone);
+}
+
+.article {
+  grid-column: 5 / span 7;
+  min-width: 0;
+  padding-bottom: 120px;
+}
+
+/* ── intro ────────────────────────────────────────────────────── */
+.intro {
+  padding-top: 80px;
+}
+.title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-h1);
+  line-height: calc(0.95 * var(--lh-k));
+  letter-spacing: var(--track-display);
+}
+.titleLine {
+  padding: 0.04em 0 0.14em;
+  padding-inline-end: 0.08em;
+  margin: -0.04em 0 -0.14em;
+  margin-inline-end: -0.08em;
+}
+.serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: var(--w-serif);
+  font-stretch: 100%;
+  font-size: calc(1.07em * var(--accent-k));
+  line-height: 0;
+  letter-spacing: -0.01em;
+}
+.lede {
+  margin: 32px 0 0;
+  max-width: min(32em, 580px);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: calc(1.5 * var(--lh-text-k));
+  color: var(--bone-2);
+  text-wrap: pretty;
+}
+
+/* The maker's thanks under the lede: one small line, its link in bone like the page's others. */
+.support {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 0;
+  font-size: var(--fs-small);
+  line-height: calc(1.5 * var(--lh-text-k));
+  color: var(--bone-2);
+}
+.supportMark {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+.supportLogo {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* ── sections ─────────────────────────────────────────────────── */
+/* Laid out only as they come near the viewport, so opening the page costs the intro, not every
+   section (AboutPage.tsx re-aims index jumps once the real heights are in). `auto` keeps a section's
+   last rendered height once it has been seen. */
+.section {
+  padding-top: 88px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+.secRule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  color: var(--bone-2);
+}
+.secRule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.h2 {
+  margin: 0 0 24px;
+  font-stretch: 80%;
+  font-weight: 540;
+  font-size: var(--fs-h2);
+  line-height: calc(1.02 * var(--lh-k));
+  letter-spacing: -0.01em;
+}
+.prose {
+  font-size: 16px;
+  line-height: calc(1.6 * var(--lh-text-k));
+  color: var(--bone-2);
+}
+.prose > p {
+  max-width: min(58ch, 560px);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+.prose a,
+.support a {
+  color: var(--bone);
+}
+
+/* definition rows: one first column for every list, so the definitions align down the page */
+.facts,
+.terms {
+  margin: 8px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.fact,
+.term,
+.credit {
+  grid-template-columns: minmax(212px, 1fr) 3fr;
+}
+.fact,
+.term {
+  display: grid;
+  gap: 24px;
+  padding: 14px 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.fact dt {
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--bone);
+}
+.fact dd,
+.term dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.term dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: start;
+  padding-top: 1px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--bone);
+  /* a long name wraps inside its column (balanced), never into the definition */
+  white-space: normal;
+  text-wrap: balance;
+}
+.termGlyph {
+  display: inline-flex;
+  color: var(--bone-2);
+}
+.signal {
+  color: var(--signal);
+}
+
+/* credits */
+.credits {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.credit {
+  display: grid;
+  gap: 24px;
+  padding: 13px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.creditWho {
+  padding-top: 3px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--bone);
+}
+.creditWhat {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+
+/* keys */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+}
+.key dt {
+  display: flex;
+  gap: 4px;
+  min-width: 76px;
+}
+.key dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--bone-2);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 0;
+  margin-top: 96px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+
+/* "Novus v0.1 · Built by @handle" left, the disclaimer right (below it when the line is too short); mirrored
+   right to left. */
+.byline {
+  margin-inline-end: auto;
+  padding-inline-end: 24px;
+}
+.bySep {
+  margin: 0 0.7em;
+  color: var(--bone-4);
+}
+.footer a,
+.creditWhat a {
+  color: var(--bone);
+  text-decoration: underline 1px var(--line-strong);
+  text-underline-offset: 3px;
+  transition:
+    color var(--d-hover) var(--ease-out),
+    text-decoration-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer a:hover,
+  .creditWhat a:hover {
+    color: var(--signal);
+    text-decoration-color: var(--signal);
+  }
+}
+.footer a:active,
+.creditWhat a:active {
+  color: var(--signal);
+  transition-duration: 0ms;
+}
+/* Touch (PH-08): the inline links take a 44 px tall tap without moving the text around them. */
+@media (pointer: coarse) {
+  .footer a,
+  .creditWhat a {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+}
+
+/* Touch-only devices have no keyboard to speak of (key caps are hidden there too): no "Keyboard" section. */
+@media (hover: none) {
+  .keyboardOnly {
+    display: none;
+  }
+}
+
+/* ── narrower screens ─────────────────────────────────────────── */
+/* No room for a table of contents that doesn't wrap every entry: the article takes the width. */
+@media (max-width: 1100px) {
+  .nav {
+    display: none;
+  }
+  .article {
+    grid-column: 1 / -1;
+  }
+  /* tablets: the article takes the width, so the title can too (phones set their own size below) */
+  .title {
+    font-size: clamp(48px, 6.4vw, 64px);
+  }
+}
+/* phone sizing */
+@media (max-width: 760px) {
+  .overlay {
+    --bar-h: calc(var(--bezel-inset) + 52px);
+  }
+  .closeText,
+  .closeKbd {
+    display: none;
+  }
+  .article {
+    grid-column: 1 / -1;
+    padding-bottom: 72px;
+  }
+  .intro {
+    padding-top: 36px;
+  }
+  .title {
+    font-size: 42px;
+  }
+  .section {
+    padding-top: 56px;
+  }
+  .fact,
+  .term,
+  .credit {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .keys {
+    grid-template-columns: 1fr;
+  }
+  /* one line each: the wordmark and version, the maker, the disclaimer */
+  .footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .byline {
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+  .bySep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: about-fade 160ms linear both;
+  }
+}
+@keyframes about-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Serif wordmark (SVG) in the header and footer: sits on the text baseline. */
+.wordmark {
+  display: inline-block;
+  color: var(--bone);
+  vertical-align: -2px;
+  margin-inline-end: 0.35em;
+}

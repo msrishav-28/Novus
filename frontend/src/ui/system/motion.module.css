@@ -1,0 +1,62 @@
+/* <Num>: the roll's two layers. Clipped only while rolling, so overhanging neighbours are never cut at rest. */
+.num {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+.cur {
+  display: inline-block;
+}
+.old {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+.old:empty {
+  display: none;
+}
+.num[data-rolling] {
+  overflow: hidden;
+  line-height: 1em;
+  vertical-align: bottom;
+}
+
+/* <Reveal>: the line mask wipe, timed in CSS from the block's mount (its delay set inline). */
+.revealY {
+  animation: reveal-y var(--reveal-ms, 900ms) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+.revealX {
+  animation: reveal-x var(--reveal-ms, 900ms) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.25em);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes reveal-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* The x wipe follows the reading: right to left, it opens from the right edge. */
+:root[dir='rtl'] .revealX {
+  animation-name: reveal-x-rtl;
+}
+@keyframes reveal-x-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

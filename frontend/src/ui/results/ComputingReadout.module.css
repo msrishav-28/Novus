@@ -1,0 +1,210 @@
+/*
+ * The computing readout: the body of the results panel while the engine runs (see ComputingBody.tsx).
+ * No container of its own: the panel (Sheet) is the container, from computing through results.
+ */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Enters after the landing's exit has cleared (phones stack both in the same place). */
+  animation: enter var(--d-md) var(--ease-out) 200ms backwards;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: fade 200ms linear 120ms backwards;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.line {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 56px 24px;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-meta, 10px);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color var(--d-sm) var(--ease-out);
+}
+.idx {
+  color: var(--bone-3-mark, rgb(236 232 224 / 0.4));
+}
+/* A row's words wrap where they do not fit (ComputingBody rowText): the number, duration and mark stay on its first
+   line (baseline), and the counter at its end never breaks. */
+.msg {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dur {
+  text-align: end;
+  color: var(--bone-3);
+}
+.status {
+  text-align: end;
+  font-size: var(--fs-micro, 9.5px);
+}
+.idle {
+  color: var(--bone-4);
+}
+.run {
+  color: var(--bone);
+}
+/* The active step's label carries the signal (V21: no separate code column). */
+.run .msg {
+  color: var(--signal);
+}
+.done {
+  color: var(--bone-2);
+}
+.done .status {
+  color: var(--bone-2);
+}
+.caret {
+  display: inline-block;
+  width: 6px;
+  height: 10px;
+  background: var(--signal);
+  animation: blink 1s steps(1, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.bar {
+  position: relative;
+  height: 1px;
+  margin-top: 4px;
+  background: var(--line-strong);
+  container-type: inline-size;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  transform-origin: 0 50%;
+  transition: transform 280ms var(--ease-out);
+}
+/* Right to left: the bar fills from the right, as the lines above read (ComputingBody signs the lead's move). */
+:root[dir='rtl'] .fill {
+  transform-origin: 100% 50%;
+}
+.lead {
+  position: absolute;
+  inset-inline-start: 0;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--signal);
+  transition: transform 280ms var(--ease-out);
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-3);
+  white-space: nowrap;
+}
+.foot > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pct {
+  color: var(--bone);
+}
+.note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  color: var(--warn);
+}
+
+/* ── a shared picture, shown while the recipient's report computes ── */
+.shared {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sharedFrame {
+  aspect-ratio: 16 / 9;
+}
+.sharedCaption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.sharedCaption b {
+  font-weight: 400;
+  color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+  .fill,
+  .lead {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .line {
+    font-size: var(--fs-meta, 11px);
+  }
+}
+/* Phones: a narrower duration column ("0.00 S" is six characters) gives the engine's message room. */
+@media (max-width: 420px) {
+  .line {
+    grid-template-columns: 24px minmax(0, 1fr) 48px 20px;
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 420px) {
+  .windowWord {
+    display: none;
+  }
+}

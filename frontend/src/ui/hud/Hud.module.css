@@ -1,0 +1,342 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+/*
+ * Functional scrims (decision 5): over a scene (results, a pass) the readouts sit on a flat ink fade
+ * so they stay legible over bright cloud and the limb. No blur. Above the canvas, below the bezel and
+ * the readouts (the HUD's own stacking context), never on the landing (opacity 0 there).
+ * The plateau covers the two readout lines (bezel + 14 px + 2 lines ≈ bezel + 47 px); then it fades.
+ */
+.hud::before,
+.hud::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-md) var(--ease-out);
+}
+.hud::before {
+  top: 0;
+  height: calc(var(--bezel-inset) + 96px + var(--scrim-more, 0px) + env(safe-area-inset-top, 0px));
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ink-0) 88%, transparent),
+    color-mix(in srgb, var(--ink-0) 80%, transparent) calc(var(--bezel-inset) + 50px + var(--scrim-more, 0px) + env(safe-area-inset-top, 0px)),
+    color-mix(in srgb, var(--ink-0) 36%, transparent) calc(var(--bezel-inset) + 74px + var(--scrim-more, 0px) + env(safe-area-inset-top, 0px)),
+    transparent
+  );
+}
+/* The language stepped down to a third line beside a panel (Hud.tsx useLanguageRoom): the plateau reaches one corner
+   line lower (CornerReadout: line-height 1.4, 3 px apart), so that line is as legible over cloud as the two above. */
+.hud:has(.aboutLine[data-lang-below]) {
+  --scrim-more: calc(1.4 * var(--fs-label) + 3px);
+}
+.hud::after {
+  bottom: 0;
+  height: calc(var(--bezel-inset) + 96px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ink-0) 88%, transparent),
+    color-mix(in srgb, var(--ink-0) 80%, transparent) calc(var(--bezel-inset) + 50px + env(safe-area-inset-bottom, 0px)),
+    color-mix(in srgb, var(--ink-0) 36%, transparent) calc(var(--bezel-inset) + 74px + env(safe-area-inset-bottom, 0px)),
+    transparent
+  );
+}
+.hud[data-scene]::before,
+.hud[data-scene]::after {
+  opacity: 1;
+}
+/* Over a scene the quiet lines step up to bone-2: legible at 4.5:1 on the scrim even over white cloud. */
+.hud[data-scene] :is(.dim, .about, .pending, .mob) {
+  color: var(--bone-2);
+}
+/* Short landscape phones (PH-15): the landing globe's satellite halo reaches the top corners, so the top scrim is
+   always up there and the quiet lines are bone-2 over it. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hud::before {
+    opacity: 1;
+  }
+  .hud :is(.dim, .about, .pending, .mob) {
+    color: var(--bone-2);
+  }
+}
+
+.line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+.value {
+  color: var(--bone);
+}
+.dim {
+  color: var(--bone-3);
+}
+.sep {
+  margin: 0 0.7em;
+  color: var(--bone-4);
+}
+.warn {
+  color: var(--warn);
+}
+.pending {
+  color: var(--bone-3);
+}
+.pending::after {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  margin-inline-start: 0.5em;
+  vertical-align: -0.12em;
+  background: var(--bone-3-mark, rgb(236 232 224 / 0.4));
+  animation: hard-blink 1s steps(1, end) infinite;
+}
+
+/* TL */
+.wordmark {
+  /* The serif wordmark (SVG): letters in bone, the full stop in signal. Its bottom edge is the baseline. */
+  display: inline-block;
+  color: var(--bone);
+  vertical-align: -1px;
+  overflow: visible;
+}
+.mark {
+  /* The wordmark's slot: exactly the SVG's box. The loading screen's wordmark glides onto it (src/app/bootCurtain.ts);
+     it stays hidden until that lands (html[data-boot] is removed in that frame). */
+  display: inline-flex;
+  line-height: 0;
+}
+/* The wordmark is the way home: a generous hit area reaching up into the bezel's margin (nothing else lives there),
+   above the About button's tall touch box, which reaches up over this line on phones. */
+.home {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 12px 0 3px;
+  padding-inline-end: 8px;
+  margin: -12px 0 -3px;
+  margin-inline-end: -8px;
+  border-radius: 0;
+  transition: opacity var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home:hover {
+    opacity: 0.78;
+  }
+}
+.home:active {
+  opacity: 0.66;
+  transition-duration: 0ms;
+}
+.home:focus-visible {
+  outline: none;
+}
+.home:focus-visible .wordmark {
+  text-decoration: none;
+  filter: drop-shadow(0 2px 0 var(--signal));
+}
+:global(html[data-boot]) .mark {
+  visibility: hidden;
+}
+.about {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* generous hit area without moving the text off the grid */
+  padding: 6px 0;
+  margin: -6px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--bone-3);
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .about:hover {
+    color: var(--bone);
+  }
+}
+.about:active {
+  color: var(--bone);
+  transition-duration: 0ms;
+}
+@media (pointer: coarse) {
+  /* a ≥ 44 px tall hit box (U-6), reaching mostly UP: it may overlap the wordmark line above (that one isn't
+     interactive), and it must end above the results sheet at its top snap (64–69 px from the top on phones), which
+     took the lower 7 px of a centred box. */
+  .about {
+    padding: 22px 0 8px;
+    margin: -22px 0 -8px;
+  }
+  /* With the language on the line below (Hud.tsx useLanguageRoom), it ends at that line, where the language's own
+     box starts (LanguageSwitcher.module.css), and reaches further up instead. */
+  .aboutLine[data-lang-below] .about {
+    padding: 27px 0 3px;
+    margin: -27px 0 -3px;
+  }
+}
+/* A box ring would collide with the wordmark line 3px above; a signal underline marks focus instead
+   (on the words only: the key cap beside them keeps its own frame). */
+.about:focus-visible {
+  outline: none;
+  color: var(--bone);
+}
+.about:focus-visible .aboutText {
+  text-decoration: underline 1px var(--signal);
+  text-underline-offset: 4px;
+}
+
+/* TR */
+.clock {
+  color: var(--bone);
+}
+.sceneValue {
+  margin-inline-start: 0.7em;
+  color: var(--bone);
+}
+@keyframes hard-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Responsive pieces:
+     .desk                desktop-only parts (the dates, key caps); phones (≤ 760px) drop them
+     .wideOnly            the bottom corners (gone where a bottom panel lives: stacked, short landscape)
+     .mob                 the sun line that joins the TR block when the bottom corners are gone */
+.mob {
+  display: none !important;
+}
+/* The link to the code, ending the About line on wide screens (Hud.tsx useSourceRoom): the About link's type and
+   colours, after the language's own kind of hairline. */
+.source {
+  display: inline-flex;
+  align-items: center;
+}
+.source[data-off] {
+  visibility: hidden;
+}
+.aboutLine[data-lang-below] .source {
+  display: none;
+}
+.sourceRule {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin: 0 12px;
+  background: var(--bone-4);
+}
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  margin: -6px 0;
+  color: var(--bone-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sourceLink:hover {
+    color: var(--bone);
+  }
+}
+.sourceLink:active {
+  color: var(--bone);
+  transition-duration: 0ms;
+}
+.sourceLink svg {
+  flex: none;
+}
+/* Right to left the arrow points up and out to the left, away from the words, as the landing's links do. */
+:root[dir='rtl'] .sourceLink svg {
+  scale: -1 1;
+}
+/* The About line, which the phone's sun or scene line keeps clear of (Hud.tsx useCrowdedLine reads its box by this
+   class). */
+.aboutLine {
+  min-width: 0;
+}
+/* Beside a panel that would cover the language (Hud.tsx useLanguageRoom): the language on a line of its own under
+   "How this works", the corner's line gap apart (the switcher drops its hairline and turns its touch box down). */
+.aboutLine[data-lang-below] {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: inherit;
+}
+/* The phone's sun line, where it would crowd "How this works" (Hud.tsx useCrowdedLine): kept in place, unseen. */
+.sunLine[data-crowded] {
+  visibility: hidden;
+}
+/* The scene time, where it would crowd "How this works" (useCrowdedLine): up in the live clock's line, in its place;
+   the clock keeps its box there, unseen, until the replay ends. Same cell, same right edge: nothing else moves. */
+.sceneLine[data-crowded],
+.clockLine:has(~ .sceneLine[data-crowded]) {
+  grid-area: 1 / 1;
+}
+.clockLine:has(~ .sceneLine[data-crowded]) {
+  visibility: hidden;
+}
+/* Up there and still too close to the wordmark (the narrowest phones, the longer languages: useCrowdedLine), the scene
+   time drops its tracking rather than a word. */
+.sceneLine[data-tight] {
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    display: none !important;
+  }
+}
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 540px) {
+  .wideOnly {
+    display: none !important;
+  }
+  .mob {
+    display: inline-flex !important;
+    color: var(--bone-3);
+  }
+  /* no bottom readouts, no bottom scrim */
+  .hud::after {
+    display: none;
+  }
+}
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .hud::before {
+    height: calc(var(--bezel-inset) + 72px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink-0) 88%, transparent),
+      color-mix(in srgb, var(--ink-0) 80%, transparent) calc(var(--bezel-inset) + 48px + env(safe-area-inset-top, 0px)),
+      transparent
+    );
+  }
+}
+
+/* The landing's search mode on stacked layouts dims the globe from the app layer, which sits above the
+   HUD: while it is up, the chrome (bezel, readouts) rises above that dim and stays legible. The search
+   band starts below the top readouts, so nothing overlaps. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  :global(body:has([data-searching='true'])) .hud {
+    z-index: calc(var(--z-panel) + 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pending::after {
+    animation: none;
+  }
+  .hud::before,
+  .hud::after {
+    transition-duration: 160ms;
+  }
+}

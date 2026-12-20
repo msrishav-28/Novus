@@ -1,0 +1,429 @@
+/*
+ * The share dialog. Flat ink scrim (no blur, DESIGN §1) and a hairline dialog on wide layouts; on stacked
+ * layouts the shell's bottom Sheet (see ShareSheet.tsx StackedShare). Exits are animated on a frozen
+ * clone (useExitClone), so this file only defines entrances and resting states.
+ */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  outline: none;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink-0) 80%, transparent);
+  animation: fade var(--d-sm) linear both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── wide: a centred dialog ───────────────────────────────────── */
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(880px, 100%);
+  /*
+   * Short screens (1280 × 800 and below): the card (1200 : 630) narrows so the whole dialog fits with
+   * no clipped last line. ≈ 372px is everything around the card at its tallest (head, actions, the
+   * link row, a two-line post, the privacy note); 64px is the root's padding. Below ~560px it scrolls.
+   */
+  width: min(880px, 100%, max(560px, calc((100dvh - 64px - 372px) * 1.905 + 50px)));
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 22px;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+  color: var(--bone);
+  /* The card is legible at once: opaque within the small step (240 ms), while the 12px rise settles
+     over the panel duration (480 ms), on the same ease. */
+  animation:
+    rise-in var(--d-sm) var(--ease-out) both,
+    rise var(--d-md) var(--ease-out) both;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-4) transparent;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rule {
+  flex: 1;
+}
+.close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: -8px;
+  border: 1px solid transparent;
+  color: var(--bone-2);
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    color: var(--bone);
+    border-color: var(--line-strong);
+  }
+}
+.close:active {
+  color: var(--bone);
+  border-color: var(--line-strong);
+  background: var(--ink-3, #1c2027);
+  transition-duration: 0ms;
+}
+@media (pointer: coarse) {
+  .close {
+    width: 44px;
+    height: 44px;
+    margin: -6px 0;
+    margin-inline-end: -14px;
+  }
+}
+
+/* ── stacked: the shell Sheet, above the scrim ───────────────────── */
+.stacked {
+  /* Full-viewport box: the exit's translate moves this, and the fixed Sheet inside moves with it. */
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.sheet.sheet {
+  z-index: 1;
+  pointer-events: auto;
+  /* calc(100dvh - 48px) at most; the Sheet itself also keeps the HUD band clear above it */
+  max-height: calc(100dvh - 48px);
+}
+
+/* ── content (shared) ─────────────────────────────────────────── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Three equal-weight actions, the primary a little wider (Post to X · Copy link · Copy image), while every label has
+   room in its share. Otherwise (ShareSheet.tsx useFitRow, any language): each its label plus an equal part of what
+   is left ('even'), the first on a line of its own over the other two ('stack', 'stack-even'), or a line each
+   ('column'). */
+.actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px;
+}
+/* The least room a label keeps from its border (the button centres it, so this shows only once a label is that tight):
+   English "Copy image" on a 360 px phone has 5 px. */
+.actions > * {
+  min-width: 0;
+  padding-inline: 4px;
+}
+:is(.actions, .secondary)[data-fit='even'] {
+  grid-template-columns: repeat(3, auto);
+}
+:is(.actions, .secondary)[data-fit='stack'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:is(.actions, .secondary)[data-fit='stack-even'] {
+  grid-template-columns: repeat(2, auto);
+}
+:is(.actions, .secondary):is([data-fit='stack'], [data-fit='stack-even']) > :first-child {
+  grid-column: 1 / -1;
+}
+:is(.actions, .secondary)[data-fit='column'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Touch: one full-width "Share image", then three equal secondaries (fitted as .actions is). */
+.actionsTouch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.native {
+  width: 100%;
+  height: 48px;
+  font-size: var(--fs-label, 10.5px);
+  transition:
+    background-color var(--d-sm) var(--ease-out),
+    border-color var(--d-sm) var(--ease-out),
+    color var(--d-sm) var(--ease-out);
+}
+/* "Preparing image…": inert for the moment the PNG takes. A signal fill, not yet lit; it lights up
+   (the full signal) when the card is ready to go. */
+.native[aria-disabled='true'],
+.native[aria-disabled='true']:active {
+  background: var(--signal-2);
+  border-color: var(--signal-2);
+  color: var(--signal);
+  cursor: default;
+}
+.secondary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.secondary > * {
+  min-width: 0;
+  padding-inline: 6px;
+}
+
+/* Present from the first frame (it enters with the dialog): nothing moves when the link is made. The label
+   column matches the post's (+ 12px), so the link and the post text start on one line: at least 48px, else as wide as
+   the wider of the two labels set whole (Vietnamese «LIÊN KẾT» split over two lines in a fixed 48px). Each label
+   cell also holds the other label, invisible (`.labelGhost`), so both columns take the same width with no script. */
+.linkRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.linkLabel,
+.textLabel {
+  display: grid;
+  min-width: 48px;
+  white-space: nowrap;
+}
+.linkLabel > *,
+.textLabel > * {
+  grid-area: 1 / 1;
+}
+.labelGhost {
+  height: 0;
+  visibility: hidden;
+}
+.linkLabel {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label, 10.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.link {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-readout, 12px);
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  outline: none;
+  text-overflow: ellipsis;
+  /* The value changes in place (made → creating → the URL): only its colour eases. */
+  transition: color var(--d-sm) var(--ease-out);
+}
+.linkPending {
+  color: var(--bone-3);
+}
+/* A link is Latin notation: it reads left to right, and right to left it sits against its label (the row's start). */
+:root[dir='rtl'] .link {
+  direction: ltr;
+  text-align: right;
+}
+.linkRow:focus-within {
+  border-bottom-color: var(--signal);
+}
+/* The link field is a tap target too (a tap selects the link): 44px tall on touch, as every other control. */
+@media (pointer: coarse) {
+  .link {
+    height: 44px;
+  }
+}
+
+.text {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--bone-2);
+}
+.textBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: pre-line;
+}
+/* A paragraph never ends on one word alone («image», «dipublikasikan», «हुईं» on a phone, «图像» split at 1280): the
+   preview takes a line from above instead. Only the wrap changes; the post is the same text. */
+.textBody > * {
+  text-wrap: pretty;
+}
+.textLabel {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label, 10.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.privacy {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label, 10.5px);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  color: var(--bone-3);
+}
+.textAction {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  margin-top: -5px;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label, 10.5px);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-2);
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--d-hover) var(--ease-out),
+    border-color var(--d-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .textAction:hover {
+    color: var(--bone);
+    border-bottom-color: var(--bone-3);
+  }
+}
+.textAction:active {
+  color: var(--signal);
+  transition-duration: 0ms;
+}
+/* Touch: a 44 px hit box over the 28 px text action (PH-08 / INT-03); its look and the row stay as they were. */
+@media (pointer: coarse) {
+  .textAction {
+    position: relative;
+  }
+  .textAction::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -9px;
+    bottom: -9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: fade var(--d-md) linear both;
+  }
+}
+
+/* Stacked-layout spacing (the dialog itself is the Sheet there; these rules only tune the content). */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .root {
+    padding: 0;
+  }
+  .content {
+    gap: 14px;
+  }
+  .text {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* A centred dialog never shows here, but if it did (no JS media match), it rises as a sheet. */
+  .dialog {
+    width: 100%;
+    max-height: calc(100dvh - 48px);
+    align-self: flex-end;
+    animation: sheet var(--d-md) var(--ease-out) both;
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .dialog {
+    animation-name: fade;
+  }
+}
+
+/*
+ * Short landscape screens (phones turned sideways, 844 × 390): the card beside the actions, so the share button is
+ * on screen without scrolling inside the dialog (before: the card filled the dialog and every action sat below it).
+ * Applies to the centred dialog and to the bottom Sheet alike (a 667 × 375 phone is stacked).
+ */
+@media (orientation: landscape) and (max-height: 560px) {
+  .root {
+    padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  }
+  .dialog {
+    width: min(920px, 100%);
+    padding: 12px 18px 14px;
+    gap: 10px;
+  }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 12px;
+    align-items: start;
+  }
+  .content > :first-child {
+    grid-row: 1 / span 4;
+  }
+  .text {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .native {
+    height: 44px;
+  }
+}
