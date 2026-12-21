@@ -276,6 +276,7 @@ export interface MonitoringPanelProps {
   monitoring: MonitoringReport
   place: Place
   onSelectPlace?: (place: Place) => void
+  onShare?: () => void
   initialViewMode?: 'cards' | 'table'
   initialCiteId?: string | null
 }
@@ -284,6 +285,7 @@ export function MonitoringPanel({
   monitoring,
   place,
   onSelectPlace,
+  onShare,
   initialViewMode = 'cards',
   initialCiteId = null,
 }: MonitoringPanelProps) {
@@ -558,6 +560,13 @@ export function MonitoringPanel({
             <Glyph name="download" size={11} />
             <span>Export Brief (.md)</span>
           </button>
+
+          {onShare ? (
+            <button type="button" className={s.chipBtn} onClick={onShare}>
+              <Glyph name="share" size={11} />
+              <span>Share card</span>
+            </button>
+          ) : null}
 
           <button
             ref={watchlistBtnRef}

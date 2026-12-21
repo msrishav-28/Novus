@@ -314,7 +314,7 @@ const SPACE_EM = { serif: 0.17, sans: 0.2 } as const
 
 const tone = (t: Tone) => TONE_COLOR[t]
 
-function readouts(spec: CardSpec): ReactElement[] {
+function readouts(spec: Pick<CardSpec, 'locale' | 'readouts' | 'readoutSize'>): ReactElement[] {
   const l = spec.locale
   const n = spec.readouts.length
   const colW = PANEL.w / n
@@ -496,13 +496,15 @@ function heroLines(locale: Locale, size: number, lines: Rich[]): ReactElement {
   return box({ flexDirection: 'column', width: '100%' }, ...lines.map(line))
 }
 
-/** The homepage card: a real photograph on the left, the hero line on the right, in `locale` (English by default). */
+/** The homepage card: a real photograph on the left, the hero line + instrument readout strip on the right, in `locale` (English by default). */
 export function defaultCard({ host, plateDataUri, locale = DEFAULT_LOCALE }: { host: string; plateDataUri?: string | null; locale?: Locale }): ReactElement {
   const P = DEFAULT_PLATE
   const m = cardMessages(locale)
   const source: Chip = { segs: [{ text: [m.defaultPlace, P.satName, m.pixelSize(P.gsdM)].join(' · '), tone: 'bone' }], size: CARD_FS.chipLead, pos: { left: 24, top: 24 } }
   const credit: Chip = { segs: [{ text: creditFor({ collection: P.collection, datetime: P.datetime }), tone: 'bone2' }], size: CARD_FS.micro, pos: { left: 24, bottom: 24 }, lang: 'en' }
   const scale: ScaleBar = { px: 100, label: m.scale(1) }
+  const F = cardFamily(locale)
+  const sub = wrapping('Satellite imagery, passes & live hazard telemetry.', SPACE_EM.sans, CARD_FS.sub)
   const left = plateDataUri
     ? abs(
         { left: 0, top: 0, width: PLATE, height: PLATE, background: C.ink1, overflow: 'hidden' },
@@ -518,11 +520,27 @@ export function defaultCard({ host, plateDataUri, locale = DEFAULT_LOCALE }: { h
     locale,
     left,
     abs({ left: PLATE, top: 0, width: 1, height: CARD_H, background: C.lineStrong }),
-    row(PANEL.top, lockup(), mono(locale, m.lastWeek, CARD_FS.row, C.bone2)),
+    row(PANEL.top, lockup(), mono(locale, 'Orbital · hazard intel', CARD_FS.row, C.bone2)),
     rule(PANEL.rule1),
-    // The hero is centred between the top rule and the footer rule, lifted as the pass headline is (owner: even spacing).
-    abs({ left: PANEL.x, top: PANEL.headTop, width: PANEL.w, height: PANEL.rule3 - 12 - PANEL.headTop, flexDirection: 'column', justifyContent: 'center' }, heroLines(locale, heroSize(locale, m.hero), m.hero)),
-    rule(PANEL.rule3),
-    row(PANEL.foot, mono(locale, m.enterAnyPlace, 15, C.bone), host ? mono(locale, host, CARD_FS.row, C.bone2, { textTransform: 'none', letterSpacing: cardTracked(locale) ? 0.5 : 0 }) : undefined),
+    abs(
+      { left: PANEL.x, top: PANEL.headTop, width: PANEL.w, height: PANEL.headBottom - PANEL.headTop, flexDirection: 'column', justifyContent: 'center' },
+      heroLines(locale, heroSize(locale, m.hero), m.hero),
+      h(
+        'div',
+        { style: { display: 'flex', ...sub.wrap, fontFamily: F.sans, fontSize: CARD_FS.sub, lineHeight: HEAD.subLH, marginTop: HEAD.subGap, color: C.bone2 } },
+        sub.children,
+      ),
+    ),
+    rule(PANEL.rule2),
+    ...readouts({
+      locale,
+      readoutSize: 26,
+      readouts: [
+        { label: 'Imagery', value: '10', unit: 'm' },
+        { label: 'Tracking', value: '400+', unit: 'sats' },
+        { label: 'Hazards', value: '0–100', unit: 'risk' },
+      ],
+    }),
+    ...footer(locale, m.enterAnyPlace, host),
   )
 }

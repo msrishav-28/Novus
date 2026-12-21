@@ -79,8 +79,9 @@ export interface ShareSheetProps {
    * 'pass' (default): one pass, its card and a short /s/<id> link made on the first share.
    * 'summary' (SH6): the week at the place: its closest look and counts; the link carries the numbers
    * itself, so nothing is stored.
+   * 'monitor': the live multi-hazard & environmental intelligence card for the AOI.
    */
-  kind?: 'pass' | 'summary'
+  kind?: 'pass' | 'summary' | 'monitor'
   /** The picture is mostly cloud (results' isClouded): the card shows the clouded variant. */
   clouded?: boolean
   /** Scene cloud cover, %, as the results panel shows it (the card reads the capture's own value). */
@@ -251,51 +252,57 @@ function warmSelectedPass(): () => void {
 }
 if (typeof window !== 'undefined') warmSelectedPass()
 
-/** The week's share model: uses Novus telemetry/hazard card when monitoring data is present. */
+/** The week's orbital summary share model. */
 function summaryModel(report: Report, tz: string, host: string, locale: Locale): ShareModel {
   const m = msgs(enShare)
   const label = publicLabelOf(report.place)
   const facts = summaryFacts(report, label, satMeta)
-  const mon = report.monitoring
-  if (mon) {
-    return {
-      title: `${mon.dominantHazard.label} ${mon.overallLevel} — ${label}`,
-      spec: monitorCardSpec(report, label, tz, host, locale),
-      text: monitorPostText({
-        placeLabel: label,
-        riskLevel: mon.overallLevel,
-        riskScore: mon.overallScore,
-        dominantLabel: mon.dominantHazard.label,
-        brief: mon.brief,
-      }),
-      fileName: m.weekPngName(slug(label), new Date(report.windowEnd).toISOString().slice(0, 10)),
-      fallbackUrl: monitorLink(
-        origin(),
-        {
-          label,
-          lat: report.place.lat,
-          lon: report.place.lon,
-          riskScore: mon.overallScore,
-          riskLevel: mon.overallLevel,
-          dominantLabel: mon.dominantHazard.label,
-          tempC: mon.weather?.tempC,
-          precip30dMm: mon.weather?.precip30dMm,
-          usAqi: mon.air?.usAqi,
-          imagesCount: facts.counts.imaged,
-          brief: mon.brief,
-          windowEnd: facts.windowEnd,
-          best: facts.best,
-        },
-        locale,
-      ),
-    }
-  }
   return {
     title: m.titleWeek,
     spec: summaryCardSpec(report, label, satMeta, tz, host, locale),
     text: summaryPostText({ placeLabel: label, satellites: facts.satellites, photos: facts.counts.imaged, archiveDown: facts.archiveDown, partial: facts.partial }),
     fileName: m.weekPngName(slug(label), new Date(report.windowEnd).toISOString().slice(0, 10)),
     fallbackUrl: summaryLink(origin(), facts, locale),
+  }
+}
+
+/** The AOI's environmental & multi-hazard monitor share model. */
+function monitorModel(report: Report, tz: string, host: string, locale: Locale): ShareModel {
+  const mon = report.monitoring
+  if (!mon) return summaryModel(report, tz, host, locale)
+  const label = publicLabelOf(report.place)
+  const facts = summaryFacts(report, label, satMeta)
+  const date = new Date(report.windowEnd).toISOString().slice(0, 10)
+  return {
+    title: `${mon.dominantHazard.label} ${mon.overallLevel} — ${label}`,
+    spec: monitorCardSpec(report, label, satMeta, tz, host, locale),
+    text: monitorPostText({
+      placeLabel: label,
+      riskLevel: mon.overallLevel,
+      riskScore: mon.overallScore,
+      dominantLabel: mon.dominantHazard.label,
+      brief: mon.brief,
+    }),
+    fileName: `novus-monitor-${slug(label)}-${date}.png`,
+    fallbackUrl: monitorLink(
+      origin(),
+      {
+        label,
+        lat: report.place.lat,
+        lon: report.place.lon,
+        riskScore: mon.overallScore,
+        riskLevel: mon.overallLevel,
+        dominantLabel: mon.dominantHazard.label,
+        tempC: mon.weather?.tempC,
+        precip30dMm: mon.weather?.precip30dMm,
+        usAqi: mon.air?.usAqi,
+        imagesCount: facts.counts.imaged,
+        brief: mon.brief,
+        windowEnd: facts.windowEnd,
+        best: facts.best,
+      },
+      locale,
+    ),
   }
 }
 
@@ -469,16 +476,22 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
   // eslint-disable-next-line react-hooks/exhaustive-deps -- tzLoaded: re-resolve once the table is in
   const tz = useMemo(() => timeZoneAt(place.lat, place.lon), [place.lat, place.lon, tzLoaded])
   const host = typeof location !== 'undefined' ? location.host : 'novus.earth'
-  const summary = kind === 'summary' || !pass
+  const effectiveKind = kind === 'monitor' && report.monitoring ? 'monitor' : kind === 'summary' || !pass ? 'summary' : 'pass'
+  const passNorad = effectiveKind === 'pass' ? pass?.norad : undefined
   const model = useMemo(
-    () => (summary || !pass ? summaryModel(report, tz, host, locale) : cachedPassModel(pass, report, tz, host, clouded)),
-    [summary, pass, report, tz, host, clouded, locale],
+    () =>
+      effectiveKind === 'monitor'
+        ? monitorModel(report, tz, host, locale)
+        : effectiveKind === 'summary' || !pass
+          ? summaryModel(report, tz, host, locale)
+          : cachedPassModel(pass, report, tz, host, clouded),
+    [effectiveKind, pass, report, tz, host, clouded, locale],
   )
   const { spec, text, fileName, input, fallbackUrl } = model
   const stacked = useIsMobile()
   // Phones and portrait tablets: the sheet and its scrim cover the globe, which can rest meanwhile.
   useOverlayAttr(stacked)
-  useEffect(() => track('share_open', { kind: summary ? 'summary' : 'pass', norad: summary ? undefined : pass?.norad, from }), []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => track('share_open', { kind: effectiveKind, norad: passNorad, from }), []) // eslint-disable-line react-hooks/exhaustive-deps
   const coarse = useMediaQuery(COARSE_QUERY)
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
   const nativeFirst = coarse && canNativeShare
@@ -638,7 +651,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
 
   // ── actions ─────────────────────────────────────────────────────────────────────────────
   const copy = async (tracked: unknown = true) => {
-    if (tracked !== false) track('share_action', { action: 'copy_link', norad: summary ? undefined : pass?.norad, from })
+    if (tracked !== false) track('share_action', { action: 'copy_link', norad: passNorad, from })
     const pending = ensureLink()
     let ok = false
     if (linkNow.current) ok = await writeText(linkNow.current)
@@ -663,7 +676,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
   }
 
   const post = () => {
-    track('share_action', { action: 'x', norad: summary ? undefined : pass?.norad, from })
+    track('share_action', { action: 'x', norad: passNorad, from })
     if (linkNow.current) {
       window.open(xIntentUrl(text, linkNow.current), '_blank', `noopener,noreferrer,${X_POPUP}`)
       return
@@ -684,7 +697,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
   }
 
   const download = async (tracked: unknown = true) => {
-    if (tracked !== false) track('share_action', { action: 'save_png', norad: summary ? undefined : pass?.norad, from })
+    if (tracked !== false) track('share_action', { action: 'save_png', norad: passNorad, from })
     try {
       const blob = await startPng().promise
       const a = document.createElement('a')
@@ -701,7 +714,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
 
   /** Desktop: the card on the clipboard, to paste into a post as native media. */
   const copyImage = async () => {
-    track('share_action', { action: 'copy_image', norad: summary ? undefined : pass?.norad, from })
+    track('share_action', { action: 'copy_image', norad: passNorad, from })
     const j = startPng()
     try {
       // A Blob if it's ready, else the promise (Safari wants the ClipboardItem inside the gesture).
@@ -723,7 +736,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
    */
   const nativeShare = () => {
     if (nativeMode === 'preparing') return // inert for a moment: the next tap carries the image
-    track('share_action', { action: 'native', norad: summary ? undefined : pass?.norad, from })
+    track('share_action', { action: 'native', norad: passNorad, from })
     void ensureLink() // the short link for next time (and for Copy); this share uses what's ready now
     const j = startPng()
     const data: ShareData = { text, url: linkNow.current ?? fallbackUrl }

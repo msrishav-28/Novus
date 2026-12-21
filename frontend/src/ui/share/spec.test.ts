@@ -12,7 +12,7 @@ import { shareHeadline } from '../results/lib/copy'
 import { VERDICT_META, VERDICTS, type SatMeta } from '../results/lib/meta'
 import { fmtLocalDay, fmtLocalTime, zoneAbbr } from '../results/lib/time'
 import { PLATE, VERDICT_WORDS, buildSummarySpec, cornerTickPrim } from '@shared/card/cardSpec'
-import { cardSpec, summaryCardSpec, summaryFacts } from './card'
+import { cardSpec, monitorCardSpec, summaryCardSpec, summaryFacts } from './card'
 import { roundedPlace, summaryLink, summaryPostText } from './links'
 
 // The server module reads process.env and tz-lookup: imported by a runtime specifier so the app's
@@ -183,6 +183,33 @@ describe('share card spec', () => {
         expect(localStamp(t, tz)).toBe(`${fmtLocalDay(t, tz)} ${new Date(t + 0).getUTCFullYear() === 2026 ? '2026' : ''} · ${fmtLocalTime(t, tz)} ${zoneAbbr(t, tz)}`)
       }
     }
+  })
+})
+
+describe('share card: monitor AOI spec', () => {
+  it('resolves satellite metadata for the closest look and includes hazard readouts', async () => {
+    const report = await waterlooReport({ withTracks: false })
+    const withMonitoring: Report = {
+      ...report,
+      monitoring: {
+        overallScore: 68,
+        overallLevel: 'HIGH',
+        dominantHazard: { id: 'wildfire', label: 'Wildfire', score: 68, level: 'HIGH', confidence: 0.85, driver: 'Dry wind' },
+        hazards: [],
+        coverage: { opticalScenes: 4, clearOpticalScenes: 2, radarScenes: 1, thermalScenes: 0, overallScore: 80, label: 'Good' },
+        observability: { status: 'clear', label: 'Clear optical', opticalCapable: true, opticalAvailable: true, sarFallbackActive: false, opticalBlocked: false },
+        weather: { tempC: 31.4, precip30dMm: 12 },
+        air: { usAqi: 84, category: 'Moderate' },
+        trustTier: 'verified',
+        dataQuality: 'complete',
+        brief: 'Dry conditions and elevated thermal anomalies nearby.',
+      } as unknown as NonNullable<Report['monitoring']>,
+    }
+    const spec = monitorCardSpec(withMonitoring, 'Waterloo', (n) => metaFor({ norad: n } as Pass), 'America/Toronto', 'novus.earth', 'en')
+    expect(spec.readouts.map((r) => r.label)).toEqual(['Risk score', 'Surface air', '30d rain'])
+    expect(spec.readouts[0]).toEqual({ label: 'Risk score', value: '68', unit: '/100' })
+    expect(spec.plate.kind === 'image' && spec.plate.chip.segs[0].text).toContain('Sentinel-2C')
+    expect(spec.plate.kind === 'image' && spec.plate.chip.segs[0].text).not.toContain('NORAD')
   })
 })
 

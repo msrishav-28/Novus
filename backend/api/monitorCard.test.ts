@@ -1,5 +1,8 @@
-﻿import { describe, expect, it } from 'vitest'
+﻿import { readFileSync, statSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
 import { buildMonitorSpec } from '@shared/card/cardSpec.js'
+import { defaultCard } from './_lib/card.js'
+import { textOf } from './_lib/h.js'
 import { monitorDescription, monitorFromParams, monitorTitle } from './_lib/share.js'
 import { handleOg } from './og.ts'
 import { handleSharePage } from './s.ts'
@@ -55,5 +58,18 @@ describe('Novus Monitor share card & Option B/A toggle', () => {
     const bytes = new Uint8Array(await dynRes.arrayBuffer())
     expect(bytes[0]).toBe(0xff)
     expect(bytes[1]).toBe(0xd8)
+  })
+
+  it('includes orbital + hazard readouts on the default card and keeps og-default.png under 250 KB', () => {
+    const txt = textOf(defaultCard({ host: 'novus.earth' }))
+    expect(txt).toContain('ORBITAL · HAZARD INTEL')
+    expect(txt).toContain('Satellite imagery, passes & live hazard telemetry.')
+    expect(txt).toContain('IMAGERY')
+    expect(txt).toContain('400+ sats')
+    expect(txt).toContain('0–100 risk')
+    const size = statSync('frontend/public/og-default.png').size
+    expect(size).toBeGreaterThan(10_000)
+    expect(size).toBeLessThan(250_000)
+    expect(readFileSync('frontend/public/og-default.png').subarray(0, 4)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47]))
   })
 })

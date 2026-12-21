@@ -303,9 +303,9 @@ export function summaryCardSpec(report: Report, placeLabel: string, meta: MetaFn
   return spec
 }
 
-/** Environmental & hazard monitoring card spec for AI Satellite Monitor. */
-export function monitorCardSpec(report: Report, placeLabel: string, timeZone: string, host: string, locale: Locale = currentLocale()): CardSpec {
-  const f = summaryFacts(report, placeLabel, (n) => ({ norad: n, name: `NORAD ${n}`, category: 'other' }))
+/** Environmental & hazard monitoring card spec for Novus. */
+export function monitorCardSpec(report: Report, placeLabel: string, meta: MetaFn, timeZone: string, host: string, locale: Locale = currentLocale()): CardSpec {
+  const f = summaryFacts(report, placeLabel, meta)
   const m = report.monitoring
   const r = roundedPlace(report.place.lat, report.place.lon)
   const c = f.best?.capture

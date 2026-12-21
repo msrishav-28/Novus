@@ -47,8 +47,8 @@ export type EventType =
  */
 export type SupportFrom = 'bar' | 'bar_early' | 'share' | 'results' | 'about' | 'timelapse' | 'landing' | 'about_top' | 'welcome'
 export type ShareAction = 'x' | 'copy_link' | 'copy_image' | 'save_png' | 'native'
-/** Where a share sheet was opened from: the headline's Share, the lead photo's caption, the photo viewer, the pass view. */
-export type ShareFrom = 'headline' | 'hero' | 'viewer' | 'pass'
+/** Where a share sheet was opened from: the headline's Share, the lead photo's caption, the photo viewer, the pass view, or the hazard monitor. */
+export type ShareFrom = 'headline' | 'hero' | 'viewer' | 'pass' | 'monitor'
 export type Props = Record<string, string | number | boolean | undefined>
 
 interface Queued {

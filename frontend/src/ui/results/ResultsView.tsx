@@ -155,8 +155,8 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const timelineRef = useRef<HTMLDivElement>(null)
   const listScroll = useRef(0)
-  // The open share sheet: a pass's, or (no pass) the week's summary; `from` is the Share that opened it.
-  const [sharing, setSharing] = useState<{ pass?: Pass; from: ShareFrom } | null>(null)
+  // The open share sheet: a pass's, the week's summary, or the AOI hazard monitor; `from` is the Share that opened it.
+  const [sharing, setSharing] = useState<{ pass?: Pass; kind?: 'pass' | 'summary' | 'monitor'; from: ShareFrom } | null>(null)
   const [searching, setSearching] = useState(false)
   const [inviteClosed, setInviteClosed] = useState(false)
   const [snap, setSnap] = useState(0)
@@ -318,6 +318,7 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
   useKeys(model, selected, select, !!sharing || searching)
   const timelapseOpen = useTimelapseUi((t) => !!t.open)
   const closeShare = useCallback(() => setSharing(null), [])
+  const shareMonitor = useCallback(() => setSharing({ kind: 'monitor', from: 'monitor' }), [])
   const shareWeek = useCallback(() => setSharing({ from: 'headline' }), [])
   const shareHero = useCallback((pass: Pass) => setSharing({ pass, from: 'hero' }), [])
   const sharePass = useCallback((pass: Pass) => setSharing({ pass, from: 'pass' }), [])
@@ -785,6 +786,7 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
               onSelect={select}
               onShare={shareHero}
               onShareWeek={shareWeek}
+              onShareMonitor={shareMonitor}
               onRetry={onRetry}
               invite={!!shared && !inviteClosed && !searching}
               onCheckPlace={openSearch}
@@ -805,7 +807,7 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
       <TimelapseLayer model={model} mobile={mobile} />
       {/* On <body>, beside the photo viewer (itself a portal there): the app root is position: fixed, a stacking
           context of its own, so a sheet inside it could never paint over the viewer its Share was pressed in. */}
-      {sharing && model ? createPortal(<ShareFor pass={sharing.pass} from={sharing.from} model={model} onClose={closeShare} />, document.body) : null}
+      {sharing && model ? createPortal(<ShareFor pass={sharing.pass} kind={sharing.kind} from={sharing.from} model={model} onClose={closeShare} />, document.body) : null}
     </>
   )
 }
@@ -869,6 +871,7 @@ interface OverviewProps {
   onSelect: (p: Pass) => void
   onShare: (p: Pass) => void
   onShareWeek: () => void
+  onShareMonitor: () => void
   onRetry?: () => void
   invite: boolean
   onCheckPlace?: () => void
@@ -876,7 +879,7 @@ interface OverviewProps {
   onCloseInvite: () => void
 }
 
-function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide = false, full, enterKey, selectedId, onSelect, onShare, onShareWeek, onRetry, invite, onCheckPlace, onSelectPlace, onCloseInvite }: OverviewProps) {
+function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide = false, full, enterKey, selectedId, onSelect, onShare, onShareWeek, onShareMonitor, onRetry, invite, onCheckPlace, onSelectPlace, onCloseInvite }: OverviewProps) {
   const { report } = model
   // Notch indices in reading order (V22): phones have no SUMMARY rule (the summary is the sheet's
   // header and hero), so their first rule is 01 / PASSES; short laptops likewise (R2R1).
@@ -968,7 +971,7 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
               <Rule index={idx(2)} className={s.rule}>
                 Conditions &amp; Risk
               </Rule>
-              <MonitoringPanel monitoring={report.monitoring} place={report.place} onSelectPlace={onSelectPlace} />
+              <MonitoringPanel monitoring={report.monitoring} place={report.place} onSelectPlace={onSelectPlace} onShare={onShareMonitor} />
               <PlanetaryFeedPanel lat={report.place.lat} lon={report.place.lon} placeLabel={report.place.label} onSelectPlace={onSelectPlace} />
             </section>
           ) : null}
@@ -1136,7 +1139,8 @@ function DetailFooter({
  * The share sheet: a pass's, told when the picture is mostly cloud (share SH2 renders the clouded card), or with no
  * pass the week's summary (the headline's Share).
  */
-function ShareFor({ pass, from, model, onClose }: { pass?: Pass; from: ShareFrom; model: ResultsModel; onClose: () => void }) {
+function ShareFor({ pass, kind, from, model, onClose }: { pass?: Pass; kind?: 'pass' | 'summary' | 'monitor'; from: ShareFrom; model: ResultsModel; onClose: () => void }) {
+  if (kind === 'monitor') return <ShareSheet kind="monitor" report={model.report} onClose={onClose} from={from} />
   if (!pass) return <ShareSheet kind="summary" report={model.report} onClose={onClose} from={from} />
   const c = captureFor(model.report, pass)
   return <ShareSheet pass={pass} report={model.report} onClose={onClose} clouded={!!c && isClouded(c)} cloudPct={c?.cloudCoverPct} from={from} />
