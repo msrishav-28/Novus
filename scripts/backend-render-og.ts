@@ -8,7 +8,7 @@
  *   npx tsx scripts/backend-render-og.ts --default          # also bake public/og-default.png from satori's
  *                                                            lossless PNG (not the served JPEG; no host in the
  *                                                            footer unless SITE_URL is set), palette-quantised
- *                                                            with Pillow when available (~240 KB instead of
+ *                                                            with Sharp or Pillow when available (~230 KB instead of
  *                                                            ~820 KB: WhatsApp drops previews over ~300 KB)
  *   npx tsx scripts/backend-render-og.ts --default --default-dest <file.png>   # bake somewhere else (a dry run)
  *   npx tsx scripts/backend-render-og.ts --id <shareId>     # a stored share (needs .env.local)
@@ -18,6 +18,7 @@
  * ui-results sandbox fixture). They are dev fixtures for this script only.
  */
 import { execFileSync } from 'node:child_process'
+import { createRequire } from 'node:module'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -115,6 +116,30 @@ const CASES: Record<string, Record<string, string>> = {
   },
 }
 
+/** Quantise a lossless card PNG to a 256-colour palette PNG so root-URL shares stay under WhatsApp's ~300 KB cap. */
+async function quantizePng(dest: string, rawPng: Uint8Array): Promise<boolean> {
+  try {
+    const req = createRequire(import.meta.url)
+    const sharp = req('sharp') as (input: Uint8Array) => {
+      png: (opts: { palette: boolean; colours: number; compressionLevel: number; effort: number }) => { toFile: (out: string) => Promise<unknown> }
+    }
+    await sharp(rawPng).png({ palette: true, colours: 256, compressionLevel: 9, effort: 10 }).toFile(dest)
+    return true
+  } catch {
+    // Fall back to Python Pillow when Sharp is unavailable.
+  }
+  const py = 'import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert("RGB"); im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(sys.argv[1], format="PNG", optimize=True)'
+  for (const bin of ['python3', 'python']) {
+    try {
+      execFileSync(bin, ['-c', py, dest], { stdio: 'pipe' })
+      return true
+    } catch {
+      // Try next binary name.
+    }
+  }
+  return false
+}
+
 async function main() {
   await loadEnv()
   // Imported through a variable: tsconfig.node.json has no `jsx` setting, and TypeScript refuses to
@@ -158,12 +183,8 @@ async function main() {
     const png = await defaultCardPng(host)
     if (!isPng(png)) throw new Error('defaultCardPng did not return a PNG')
     await writeFile(dest, png)
-    try {
-      // Median-cut to 256 colours with dithering: visually identical at card size, a third of the bytes.
-      const py = 'import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert("RGB"); im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(sys.argv[1], format="PNG", optimize=True)'
-      execFileSync('python3', ['-c', py, dest], { stdio: 'pipe' })
-    } catch {
-      console.log('  (Pillow unavailable: the default card stays a full-colour PNG)')
+    if (!(await quantizePng(dest, png))) {
+      console.log('  (Sharp and Pillow unavailable: the default card stays a full-colour PNG)')
     }
     const baked = new Uint8Array(await readFile(dest))
     if (!isPng(baked)) throw new Error(`${dest} is not a PNG`)

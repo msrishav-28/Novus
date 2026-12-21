@@ -40,7 +40,7 @@ export interface HeadMeta {
 const HOME_SOCIAL = {
   title: 'Earth, observed live from orbit.',
   description: 'Enter any place on Earth. Track active satellites overhead, inspect public satellite imagery, and run real-time multi-hazard environmental telemetry.',
-  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Earth, observed live from orbit. Enter any place on Earth.',
+  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Earth, observed live from orbit. Track any place on Earth.',
 }
 
 const siteNode = (origin: string) => ({ '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: 'Novus', description: HOME_DESCRIPTION, inLanguage: 'en' })
@@ -298,7 +298,15 @@ export function directoryPage(d: Directory): string {
     <meta property="og:description" content="${esc(DIRECTORY_DESCRIPTION)}" />
     <meta property="og:url" content="${esc(url)}" />
     <meta property="og:image" content="${esc(d.origin)}/og-default.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(HOME_SOCIAL.imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(DIRECTORY_TITLE)}" />
+    <meta name="twitter:description" content="${esc(DIRECTORY_DESCRIPTION)}" />
+    <meta name="twitter:image" content="${esc(d.origin)}/og-default.png" />
+    <meta name="twitter:image:alt" content="${esc(HOME_SOCIAL.imageAlt)}" />
     <script type="application/ld+json">${jsonForScript({ '@context': 'https://schema.org', '@graph': graph })}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
